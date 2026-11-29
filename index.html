@@ -1,814 +1,788 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bank Soal & Jawaban — M. Alvian</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Firebase SDK (App & Authentication) -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan soal by Alviatech</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
-    html, body {
-      overscroll-behavior-y: contain;
+    :root {
+      --bg-main: #070B14;
+      --bg-card: #0F172A;
+      --bg-input: #1E293B;
+      --border-subtle: #1E293B;
+      --border-light: #334155;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --indigo: #4F46E5;
+      --indigo-light: #818CF8;
+      --emerald: #059669;
+      --emerald-light: #34D399;
+      --rose: #E11D48;
+      --amber: #D97706;
+      --sky: #0284C7;
     }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
     body {
-      background-color: #070b14;
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(79, 70, 229, 0.16), transparent),
-        radial-gradient(ellipse 50% 35% at 85% 10%, rgba(16, 185, 129, 0.07), transparent);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
     }
-    mark {
-      background-color: rgba(250, 204, 21, 0.28);
-      color: #fef08a;
-      border-bottom: 1.5px solid #facc15;
-      padding: 0 3px;
-      border-radius: 3px;
-      font-weight: 600;
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      min-height: 100vh;
+      padding: 20px 16px 28px;
+      display: flex;
+      flex-direction: column;
     }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Banner Download APK */
+    .apk-promo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(5, 150, 105, 0.18));
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .apk-promo-banner:active {
+      transform: scale(0.99);
+    }
+
+    .apk-promo-text {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #E2E8F0;
+    }
+
+    .apk-promo-link {
+      color: #34D399;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Lock Screen */
+    .lock-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .secret-icon-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--indigo-light);
+    }
+
+    .lock-title {
+      margin-top: 16px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .lock-subtitle {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .gate-tabs {
+      width: 100%;
+      margin-top: 20px;
+      display: flex;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 6px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      height: 42px;
+      border: none;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active-indigo {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .form-box {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 48px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0 14px;
+      color: #FFFFFF;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--indigo-light);
+    }
+
+    .btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-indigo { background: var(--indigo); }
+    .btn-emerald { background: var(--emerald); }
+    .btn-sky { background: var(--sky); }
+    .btn-slate { background: var(--bg-input); color: var(--text-secondary); border: 1px solid var(--border-light); }
+    .btn-rose { background: var(--rose); }
+    .btn-amber { background: var(--amber); }
+
+    /* Header Main App */
+    .top-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .nav-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--indigo-light);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--indigo-light);
+    }
+
+    .btn-admin-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--rose);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald-light);
+      white-space: nowrap;
+    }
+
+    /* Loading Banner */
+    .loading-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 12px 14px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(129, 140, 248, 0.3);
+      border-top-color: #6366F1;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Search Card */
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      height: 50px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0 8px 0 14px;
+    }
+
+    .search-input-wrap:focus-within {
+      border-color: var(--indigo-light);
+    }
+
+    .search-input {
+      flex: 1;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .clear-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .action-btn {
+      height: 44px;
+      border: none;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    /* Dashboard Stats */
+    .stats-card {
+      margin-top: 12px;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stats-total {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .stats-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-light);
+      text-align: right;
+    }
+
+    /* Results */
+    .results-section {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-count {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     .soal-card {
-      content-visibility: auto;
-      contain-intrinsic-size: 165px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .soal-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .badge-score {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(79, 70, 229, 0.25);
+      color: #A5B4FC;
+    }
+
+    .badge-score.exact {
+      background: rgba(5, 150, 105, 0.25);
+      color: #6EE7B7;
+    }
+
+    .soal-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #E2E8F0;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .answer-box {
+      background: rgba(5, 150, 105, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #6EE7B7;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    mark {
+      background: rgba(250, 204, 21, 0.28);
+      color: #FDE047;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .ocr-canvas-wrap {
+      width: 100%;
+      background: #020617;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    #ocrCanvas {
+      max-width: 100%;
+      max-height: 44vh;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 1px solid #475569;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 2000;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .admin-user-card {
+      background: var(--bg-input);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .admin-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .admin-mini-btn {
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
     }
   </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+<body>
+  <div class="app-shell">
 
-  <!-- ===================================================================== -->
-  <!-- LAYAR KUNCI AKSES (1 NIK = 1 PERANGKAT)                               -->
-  <!-- ===================================================================== -->
-  <div id="lockScreen" class="fixed inset-0 z-50 bg-[#070b14] flex items-center justify-center p-4 overflow-y-auto">
-    <div class="max-w-md w-full bg-slate-900/95 border border-white/[0.1] rounded-3xl p-6 sm:p-7 shadow-2xl shadow-black/60 space-y-5 relative overflow-hidden">
-      <div class="absolute -top-24 -right-24 w-48 h-48 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
-
-      <!-- Header Lock -->
-      <div class="flex items-center justify-between">
-        <button
-          type="button"
-          onclick="registerSecretTap()"
-          class="touch-manipulation select-none w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-indigo-700/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shadow-inner active:scale-95 transition"
-          title="Akses Terkunci"
-        >
-          <i id="lockHeaderIcon" class="fa-solid fa-lock text-lg"></i>
-        </button>
-
-        <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-white/[0.08] text-[11px] font-mono text-slate-300 flex items-center gap-1.5">
-          <i class="fa-solid fa-mobile-screen-button text-indigo-400 text-[10px]"></i>
-          <span>1 NIK &bull; 1 Perangkat</span>
+    <!-- =================================================================== -->
+    <!-- 1. LAYAR KUNCI AKSES (1 NIK = 1 PERANGKAT)                          -->
+    <!-- =================================================================== -->
+    <div id="lockContainer" class="lock-wrap">
+      <a href="./latihansoal.apk" download="latihansoal.apk" class="apk-promo-banner" style="width: 100%; margin-bottom: 20px;">
+        <span class="apk-promo-text">
+          Ingin lebih cepat? Gunakan apknya segera! <span class="apk-promo-link">Klik disini untuk download</span>
         </span>
-      </div>
-
-      <div class="space-y-1.5">
-        <h2 id="lockTitle" class="text-xl font-extrabold text-white tracking-tight">
-          Akses Web Terkunci
-        </h2>
-        <p id="lockDesc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Halaman Bank Soal ini dikelola oleh <span class="text-slate-200 font-semibold">M. Alvian</span>. Isi <strong class="text-slate-200">Nama</strong> dan <strong class="text-slate-200">NIK</strong> untuk meminta akses (maksimal 1 HP per NIK).
-        </p>
-      </div>
-
-      <!-- Switcher Tab: Minta Izin vs Masuk Pakai NIK -->
-      <div id="gateTabs" class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-950/90 border border-white/[0.07]">
-        <button
-          type="button"
-          id="tabRequestBtn"
-          onclick="switchGateTab('request')"
-          class="py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow transition"
-        >
-          Minta Izin Akses
-        </button>
-        <button
-          type="button"
-          id="tabLoginBtn"
-          onclick="switchGateTab('login')"
-          class="py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 transition"
-        >
-          Masuk Pakai NIK
-        </button>
-      </div>
-
-      <!-- FORM 1: MINTA IZIN AKSES (NAMA + NIK) -->
-      <div id="requestFormWrap" class="space-y-3.5">
-        <div>
-          <label for="requesterNameInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
-            Nama Lengkap / Panggilan
-          </label>
-          <input
-            type="text"
-            id="requesterNameInput"
-            placeholder="Contoh: M. Alvian"
-            maxlength="40"
-            autocomplete="name"
-            class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-white/[0.1] focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-sm text-white placeholder-slate-500 transition"
-          />
-        </div>
-
-        <div>
-          <label for="requesterNikInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
-            NIK Karyawan
-          </label>
-          <input
-            type="text"
-            id="requesterNikInput"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            placeholder="Contoh: 2205123456"
-            maxlength="16"
-            autocomplete="off"
-            oninput="this.value = this.value.replace(/\D/g, '')"
-            class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-white/[0.1] focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-sm font-mono text-white placeholder-slate-500 transition"
-          />
-        </div>
-
-        <button
-          type="button"
-          id="submitRequestBtn"
-          onclick="submitAccessRequest()"
-          class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition active:scale-[0.99]"
-        >
-          <i class="fa-solid fa-paper-plane text-xs"></i>
-          <span>Minta Izin Akses</span>
-        </button>
-      </div>
-
-      <!-- FORM 2: LANGSUNG MASUK PAKAI NIK -->
-      <div id="nikLoginWrap" class="hidden space-y-3.5">
-        <div>
-          <label for="directNikInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
-            Masukkan NIK yang Sudah Diizinkan
-          </label>
-          <input
-            type="text"
-            id="directNikInput"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            placeholder="Contoh: 2205123456"
-            maxlength="16"
-            autocomplete="off"
-            oninput="this.value = this.value.replace(/\D/g, '')"
-            onkeydown="if(event.key === 'Enter') loginWithNikOnly()"
-            class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-white/[0.1] focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm font-mono text-white placeholder-slate-500 transition"
-          />
-        </div>
-
-        <button
-          type="button"
-          id="directLoginBtn"
-          onclick="loginWithNikOnly()"
-          class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition active:scale-[0.99]"
-        >
-          <i class="fa-solid fa-right-to-bracket text-xs"></i>
-          <span>Langsung Masuk</span>
-        </button>
-      </div>
-
-      <!-- STATUS: MENUNGGU PERSETUJUAN -->
-      <div id="pendingStatusWrap" class="hidden space-y-4">
-        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-2">
-          <div class="flex items-center gap-2.5 text-amber-300 text-xs font-bold">
-            <i class="fa-solid fa-hourglass-half fa-spin"></i>
-            <span>Menunggu Persetujuan Admin</span>
-          </div>
-          <p class="text-xs text-amber-200/85 leading-relaxed">
-            Permintaan atas nama <strong id="pendingUserName" class="text-white">---</strong> (NIK: <strong id="pendingUserNik" class="font-mono text-amber-200">---</strong>) sudah terkirim dari HP ini. Halaman akan terbuka otomatis begitu diizinkan.
-          </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="checkNikAccessStatus(currentPendingNik, false)"
-            class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/[0.08] text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition"
-          >
-            <i class="fa-solid fa-rotate"></i>
-            <span>Cek Status Sekarang</span>
-          </button>
-          <button
-            type="button"
-            onclick="resetRequestForm()"
-            class="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-white/[0.08] text-xs font-medium text-slate-400 transition"
-          >
-            Ganti NIK
-          </button>
-        </div>
-      </div>
-
-      <!-- STATUS: TERKUNCI DI PERANGKAT LAIN (1 NIK = 1 HP) -->
-      <div id="deviceLockedWrap" class="hidden space-y-4">
-        <div class="p-4 rounded-2xl bg-orange-500/10 border border-orange-500/30 space-y-2">
-          <div class="flex items-center gap-2 text-orange-300 text-xs font-bold">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-            <span>NIK Sudah Terikat di HP Lain</span>
-          </div>
-          <p class="text-xs text-orange-200/85 leading-relaxed">
-            NIK <strong id="deviceLockedNik" class="font-mono text-white">---</strong> sudah terdaftar aktif di perangkat <strong id="deviceLockedHolder" class="text-orange-200">perangkat lain</strong>. Satu NIK dibatasi hanya untuk <strong>1 HP</strong>.
-          </p>
-          <p class="text-[11px] text-orange-300/75 leading-relaxed">
-            Jika kamu baru ganti HP atau menghapus data browser, minta M. Alvian untuk menekan <strong>Reset HP</strong> pada NIK kamu.
-          </p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="checkNikAccessStatus(currentPendingNik, false)"
-            class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/[0.08] text-xs font-semibold text-slate-200 transition"
-          >
-            Coba Masuk Lagi
-          </button>
-          <button
-            type="button"
-            onclick="resetRequestForm()"
-            class="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-white/[0.08] text-xs font-medium text-slate-400 transition"
-          >
-            Ganti NIK
-          </button>
-        </div>
-      </div>
-
-      <!-- STATUS: DITOLAK / DIBLOKIR -->
-      <div id="blockedStatusWrap" class="hidden space-y-4">
-        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-1.5">
-          <div class="flex items-center gap-2 text-rose-300 text-xs font-bold">
-            <i class="fa-solid fa-ban"></i>
-            <span>Akses Ditolak / Dinonaktifkan</span>
-          </div>
-          <p class="text-xs text-rose-200/80 leading-relaxed">
-            NIK <strong id="blockedUserNik" class="font-mono text-white">---</strong> tidak memiliki izin akses. Hubungi M. Alvian jika ini sebuah kekeliruan.
-          </p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="checkNikAccessStatus(currentPendingNik, false)"
-            class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/[0.08] text-xs font-semibold text-slate-200 transition"
-          >
-            Periksa Ulang Izin
-          </button>
-          <button
-            type="button"
-            onclick="resetRequestForm()"
-            class="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-white/[0.08] text-xs font-medium text-slate-400 transition"
-          >
-            Ganti NIK
-          </button>
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between text-[11px] text-slate-500">
-        <span>Oleh <strong class="text-slate-300">M. Alvian</strong></span>
-        <a
-          href="https://www.instagram.com/alviannnnm/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-slate-400 hover:text-pink-400 font-mono transition"
-        >
-          @alviannnnm
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Top Navigation Bar -->
-  <nav class="sticky top-0 z-30 bg-[#070b14]/85 backdrop-blur-xl border-b border-white/[0.07]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button
-          type="button"
-          onclick="registerSecretTap()"
-          class="touch-manipulation select-none w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center shadow-lg shadow-indigo-600/25 ring-1 ring-white/15 active:scale-95 transition"
-          title="Bank Soal & Jawaban"
-        >
-          <i class="fa-solid fa-magnifying-glass text-white text-sm"></i>
-        </button>
-        <a href="#" onclick="clearSearch(); return false;" class="group">
-          <span class="font-bold text-sm sm:text-base tracking-tight text-white block leading-tight">Bank Soal & Jawaban</span>
-          <span class="text-[11px] text-slate-400 block leading-none mt-0.5">Oleh <span class="text-slate-200 font-medium">M. Alvian</span></span>
-        </a>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button
-          id="navAdminBtn"
-          onclick="openAdminPanel()"
-          class="hidden px-2.5 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/35 text-xs font-semibold text-indigo-300 items-center gap-1.5 transition"
-          title="Kelola Izin Akses"
-        >
-          <i class="fa-solid fa-user-shield text-[11px]"></i>
-          <span class="hidden sm:inline">Izin</span>
-        </button>
-
-        <button
-          onclick="toggleStatusModal(true)"
-          class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/[0.08] hover:border-white/[0.15] text-xs font-medium text-slate-300 flex items-center gap-2 transition shadow-sm"
-          title="Lihat status database data1.json"
-        >
-          <span class="relative flex h-2 w-2">
-            <span id="dbPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-            <span id="dbDot" class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
-          </span>
-          <span id="dbBadgeLabel" class="font-mono text-[11px]">Terkunci</span>
-          <i class="fa-solid fa-chevron-right text-[10px] text-slate-500"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Sticky Search Section -->
-  <section class="sticky top-16 z-20 bg-[#070b14]/85 backdrop-blur-xl border-b border-white/[0.05] transition-all">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4">
-      <div id="heroHeader" class="text-center max-w-2xl mx-auto pt-3 pb-6 space-y-3">
-        <a
-          href="https://www.instagram.com/alviannnnm/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] text-slate-300 text-xs font-medium transition group"
-        >
-          <i class="fa-brands fa-instagram text-pink-400 text-sm group-hover:scale-110 transition"></i>
-          <span>M. Alvian</span>
-          <span class="text-slate-600">&bull;</span>
-          <span class="text-indigo-300 font-mono">@alviannnnm</span>
-        </a>
-
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-          Pencarian Soal dan Kunci Jawaban
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Silakan ketik potongan pertanyaan, kata kunci, atau tempelkan teks soal pada kolom di bawah. Halaman ini akan menampilkan jawaban yang sesuai maupun soal yang paling mendekati dari kumpulan berkas soal.
-        </p>
-      </div>
-
-      <div id="loadingWarning" class="max-w-3xl mx-auto mb-3.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl px-4 py-3 flex items-center gap-3 text-xs text-amber-200 shadow-sm">
-        <i class="fa-solid fa-circle-notch fa-spin text-amber-400 text-base shrink-0"></i>
-        <div class="leading-relaxed">
-          <span class="font-bold text-amber-300">Menyiapkan database:</span> Mengunduh indeks soal dari <span class="font-mono text-amber-100">data1.json</span>...
-        </div>
-      </div>
-
-      <div id="updateBanner" class="hidden max-w-3xl mx-auto mb-3.5 bg-indigo-500/15 border border-indigo-500/35 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-indigo-200">
-        <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-cloud-arrow-down text-indigo-400"></i>
-          <span>Tersedia pembaruan data pada <span class="font-mono">data1.json</span> di server.</span>
-        </div>
-        <button
-          onclick="forceSyncFromServer()"
-          class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shrink-0 transition"
-        >
-          Perbarui Sekarang
-        </button>
-      </div>
-
-      <div class="relative max-w-3xl mx-auto" onclick="handleLockedClick()">
-        <div class="relative flex items-center group">
-          <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 group-focus-within:text-indigo-400 transition pointer-events-none"></i>
-          <input
-            type="text"
-            id="searchInput"
-            disabled
-            placeholder="Harap tunggu sebentar..."
-            autocomplete="off"
-            class="w-full pl-11 pr-28 py-3.5 sm:py-4 rounded-2xl bg-slate-900/95 border border-white/[0.1] focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-sm sm:text-base text-white placeholder-slate-500 shadow-xl shadow-black/30 transition disabled:opacity-60 disabled:cursor-not-allowed"
-          />
-
-          <div class="absolute right-2.5 flex items-center gap-1.5">
-            <kbd class="hidden md:inline-flex items-center justify-center px-2 py-1 text-[10px] font-mono text-slate-500 bg-slate-800/80 border border-white/[0.07] rounded-lg">
-              /
-            </kbd>
-
-            <button
-              id="pasteBtn"
-              disabled
-              onclick="pasteFromClipboard()"
-              class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-indigo-600/25 transition active:scale-95"
-              title="Tempel teks soal dari clipboard"
-            >
-              <i class="fa-regular fa-paste"></i>
-              <span>Tempel</span>
-            </button>
-
-            <button
-              id="clearBtn"
-              onclick="clearSearch()"
-              class="hidden w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs border border-white/[0.08] transition"
-              title="Hapus pencarian"
-            >
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6">
-
-    <!-- HOME DASHBOARD VIEW -->
-    <div id="homeDashboard" class="space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div class="bg-slate-900/75 border border-white/[0.07] rounded-2xl p-4 sm:p-5 flex items-start justify-between">
-          <div>
-            <p class="text-xs font-medium text-slate-400">Total Soal Tersedia</p>
-            <p id="statUnique" class="text-2xl font-extrabold text-white mt-1 font-mono tracking-tight">0</p>
-            <p id="statUniqueSub" class="text-[11px] text-amber-400 mt-1 flex items-center gap-1">
-              <i class="fa-solid fa-spinner fa-spin text-[10px]"></i> Sedang memuat data...
-            </p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
-            <i class="fa-solid fa-book-open"></i>
-          </div>
-        </div>
-
-        <div class="bg-slate-900/75 border border-white/[0.07] rounded-2xl p-4 sm:p-5 flex items-start justify-between">
-          <div>
-            <p class="text-xs font-medium text-slate-400">Sumber Data</p>
-            <p id="statSourceCount" class="text-2xl font-extrabold text-white mt-1 font-mono tracking-tight">68 Berkas</p>
-            <p class="text-[11px] text-slate-400 mt-1">Tergabung dalam <span class="font-mono text-slate-300">data1.json</span></p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
-            <i class="fa-solid fa-database"></i>
-          </div>
-        </div>
-
-        <div class="bg-slate-900/75 border border-white/[0.07] rounded-2xl p-4 sm:p-5 flex items-start justify-between">
-          <div>
-            <p class="text-xs font-medium text-slate-400">Ukuran Indeks</p>
-            <p id="statSize" class="text-2xl font-extrabold text-white mt-1 font-mono tracking-tight">0 MB</p>
-            <p class="text-[11px] text-slate-400 mt-1">Soal ganda sudah dibersihkan</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
-            <i class="fa-solid fa-bolt"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Alert jika data1.json tidak ditemukan -->
-      <div id="emptyDbAlert" class="hidden bg-rose-950/30 border border-rose-500/30 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-          </div>
-          <div class="space-y-1">
-            <h3 class="text-sm font-bold text-rose-200">Berkas data1.json Tidak Ditemukan</h3>
-            <p class="text-xs text-rose-300/80 leading-relaxed">
-              Pastikan <code class="font-mono bg-black/30 px-1.5 py-0.5 rounded">data1.json</code> sudah diunggah sejajar dengan <code class="font-mono bg-black/30 px-1.5 py-0.5 rounded">index.html</code> pada repositori GitHub.
-            </p>
-          </div>
-        </div>
-        <button
-          onclick="forceSyncFromServer()"
-          class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-200 text-xs font-semibold shrink-0 transition"
-        >
-          <i class="fa-solid fa-rotate mr-1"></i> Muat Ulang
-        </button>
-      </div>
-    </div>
-
-    <!-- SEARCH RESULTS VIEW -->
-    <div id="searchResultsSection" class="hidden">
-      <div class="flex items-center justify-between text-xs text-slate-400 mb-3.5 px-1">
-        <span id="resultCountText" class="font-medium text-slate-300"></span>
-        <span class="text-slate-500 flex items-center gap-1.5">
-          <i class="fa-solid fa-arrow-down-short-wide text-indigo-400"></i> Diurutkan berdasarkan tingkat kemiripan
-        </span>
-      </div>
-
-      <div id="resultsContainer" class="space-y-3.5"></div>
-
-      <div id="loadMoreWrap" class="hidden mt-6 text-center">
-        <button
-          onclick="loadMore()"
-          class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/[0.1] text-xs font-semibold text-indigo-400 transition shadow-sm"
-        >
-          Tampilkan hasil lainnya
-        </button>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-white/[0.06] bg-slate-950/60 py-5 mt-8">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500">
-      <div>
-        Disusun oleh <span class="text-slate-200 font-semibold">M. Alvian</span>
-      </div>
-      <a
-        href="https://www.instagram.com/alviannnnm/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-slate-400 hover:text-pink-400 font-mono transition"
-      >
-        <i class="fa-brands fa-instagram text-pink-400"></i>
-        <span>@alviannnnm</span>
       </a>
-    </div>
-  </footer>
 
-  <!-- Modal Info Database -->
-  <div id="statusModal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
-    <div class="bg-slate-900 border border-white/[0.1] rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3.5 border-b border-white/[0.08]">
-        <div>
-          <h2 class="font-bold text-base text-white flex items-center gap-2">
-            <i class="fa-solid fa-database text-indigo-400"></i>
-            Status Database Soal
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Sumber terpadu <span class="font-mono">data1.json</span> (soal1–soal68)</p>
+      <button id="btnLockSecretIcon" class="secret-icon-btn" title="Alviatech">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <h1 id="tvLockTitle" class="lock-title">Akses Aplikasi Terkunci</h1>
+      <p class="lock-subtitle">Latihan soal by Alviatech • 1 NIK untuk 1 Perangkat</p>
+
+      <!-- Tab Pilihan Minta Izin / Login NIK -->
+      <div id="gateTabs" class="gate-tabs">
+        <button id="btnTabRequest" type="button" class="tab-btn active-indigo">Minta Izin Baru</button>
+        <button id="btnTabLogin" type="button" class="tab-btn">Sudah Punya NIK</button>
+      </div>
+
+      <!-- Form Permintaan Izin Baru -->
+      <div id="requestFormWrap" class="card form-box">
+        <label class="field-label" for="etReqName">Nama Lengkap / Panggilan</label>
+        <input id="etReqName" type="text" class="field-input" placeholder="Contoh: Moh Alvian" autocomplete="name" />
+
+        <label class="field-label" for="etReqNik" style="margin-top: 14px;">Nomor Induk Karyawan (NIK)</label>
+        <input id="etReqNik" type="tel" inputmode="numeric" maxlength="16" class="field-input" placeholder="Masukkan angka NIK" />
+
+        <button id="btnSubmitRequest" type="button" class="btn btn-indigo" style="margin-top: 18px;">Minta Izin Akses</button>
+      </div>
+
+      <!-- Form Login Langsung Pakai NIK -->
+      <div id="nikLoginWrap" class="card form-box hidden">
+        <label class="field-label" for="etDirectNik">Masukkan NIK yang Sudah Diizinkan</label>
+        <input id="etDirectNik" type="tel" inputmode="numeric" maxlength="16" class="field-input" placeholder="Contoh: 21041234" />
+
+        <button id="btnDirectLogin" type="button" class="btn btn-emerald" style="margin-top: 18px;">Langsung Masuk</button>
+      </div>
+
+      <!-- Status Menunggu Persetujuan -->
+      <div id="pendingStatusWrap" class="card form-box hidden">
+        <p id="tvPendingDetail" style="font-size: 13px; line-height: 1.5; color: #E2E8F0;">Permintaan terkirim...</p>
+        <button id="btnCheckStatusNow" type="button" class="btn btn-indigo" style="margin-top: 14px;">Cek Status Izin Sekarang</button>
+        <button id="btnResetFromPending" type="button" class="btn btn-slate" style="margin-top: 8px; height: 42px;">Ganti NIK / Ulangi Form</button>
+      </div>
+
+      <!-- Status Terkunci di HP Lain -->
+      <div id="deviceLockedWrap" class="card form-box hidden">
+        <p id="tvDeviceLockedDetail" style="font-size: 13px; line-height: 1.5; color: #FCA5A5;">NIK aktif di perangkat lain.</p>
+        <button id="btnRetryDeviceLock" type="button" class="btn btn-sky" style="margin-top: 14px;">Coba Verifikasi Ulang</button>
+        <button id="btnResetFromDeviceLock" type="button" class="btn btn-slate" style="margin-top: 8px; height: 42px;">Gunakan NIK Lain</button>
+      </div>
+
+      <!-- Status Diblokir -->
+      <div id="blockedStatusWrap" class="card form-box hidden">
+        <p id="tvBlockedDetail" style="font-size: 13px; line-height: 1.5; color: #FCA5A5;">Akses NIK dinonaktifkan.</p>
+        <button id="btnRecheckBlocked" type="button" class="btn btn-indigo" style="margin-top: 14px;">Cek Ulang Status</button>
+        <button id="btnResetFromBlocked" type="button" class="btn btn-slate" style="margin-top: 8px; height: 42px;">Kembali ke Form Awal</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. HALAMAN UTAMA APLIKASI (IDENTIK 1:1 DENGAN APK)                  -->
+    <!-- =================================================================== -->
+    <div id="mainContainer" class="hidden">
+      <!-- Header Top dengan Ikon Kaca Pembesar -->
+      <div class="top-header">
+        <button id="btnNavSecretIcon" class="nav-icon-btn" title="Cari">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <div class="brand-info">
+          <div class="brand-title">Latihan soal</div>
+          <div class="brand-sub">by Alviatech</div>
         </div>
-        <button onclick="toggleStatusModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+
+        <button id="btnNavAdmin" type="button" class="btn-admin-pill hidden">Admin</button>
+        <div id="btnDbStatus" class="status-pill">Siap</div>
       </div>
 
-      <div id="modalDetails" class="mt-4 space-y-2.5 text-xs"></div>
+      <!-- Keterangan Download APK -->
+      <a href="./latihansoal.apk" download="latihansoal.apk" class="apk-promo-banner">
+        <span class="apk-promo-text">
+          Ingin lebih cepat? Gunakan apknya segera! <span class="apk-promo-link">Klik disini untuk download</span>
+        </span>
+      </a>
 
-      <div class="mt-5 pt-3.5 border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs">
-        <span class="text-slate-400 font-medium" id="modalSummary"></span>
-        <button
-          onclick="forceSyncFromServer()"
-          class="px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-300 font-semibold flex items-center gap-1.5 shrink-0 transition"
-          title="Unduh ulang data1.json dari server"
-        >
-          <i class="fa-solid fa-rotate"></i> Sinkron Server
-        </button>
+      <!-- Banner Memuat / Sinkron -->
+      <div id="loadingBanner" class="card loading-banner hidden">
+        <div class="spinner"></div>
+        <span id="tvLoadingBannerText" style="font-size: 12px; color: #E2E8F0;">Sedang menyinkronkan database...</span>
       </div>
-    </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL LOGIN ADMIN FIREBASE AUTHENTICATION (TANPA PIN DI GITHUB)       -->
-  <!-- ===================================================================== -->
-  <div id="adminLoginModal" class="hidden fixed inset-0 z-[65] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overscroll-contain">
-    <div class="bg-slate-900 border border-white/[0.12] rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center">
-            <i class="fa-solid fa-shield-halved text-base"></i>
-          </div>
+      <!-- Kartu Pencarian & Tombol Aksi -->
+      <div class="card">
+        <div class="search-input-wrap">
+          <input id="etSearch" type="text" class="search-input" placeholder="Ketik soal, tempel, atau Scan Lens..." />
+          <button id="btnClearSearch" type="button" class="clear-btn hidden" title="Hapus">✕</button>
+        </div>
+
+        <div class="action-row">
+          <button id="btnPaste" type="button" class="action-btn" style="background: #1E293B;">Tempel</button>
+          <button id="btnScanCamera" type="button" class="action-btn" style="background: #4F46E5;">Kamera Lens</button>
+          <button id="btnScanGallery" type="button" class="action-btn" style="background: #059669;">Galeri</button>
+        </div>
+        <input id="inputCameraFile" type="file" accept="image/*" capture="environment" class="hidden" />
+        <input id="inputGalleryFile" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <!-- Kartu Status & Tombol Sinkron Database (Tanpa Info MB / data1.json) -->
+      <div id="homeDashboard" class="card stats-card">
+        <div class="stats-row">
           <div>
-            <h2 class="font-extrabold text-sm text-white">Login Admin</h2>
-            <p class="text-[11px] text-slate-400">Autentikasi Firebase M. Alvian</p>
+            <div class="stats-label">Total Soal Tersedia</div>
+            <div id="tvStatTotal" class="stats-total">0</div>
           </div>
+          <div id="tvStatStatus" class="stats-status">Database terupdate</div>
         </div>
-        <button
-          type="button"
-          onclick="closeAdminLoginModal()"
-          class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition"
-        >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+
+        <button id="btnForceSyncHome" type="button" class="btn btn-slate" style="margin-top: 14px;">Sinkron Database</button>
       </div>
 
-      <div class="space-y-3 text-xs">
-        <div>
-          <label for="adminEmailInput" class="block font-semibold text-slate-300 mb-1.5">Email Admin</label>
-          <input
-            type="email"
-            id="adminEmailInput"
-            placeholder="admin@email.com"
-            autocomplete="email"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/[0.1] focus:border-indigo-500 outline-none text-white placeholder-slate-500 transition"
-          />
-        </div>
+      <!-- Daftar Hasil Pencarian -->
+      <div id="searchResultsSection" class="results-section hidden">
+        <div id="tvResultCount" class="result-count">Ditemukan 0 hasil</div>
+        <div id="rvResults" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+    </div>
 
-        <div>
-          <label for="adminPasswordInput" class="block font-semibold text-slate-300 mb-1.5">Password Admin</label>
-          <div class="relative flex items-center">
-            <input
-              type="password"
-              id="adminPasswordInput"
-              placeholder="Masukkan password admin"
-              autocomplete="current-password"
-              onkeydown="if(event.key === 'Enter') submitAdminLogin()"
-              class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-slate-950/90 border border-white/[0.1] focus:border-indigo-500 outline-none text-white placeholder-slate-500 transition"
-            />
-            <button
-              type="button"
-              onclick="toggleAdminPasswordVisibility()"
-              class="absolute right-2.5 text-slate-400 hover:text-slate-200 p-1"
-              title="Tampilkan / Sembunyikan Password"
-            >
-              <i id="adminPassEyeIcon" class="fa-regular fa-eye"></i>
-            </button>
-          </div>
-        </div>
+  </div>
 
-        <button
-          type="button"
-          id="adminLoginSubmitBtn"
-          onclick="submitAdminLogin()"
-          class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition active:scale-[0.99]"
-        >
-          <i class="fa-solid fa-right-to-bracket"></i>
-          <span>Masuk ke Panel Kontrol</span>
-        </button>
+  <!-- ===================================================================== -->
+  <!-- 3. MODAL SCAN LENS (OCR + PUTAR 90 DERAJAT + SELEKSI TEKS)            -->
+  <!-- ===================================================================== -->
+  <div id="ocrModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong style="font-size: 15px;">Scan Lens • Pilih Teks Soal</strong>
+        <button id="btnOcrClose" type="button" class="clear-btn">✕</button>
+      </div>
+
+      <p style="font-size: 11.5px; color: #94A3B8; margin-bottom: 8px;">
+        Geser jari di atas gambar untuk menandai teks, atau ketuk Pilih Semua.
+      </p>
+
+      <div class="ocr-canvas-wrap">
+        <canvas id="ocrCanvas"></canvas>
+      </div>
+
+      <div style="display: flex; gap: 6px; margin-bottom: 10px;">
+        <button id="btnOcrRotate" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Putar 90°</button>
+        <button id="btnOcrSelectAll" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Pilih Semua</button>
+        <button id="btnOcrClearAll" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Bersihkan</button>
+      </div>
+
+      <textarea id="etOcrResultPreview" rows="3" style="width: 100%; background: #1E293B; border: 1px solid #334155; border-radius: 10px; padding: 10px; color: #FFF; font-size: 13px; margin-bottom: 10px;" placeholder="Hasil teks scan akan muncul di sini..."></textarea>
+
+      <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;">
+        <button id="btnOcrCopy" type="button" class="btn btn-slate" style="height: 42px;">Salin Teks</button>
+        <button id="btnOcrSearch" type="button" class="btn btn-indigo" style="height: 42px;">Cari Soal Ini</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL ADMIN PENGELOLA IZIN AKSES (KHUSUS ALVIN)                       -->
+  <!-- 4. MODAL PANEL ADMIN RAHASIA                                          -->
   <!-- ===================================================================== -->
-  <div id="adminModal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overscroll-contain">
-    <div class="bg-slate-900 border border-white/[0.12] rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Header Modal Admin -->
-      <div class="p-5 border-b border-white/[0.08] flex items-center justify-between gap-3">
-        <div>
-          <h2 class="font-extrabold text-base text-white flex items-center gap-2">
-            <i class="fa-solid fa-user-shield text-indigo-400"></i>
-            Panel Kontrol Akses
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Kelola izin akses & kunci perangkat (1 NIK = 1 HP)</p>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button
-            onclick="loadAdminRequests()"
-            class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs transition"
-            title="Segarkan Daftar"
-          >
-            <i class="fa-solid fa-rotate"></i>
-          </button>
-          <button
-            onclick="logoutAdmin()"
-            class="px-2.5 h-8 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 flex items-center justify-center gap-1 text-[11px] font-semibold transition"
-            title="Keluar dari Sesi Admin"
-          >
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>Keluar</span>
-          </button>
-          <button
-            onclick="closeAdminPanel()"
-            class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition"
-          >
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong style="font-size: 15px;">Panel Admin • Alviatech</strong>
+        <button id="btnAdminClose" type="button" class="clear-btn">✕</button>
       </div>
 
-      <!-- Tambah NIK Cepat / Buka Web Ini -->
-      <div class="px-5 py-3.5 bg-indigo-950/35 border-b border-white/[0.06] space-y-2.5 text-xs">
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-semibold text-indigo-200">Tambah / Izinkan NIK Langsung:</span>
-          <button
-            onclick="approveAdminSession()"
-            class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition"
-          >
-            Buka Web Ini (Admin)
-          </button>
-        </div>
-        <div class="flex items-center gap-2">
-          <input
-            type="text"
-            id="quickAddName"
-            placeholder="Nama"
-            maxlength="40"
-            class="w-1/2 px-3 py-2 rounded-xl bg-slate-950/90 border border-white/[0.1] text-xs text-white placeholder-slate-500 outline-none focus:border-indigo-500"
-          />
-          <input
-            type="text"
-            id="quickAddNik"
-            inputmode="numeric"
-            placeholder="NIK"
-            maxlength="16"
-            oninput="this.value = this.value.replace(/\D/g, '')"
-            onkeydown="if(event.key === 'Enter') quickApproveNik()"
-            class="w-1/2 px-3 py-2 rounded-xl bg-slate-950/90 border border-white/[0.1] text-xs font-mono text-white placeholder-slate-500 outline-none focus:border-indigo-500"
-          />
-          <button
-            onclick="quickApproveNik()"
-            class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shrink-0 transition"
-          >
-            Izinkan
-          </button>
-        </div>
+      <!-- Login Admin -->
+      <div id="adminLoginSection">
+        <label class="field-label">Email Admin</label>
+        <input id="etAdminEmail" type="email" class="field-input" placeholder="Email admin Firebase" />
+        <label class="field-label" style="margin-top: 10px;">Password</label>
+        <input id="etAdminPassword" type="password" class="field-input" placeholder="Password" />
+        <button id="btnAdminLoginSubmit" type="button" class="btn btn-indigo" style="margin-top: 14px;">Masuk Panel</button>
       </div>
 
-      <!-- Kolom Pencarian & Filter Status -->
-      <div class="px-5 py-3 bg-slate-950/60 border-b border-white/[0.06] space-y-2.5 text-xs">
-        <div class="relative flex items-center">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-500 text-[11px] pointer-events-none"></i>
-          <input
-            type="text"
-            id="adminSearchInput"
-            placeholder="Cari nama atau NIK terdaftar..."
-            oninput="onAdminSearchInput(this.value)"
-            class="w-full pl-8 pr-8 py-2 rounded-xl bg-slate-900 border border-white/[0.08] focus:border-indigo-500 outline-none text-xs text-white placeholder-slate-500 transition"
-          />
-          <button
-            id="adminClearSearchBtn"
-            onclick="clearAdminSearch()"
-            class="hidden absolute right-2 w-5 h-5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-[10px]"
-            title="Hapus pencarian"
-          >
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+      <!-- Dashboard Admin -->
+      <div id="adminPanelSection" class="hidden">
+        <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+          <button id="btnAdminUnlockApp" type="button" class="btn btn-emerald" style="height: 36px; font-size: 11px;">Buka App (Admin)</button>
+          <button id="btnAdminRefresh" type="button" class="btn btn-sky" style="height: 36px; font-size: 11px;">Refresh</button>
+          <button id="btnAdminLogout" type="button" class="btn btn-rose" style="height: 36px; font-size: 11px;">Keluar</button>
         </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          <button
-            type="button"
-            id="filterBtn_all"
-            onclick="setAdminFilter('all')"
-            class="px-2.5 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white shrink-0 transition"
-          >
-            Semua (<span id="count_all">0</span>)
-          </button>
-          <button
-            type="button"
-            id="filterBtn_pending"
-            onclick="setAdminFilter('pending')"
-            class="px-2.5 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-400 hover:text-slate-200 shrink-0 transition"
-          >
-            Menunggu (<span id="count_pending">0</span>)
-          </button>
-          <button
-            type="button"
-            id="filterBtn_approved"
-            onclick="setAdminFilter('approved')"
-            class="px-2.5 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-400 hover:text-slate-200 shrink-0 transition"
-          >
-            Diizinkan (<span id="count_approved">0</span>)
-          </button>
-          <button
-            type="button"
-            id="filterBtn_blocked"
-            onclick="setAdminFilter('blocked')"
-            class="px-2.5 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-400 hover:text-slate-200 shrink-0 transition"
-          >
-            Diblokir (<span id="count_blocked">0</span>)
-          </button>
+        <div style="background: #1E293B; padding: 10px; border-radius: 12px; margin-bottom: 10px;">
+          <div style="font-size: 11.5px; font-weight: 700; margin-bottom: 6px;">Tambah / Izinkan NIK Cepat</div>
+          <div style="display: flex; gap: 6px;">
+            <input id="etQuickName" type="text" class="field-input" style="height: 38px; font-size: 12px;" placeholder="Nama" />
+            <input id="etQuickNik" type="tel" class="field-input" style="height: 38px; font-size: 12px;" placeholder="NIK" />
+            <button id="btnQuickApprove" type="button" class="btn btn-emerald" style="width: 90px; height: 38px; font-size: 12px;">Izinkan</button>
+          </div>
         </div>
 
-        <div id="approveAllBanner" class="hidden pt-1 flex items-center justify-between gap-2">
-          <span class="text-[11px] text-amber-300">
-            Ada <strong id="pendingBannerCount">0</strong> permintaan menunggu izin.
-          </span>
-          <button
-            type="button"
-            id="approveAllBtn"
-            onclick="approveAllPending()"
-            class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/35 text-emerald-300 font-semibold text-[11px] transition"
-          >
-            <i class="fa-solid fa-check-double mr-1"></i> Izinkan Semua
-          </button>
-        </div>
-      </div>
+        <button id="btnApproveAllPending" type="button" class="btn btn-emerald hidden" style="height: 38px; font-size: 12px; margin-bottom: 10px;">Izinkan Semua</button>
 
-      <!-- Daftar Permintaan & Pengguna -->
-      <div id="adminRequestList" class="p-5 overflow-y-auto space-y-3 flex-1 text-xs">
-        <div class="text-center py-8 text-slate-400">Memuat daftar permintaan...</div>
+        <input id="etAdminSearch" type="text" class="field-input" style="height: 38px; font-size: 12px; margin-bottom: 8px;" placeholder="Cari nama atau NIK..." />
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px;">
+          <button type="button" class="admin-mini-btn filter-btn" data-filter="all" style="background: #4F46E5;">Semua</button>
+          <button type="button" class="admin-mini-btn filter-btn" data-filter="pending" style="background: #1E293B;">Pending</button>
+          <button type="button" class="admin-mini-btn filter-btn" data-filter="approved" style="background: #1E293B;">Aktif</button>
+          <button type="button" class="admin-mini-btn filter-btn" data-filter="blocked" style="background: #1E293B;">Kunci</button>
+        </div>
+
+        <div id="tvAdminStatusInfo" style="font-size: 11px; color: #94A3B8; margin-bottom: 8px;">Memuat...</div>
+        <div id="adminUsersContainer"></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notifikasi -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-full bg-slate-800 border border-white/15 text-white text-xs font-semibold shadow-2xl flex items-center gap-2">
-    <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
-    <span id="toastMsg">Tersalin!</span>
-  </div>
+  <div id="toastBox" class="toast hidden"></div>
 
   <script>
-    // =========================================================================
-    // 1. KONFIGURASI FIREBASE AUTH & DATABASE (TANPA PASSWORD DI KODE)
-    // =========================================================================
-    const firebaseConfig = {
-      apiKey: "AIzaSyC_Yuv2sw3Z7rCTv7rEf7O0CC0Qp-vRxls",
-      authDomain: "trafficview-c2caf.firebaseapp.com",
-      databaseURL: "https://trafficview-c2caf-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "trafficview-c2caf",
-      storageBucket: "trafficview-c2caf.firebasestorage.app",
-      messagingSenderId: "575121797817",
-      appId: "1:575121797817:web:80efddc3c8eaa90bd56168"
-    };
-
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const FIREBASE_DB_URL = firebaseConfig.databaseURL;
+    const FIREBASE_DB_URL = "https://trafficview-c2caf-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const FIREBASE_API_KEY = "AIzaSyC_Yuv2sw3Z7rCTv7rEf7O0CC0Qp-vRxls";
     const ADMIN_UID = "uPhmSoVXyJVl9FpeLvJtv1YJPu52";
-
-    const DATA_FILE = "data1.json";
-    const IDB_NAME = "BankSoalCache_Alvian";
-    const IDB_STORE = "indexStore";
-    const IDB_KEY = "data1_json_index_v1";
-    const IDB_AUTH_KEY = "auth_nik_state_v1";
-    const IDB_DEVICE_KEY = "device_fingerprint_id_v1";
+    const DATA_JSON_URL = "https://alvin170501.github.io/ft.testeralvin/data1.json";
+    const CACHE_DB_NAME = "alviatech_soal_cache_v1";
 
     const STOPWORDS = new Set([
       "apa", "yang", "di", "ke", "dari", "pada", "adalah", "yaitu", "yakni",
@@ -818,2010 +792,173 @@
       "bisa", "harus", "antara", "bawah", "atas", "kecuali", "dimaksud"
     ]);
 
-    let currentAdminUser = null;
+    // Identitas Perangkat Unik (1 NIK = 1 Browser/HP)
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem("alviatech_device_id");
+      if (!id) {
+        id = "web_" + Math.random().toString(36).substring(2, 10) + "_" + Date.now().toString(36);
+        localStorage.setItem("alviatech_device_id", id);
+      }
+      return id;
+    }
+
+    function getDeviceLabel() {
+      const ua = navigator.userAgent || "";
+      if (/Android/i.test(ua)) {
+        const m = ua.match(/Android\s([0-9.]+);\s([^;)]+)/);
+        return m ? `${m[2].trim()} (Android ${m[1]} Web)` : "Android Browser";
+      }
+      if (/iPhone|iPad/i.test(ua)) return "iOS Safari/Browser";
+      return "Web Browser (" + (navigator.platform || "Desktop") + ")";
+    }
+
+    const DEVICE_ID = getOrCreateDeviceId();
+    const DEVICE_LABEL = getDeviceLabel();
+
+    // State Aplikasi
     let isAccessApproved = false;
     let isDatabaseReady = false;
-    let isCurrentlyLoading = false;
-    let accessPollTimer = null;
-    let activeWatchTimer = null;
-    let secretTapCount = 0;
-    let secretTapTimer = null;
+    let isSyncingNow = false;
     let currentPendingNik = "";
-    let currentDeviceId = "";
+    let activeGateTab = "request"; // FIX BUG: Kunci state tab agar tidak mental balik ke Minta Izin
+    let currentLockScreenState = "idle";
 
+    let bankSoal = [];
+    let uniqueVocab = [];
+    let secretTapCount = 0;
+    let lastSecretTapTime = 0;
+    let pollTimer = null;
+    let sessionWatchTimer = null;
     let adminAllUsers = [];
     let adminFilterStatus = "all";
     let adminSearchQuery = "";
 
-    let bankSoal = [];
-    let uniqueVocab = [];
-    let fileSizeMB = 0;
-    let currentMatches = [];
-    let currentHighlightWords = [];
-    let visibleLimit = 25;
-    let debounceTimer = null;
+    const $ = (id) => document.getElementById(id);
 
-    const searchInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clearBtn");
-    const pasteBtn = document.getElementById("pasteBtn");
-    const loadingWarning = document.getElementById("loadingWarning");
-    const updateBanner = document.getElementById("updateBanner");
-    const heroHeader = document.getElementById("heroHeader");
-    const homeDashboard = document.getElementById("homeDashboard");
-    const searchResultsSection = document.getElementById("searchResultsSection");
-    const resultsContainer = document.getElementById("resultsContainer");
-    const resultCountText = document.getElementById("resultCountText");
-    const loadMoreWrap = document.getElementById("loadMoreWrap");
-
-    // Pantau status login Admin Firebase
-    auth.onAuthStateChanged((user) => {
-      const navBtn = document.getElementById("navAdminBtn");
-      if (user && user.uid === ADMIN_UID) {
-        currentAdminUser = user;
-        navBtn.classList.remove("hidden");
-        navBtn.classList.add("inline-flex");
-      } else {
-        currentAdminUser = null;
-        navBtn.classList.add("hidden");
-        navBtn.classList.remove("inline-flex");
-        if (user) {
-          auth.signOut().catch(() => {});
-        }
-      }
-    });
-
-    function waitForAuthReady() {
-      if (typeof auth.authStateReady === "function") {
-        return auth.authStateReady();
-      }
-      return new Promise((resolve) => {
-        const unsub = auth.onAuthStateChanged(() => {
-          unsub();
-          resolve();
-        });
-      });
+    function showToast(msg) {
+      const box = $("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add("hidden"), 3000);
     }
 
-    async function getAdminAuthQuery() {
-      if (!currentAdminUser || currentAdminUser.uid !== ADMIN_UID) {
-        throw new Error("Sesi admin tidak aktif");
-      }
-      const token = await currentAdminUser.getIdToken();
-      return `auth=${encodeURIComponent(token)}`;
+    function formatWaktuWIB() {
+      const d = new Date();
+      return d.toLocaleString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }) + " WIB";
+    }
+
+    function formatJamWIB() {
+      const d = new Date();
+      return d.toLocaleTimeString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).replace(".", ":") + " WIB";
     }
 
     // =========================================================================
-    // 2. IDENTITAS PERANGKAT UNIK (1 NIK = 1 HP)
+    // 1. SISTEM GERBANG & LOGIN NIK (FIX BUG MENTAL KE TAB MINTA IZIN)
     // =========================================================================
-    async function getOrCreateDeviceId() {
-      if (currentDeviceId) return currentDeviceId;
-
-      let id = localStorage.getItem("sv_device_id_v1") || "";
-
-      if (!id) {
-        try {
-          const db = await openCacheDB();
-          id = await new Promise((resolve) => {
-            const tx = db.transaction(IDB_STORE, "readonly");
-            const req = tx.objectStore(IDB_STORE).get(IDB_DEVICE_KEY);
-            req.onsuccess = () => resolve(req.result || "");
-            req.onerror = () => resolve("");
-          });
-        } catch {}
-      }
-
-      if (!id) {
-        const rand = Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 6);
-        id = `dev_${Date.now().toString(36)}_${rand}`;
-      }
-
-      currentDeviceId = id;
-      try {
-        localStorage.setItem("sv_device_id_v1", id);
-        const db = await openCacheDB();
-        await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put(id, IDB_DEVICE_KEY);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        });
-      } catch {}
-
-      return id;
-    }
-
-    function getFullDeviceLabel() {
-      return `${getDeviceSummary()} (${window.screen.width}x${window.screen.height})`;
-    }
-
-    // =========================================================================
-    // 3. SISTEM KUNCI AKSES BERBASIS NAMA, NIK & PENGUNCIAN PERANGKAT
-    // =========================================================================
-    let savedName = localStorage.getItem("sv_req_name_v1") || "";
-    let savedNik = localStorage.getItem("sv_req_nik_v1") || "";
-    if (savedName) document.getElementById("requesterNameInput").value = savedName;
-    if (savedNik) {
-      document.getElementById("requesterNikInput").value = savedNik;
-      document.getElementById("directNikInput").value = savedNik;
-    }
-
-    async function saveAuthBackup(approved, name = "", nik = "", pending = false) {
-      try {
-        if (name) {
-          savedName = name;
-          localStorage.setItem("sv_req_name_v1", name);
-        }
-        if (nik) {
-          savedNik = nik;
-          localStorage.setItem("sv_req_nik_v1", nik);
-        }
-        if (approved) {
-          localStorage.setItem("sv_approved_nik_v1", nik || savedNik || "ADMIN");
-          localStorage.removeItem("sv_pending_nik_v1");
-        } else {
-          localStorage.removeItem("sv_approved_nik_v1");
-          if (pending && nik) {
-            localStorage.setItem("sv_pending_nik_v1", nik);
-          } else {
-            localStorage.removeItem("sv_pending_nik_v1");
-          }
-        }
-
-        const db = await openCacheDB();
-        await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put({
-            name: savedName,
-            nik: savedNik,
-            approved: Boolean(approved),
-            pending: Boolean(pending)
-          }, IDB_AUTH_KEY);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        });
-      } catch {}
-    }
-
-    async function readAuthBackup() {
-      try {
-        const db = await openCacheDB();
-        return await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, "readonly");
-          const req = tx.objectStore(IDB_STORE).get(IDB_AUTH_KEY);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        });
-      } catch {
-        return null;
-      }
-    }
-
-    function switchGateTab(tab) {
-      const tabReq = document.getElementById("tabRequestBtn");
-      const tabLog = document.getElementById("tabLoginBtn");
-      const reqWrap = document.getElementById("requestFormWrap");
-      const logWrap = document.getElementById("nikLoginWrap");
+    function switchGateTab(tab, preserveInput = true) {
+      activeGateTab = tab;
+      const btnReq = $("btnTabRequest");
+      const btnLog = $("btnTabLogin");
+      const reqWrap = $("requestFormWrap");
+      const logWrap = $("nikLoginWrap");
 
       if (tab === "login") {
-        tabLog.className = "py-2 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow transition";
-        tabReq.className = "py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+        btnLog.classList.add("active-emerald");
+        btnReq.classList.remove("active-indigo");
         reqWrap.classList.add("hidden");
         logWrap.classList.remove("hidden");
-        const typedNik = document.getElementById("requesterNikInput").value.trim();
-        if (typedNik && !document.getElementById("directNikInput").value.trim()) {
-          document.getElementById("directNikInput").value = typedNik;
+
+        if (preserveInput) {
+          const typedNik = $("etReqNik").value.trim();
+          if (typedNik && !$("etDirectNik").value.trim()) {
+            $("etDirectNik").value = typedNik;
+          }
         }
-        document.getElementById("directNikInput").focus();
       } else {
-        tabReq.className = "py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow transition";
-        tabLog.className = "py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+        btnReq.classList.add("active-indigo");
+        btnLog.classList.remove("active-emerald");
         logWrap.classList.add("hidden");
         reqWrap.classList.remove("hidden");
-        const typedNik = document.getElementById("directNikInput").value.trim();
-        if (typedNik && !document.getElementById("requesterNikInput").value.trim()) {
-          document.getElementById("requesterNikInput").value = typedNik;
-        }
       }
     }
 
     function showLockState(state, userName = "", userNik = "", extraHolder = "") {
-      const lockScreen = document.getElementById("lockScreen");
-      const gateTabs = document.getElementById("gateTabs");
-      const reqWrap = document.getElementById("requestFormWrap");
-      const logWrap = document.getElementById("nikLoginWrap");
-      const pendWrap = document.getElementById("pendingStatusWrap");
-      const blockWrap = document.getElementById("blockedStatusWrap");
-      const devLockWrap = document.getElementById("deviceLockedWrap");
-      const lockTitle = document.getElementById("lockTitle");
-      const lockIcon = document.getElementById("lockHeaderIcon");
-
       if (userNik) currentPendingNik = userNik;
+      currentLockScreenState = state;
 
-      lockScreen.classList.remove("hidden");
-      gateTabs.classList.add("hidden");
-      reqWrap.classList.add("hidden");
-      logWrap.classList.add("hidden");
-      pendWrap.classList.add("hidden");
-      blockWrap.classList.add("hidden");
-      devLockWrap.classList.add("hidden");
+      $("lockContainer").classList.remove("hidden");
+      $("mainContainer").classList.add("hidden");
+
+      $("gateTabs").classList.add("hidden");
+      $("requestFormWrap").classList.add("hidden");
+      $("nikLoginWrap").classList.add("hidden");
+      $("pendingStatusWrap").classList.add("hidden");
+      $("deviceLockedWrap").classList.add("hidden");
+      $("blockedStatusWrap").classList.add("hidden");
 
       if (state === "pending") {
-        lockTitle.textContent = "Menunggu Izin Akses";
-        lockIcon.className = "fa-solid fa-clock text-amber-400 text-lg";
-        document.getElementById("pendingUserName").textContent = userName || savedName || "Pengguna";
-        document.getElementById("pendingUserNik").textContent = userNik || savedNik || "-";
-        pendWrap.classList.remove("hidden");
+        $("tvLockTitle").textContent = "Menunggu Izin Akses";
+        $("tvPendingDetail").textContent = `Permintaan atas nama ${userName} (NIK: ${userNik}) sudah terkirim dari perangkat ini. Halaman akan terbuka otomatis begitu diizinkan.`;
+        $("pendingStatusWrap").classList.remove("hidden");
       } else if (state === "device_locked") {
-        lockTitle.textContent = "Terkunci di HP Lain";
-        lockIcon.className = "fa-solid fa-mobile-screen-button text-orange-400 text-lg";
-        document.getElementById("deviceLockedNik").textContent = userNik || savedNik || "-";
-        document.getElementById("deviceLockedHolder").textContent = extraHolder || "perangkat lain";
-        devLockWrap.classList.remove("hidden");
+        $("tvLockTitle").textContent = "Terkunci di Perangkat Lain";
+        $("tvDeviceLockedDetail").textContent = `NIK ${userNik} sudah terdaftar aktif di perangkat ${extraHolder}. Satu NIK dibatasi hanya untuk 1 perangkat.`;
+        $("deviceLockedWrap").classList.remove("hidden");
       } else if (state === "blocked") {
-        lockTitle.textContent = "Akses Dinonaktifkan";
-        lockIcon.className = "fa-solid fa-ban text-rose-400 text-lg";
-        document.getElementById("blockedUserNik").textContent = userNik || savedNik || "-";
-        blockWrap.classList.remove("hidden");
+        $("tvLockTitle").textContent = "Akses Dinonaktifkan";
+        $("tvBlockedDetail").textContent = `NIK ${userNik} tidak memiliki izin akses. Hubungi M. Alvian jika ini sebuah kekeliruan.`;
+        $("blockedStatusWrap").classList.remove("hidden");
       } else {
-        lockTitle.textContent = "Akses Web Terkunci";
-        lockIcon.className = "fa-solid fa-lock text-indigo-400 text-lg";
-        gateTabs.classList.remove("hidden");
-        switchGateTab("request");
+        $("tvLockTitle").textContent = "Akses Aplikasi Terkunci";
+        $("gateTabs").classList.remove("hidden");
+        // Pertahankan tab yang sedang dipilih user (tidak dipaksa balik ke "request")
+        switchGateTab(activeGateTab, true);
       }
     }
 
-    function startActiveSessionWatch(nik) {
-      clearInterval(activeWatchTimer);
-      if (!nik || nik === "ADMIN") return;
-      activeWatchTimer = setInterval(() => {
-        if (isAccessApproved && document.visibilityState === "visible") {
-          checkNikAccessStatus(nik, true);
-        }
-      }, 15000);
+    function isAdminLoggedIn() {
+      return localStorage.getItem("admin_uid") === ADMIN_UID &&
+             !!localStorage.getItem("admin_refresh_token");
     }
 
-    function unlockApplication(userName = "", userNik = "") {
-      saveAuthBackup(true, userName, userNik, false);
+    function initGate() {
+      const savedName = localStorage.getItem("saved_name") || "";
+      const savedNik = localStorage.getItem("saved_nik") || "";
+      $("etReqName").value = savedName;
+      $("etReqNik").value = savedNik;
+      $("etDirectNik").value = savedNik;
 
-      if (isAccessApproved) return;
-      isAccessApproved = true;
-      clearInterval(accessPollTimer);
-      document.getElementById("lockScreen").classList.add("hidden");
-      startActiveSessionWatch(userNik);
-      trackVisitorSilently();
-      loadDatabase();
-    }
-
-    function lockApplicationAgain(state = "blocked", nik = "", extraHolder = "") {
-      isAccessApproved = false;
-      isDatabaseReady = false;
-      clearInterval(activeWatchTimer);
-      saveAuthBackup(false, savedName, nik || savedNik, false);
-      bankSoal = [];
-      uniqueVocab = [];
-      searchInput.value = "";
-      searchInput.disabled = true;
-      pasteBtn.disabled = true;
-      document.getElementById("dbBadgeLabel").textContent = "Terkunci";
-      document.getElementById("dbDot").className = "relative inline-flex rounded-full h-2 w-2 bg-rose-400";
-      showLockState(state, savedName, nik || savedNik, extraHolder);
-    }
-
-    async function fetchNikRecord(nik) {
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-      const [appRes, reqRes] = await Promise.all([
-        fetch(`${cleanUrl}/approved_niks/${nik}.json?t=${Date.now()}`, { cache: "no-store" }),
-        fetch(`${cleanUrl}/access_requests/${nik}.json?t=${Date.now()}`, { cache: "no-store" })
-      ]);
-      const appData = appRes.ok ? await appRes.json() : null;
-      const reqData = reqRes.ok ? await reqRes.json() : null;
-      return { appData, reqData, readDenied: appRes.status === 401 || reqRes.status === 401 };
-    }
-
-    async function claimDeviceBinding(nik, nama, myDeviceId, hasReqRecord = true) {
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-      const devLabel = getFullDeviceLabel();
-      const nowWIB = formatWaktuWIB();
-      const ts = Date.now();
-
-      const writes = [
-        fetch(`${cleanUrl}/approved_niks/${nik}.json`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            nik,
-            nama,
-            status: "approved",
-            bound_device_id: myDeviceId,
-            bound_device_name: devLabel,
-            bound_time: nowWIB,
-            timestamp: ts
-          })
-        })
-      ];
-
-      if (hasReqRecord) {
-        writes.push(
-          fetch(`${cleanUrl}/access_requests/${nik}.json`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              nik,
-              nama,
-              status: "approved",
-              device_id: myDeviceId,
-              bound_device_id: myDeviceId,
-              bound_device_name: devLabel,
-              perangkat: devLabel,
-              waktu: nowWIB,
-              timestamp: ts
-            })
-          })
-        );
+      if (isAdminLoggedIn()) {
+        $("btnNavAdmin").classList.remove("hidden");
       }
 
-      await Promise.all(writes);
-
-      // Verifikasi ulang singkat untuk memastikan HP ini yang memegang kunci
-      await new Promise(r => setTimeout(r, 320));
-      const verify = await fetchNikRecord(nik);
-      const winnerId =
-        (verify.appData && verify.appData.bound_device_id) ||
-        (verify.reqData && verify.reqData.bound_device_id) ||
-        "";
-      const winnerName =
-        (verify.appData && verify.appData.bound_device_name) ||
-        (verify.reqData && verify.reqData.bound_device_name) ||
-        "perangkat lain";
-
-      return { ok: winnerId === myDeviceId, winnerName };
-    }
-
-    async function submitAccessRequest() {
-      const nameInput = document.getElementById("requesterNameInput");
-      const nikInput = document.getElementById("requesterNikInput");
-      const nama = nameInput.value.trim();
-      const nik = nikInput.value.replace(/\D/g, "").trim();
-
-      if (nama.length < 2) {
-        showToast("Masukkan nama lengkap atau panggilan kamu.", "warning");
-        nameInput.focus();
-        return;
-      }
-
-      if (!/^\d{6,16}$/.test(nik)) {
-        showToast("Masukkan NIK yang valid (6–16 digit angka).", "warning");
-        nikInput.focus();
-        return;
-      }
-
-      const btn = document.getElementById("submitRequestBtn");
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-xs"></i><span>Memeriksa perangkat...</span>`;
-
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-      try {
-        const myDeviceId = await getOrCreateDeviceId();
-        const devLabel = getFullDeviceLabel();
-        const { appData, reqData } = await fetchNikRecord(nik);
-
-        const isBlocked =
-          (appData && appData.status === "blocked") ||
-          (reqData && reqData.status === "blocked");
-
-        if (isBlocked) {
-          await saveAuthBackup(false, nama, nik, false);
-          showLockState("blocked", nama, nik);
-          showToast("Akses untuk NIK ini dinonaktifkan.", "warning");
-          return;
-        }
-
-        const isApproved =
-          (appData && appData.status === "approved") ||
-          (reqData && reqData.status === "approved");
-
-        const boundDeviceId =
-          (appData && appData.bound_device_id) ||
-          (reqData && reqData.bound_device_id) ||
-          "";
-        const boundDeviceName =
-          (appData && appData.bound_device_name) ||
-          (reqData && reqData.bound_device_name) ||
-          (reqData && reqData.perangkat) ||
-          "perangkat lain";
-
-        if (isApproved) {
-          const finalName = nama || (appData && appData.nama) || (reqData && reqData.nama) || "Pengguna";
-
-          if (boundDeviceId && boundDeviceId !== myDeviceId) {
-            await saveAuthBackup(false, finalName, nik, false);
-            showLockState("device_locked", finalName, nik, boundDeviceName);
-            showToast("NIK ini sudah terikat di HP lain.", "warning");
-            return;
-          }
-
-          if (!boundDeviceId) {
-            const claim = await claimDeviceBinding(nik, finalName, myDeviceId, Boolean(reqData));
-            if (!claim.ok) {
-              showLockState("device_locked", finalName, nik, claim.winnerName);
-              showToast("NIK sudah diklaim oleh perangkat lain.", "warning");
-              return;
-            }
-          }
-
-          unlockApplication(finalName, nik);
-          showToast("NIK terverifikasi untuk HP ini. Langsung masuk!", "success");
-          return;
-        }
-
-        const reqDeviceId = (reqData && reqData.device_id) || "";
-        if (reqData && reqData.status === "pending" && reqDeviceId && reqDeviceId !== myDeviceId) {
-          showLockState("device_locked", nama, nik, reqData.perangkat || "perangkat lain");
-          showToast("NIK ini sedang diajukan dari HP lain.", "warning");
-          return;
-        }
-
-        const payload = {
-          nik,
-          nama,
-          status: "pending",
-          device_id: myDeviceId,
-          perangkat: devLabel,
-          waktu: formatWaktuWIB(),
-          timestamp: Date.now()
-        };
-
-        const writeRes = await fetch(`${cleanUrl}/access_requests/${nik}.json`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        if (!writeRes.ok) {
-          throw new Error(`HTTP ${writeRes.status}`);
-        }
-
-        await saveAuthBackup(false, nama, nik, true);
-        showLockState("pending", nama, nik);
-        startAccessPolling(nik);
-        showToast("Permintaan akses terkirim. Menunggu izin M. Alvian.", "success");
-      } catch (err) {
-        showToast(`Gagal mengirim ke Firebase (${err.message || "koneksi"}).`, "warning");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane text-xs"></i><span>Minta Izin Akses</span>`;
-      }
-    }
-
-    async function loginWithNikOnly() {
-      const nikInput = document.getElementById("directNikInput");
-      const nik = nikInput.value.replace(/\D/g, "").trim();
-
-      if (!/^\d{6,16}$/.test(nik)) {
-        showToast("Masukkan NIK yang valid (6–16 digit angka).", "warning");
-        nikInput.focus();
-        return;
-      }
-
-      const btn = document.getElementById("directLoginBtn");
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-xs"></i><span>Memverifikasi HP...</span>`;
-
-      try {
-        const myDeviceId = await getOrCreateDeviceId();
-        const { appData, reqData, readDenied } = await fetchNikRecord(nik);
-        if (readDenied) {
-          showToast("Rules Firebase menolak baca data (401).", "warning");
-          return;
-        }
-
-        const record = appData || reqData;
-
-        if (!record) {
-          showToast("NIK belum terdaftar. Silakan isi Nama & NIK untuk minta izin.", "warning");
-          document.getElementById("requesterNikInput").value = nik;
-          switchGateTab("request");
-          document.getElementById("requesterNameInput").focus();
-          return;
-        }
-
-        const status = (appData && appData.status) || (reqData && reqData.status) || "pending";
-        const nama = record.nama || savedName || "Pengguna";
-        const boundDeviceId =
-          (appData && appData.bound_device_id) ||
-          (reqData && reqData.bound_device_id) ||
-          "";
-        const boundDeviceName =
-          (appData && appData.bound_device_name) ||
-          (reqData && reqData.bound_device_name) ||
-          (reqData && reqData.perangkat) ||
-          "perangkat lain";
-
-        if (status === "approved") {
-          if (boundDeviceId && boundDeviceId !== myDeviceId) {
-            await saveAuthBackup(false, nama, nik, false);
-            showLockState("device_locked", nama, nik, boundDeviceName);
-            showToast("NIK ini sudah terikat di HP lain.", "warning");
-            return;
-          }
-
-          if (!boundDeviceId) {
-            const claim = await claimDeviceBinding(nik, nama, myDeviceId, Boolean(reqData));
-            if (!claim.ok) {
-              showLockState("device_locked", nama, nik, claim.winnerName);
-              showToast("NIK sudah diklaim oleh perangkat lain.", "warning");
-              return;
-            }
-          }
-
-          unlockApplication(nama, nik);
-          showToast(`Selamat datang, ${nama}!`, "success");
-        } else if (status === "blocked") {
-          await saveAuthBackup(false, nama, nik, false);
-          showLockState("blocked", nama, nik);
-          showToast("Akses untuk NIK ini dinonaktifkan.", "warning");
-        } else {
-          const reqDeviceId = (reqData && reqData.device_id) || "";
-          if (reqDeviceId && reqDeviceId !== myDeviceId) {
-            showLockState("device_locked", nama, nik, reqData.perangkat || "perangkat lain");
-            showToast("NIK ini sedang menunggu izin di HP lain.", "warning");
-            return;
-          }
-
-          await saveAuthBackup(false, nama, nik, true);
-          showLockState("pending", nama, nik);
-          startAccessPolling(nik);
-          showToast("Permintaan NIK ini masih menunggu izin M. Alvian.", "warning");
-        }
-      } catch {
-        showToast("Gagal memverifikasi NIK. Periksa koneksi internet.", "warning");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-right-to-bracket text-xs"></i><span>Langsung Masuk</span>`;
-      }
-    }
-
-    async function checkNikAccessStatus(nik, silent = true) {
-      if (!nik || nik === "ADMIN") return;
-      try {
-        const myDeviceId = await getOrCreateDeviceId();
-        const { appData, reqData, readDenied } = await fetchNikRecord(nik);
-        if (readDenied) {
-          if (!silent) showToast("Rules Firebase belum mengizinkan baca data (401).", "warning");
-          return;
-        }
-
-        if (!appData && !reqData) {
-          if (isAccessApproved) {
-            lockApplicationAgain("idle", nik);
-          } else {
-            await saveAuthBackup(false, savedName, nik, false);
-            showLockState("idle");
-          }
-          return;
-        }
-
-        const status = (appData && appData.status) || (reqData && reqData.status) || "pending";
-        const nama = (reqData && reqData.nama) || (appData && appData.nama) || savedName || "Pengguna";
-        const boundDeviceId =
-          (appData && appData.bound_device_id) ||
-          (reqData && reqData.bound_device_id) ||
-          "";
-        const boundDeviceName =
-          (appData && appData.bound_device_name) ||
-          (reqData && reqData.bound_device_name) ||
-          (reqData && reqData.perangkat) ||
-          "perangkat lain";
-
-        if (status === "approved") {
-          if (boundDeviceId && boundDeviceId !== myDeviceId) {
-            if (isAccessApproved) {
-              lockApplicationAgain("device_locked", nik, boundDeviceName);
-            } else {
-              await saveAuthBackup(false, nama, nik, false);
-              showLockState("device_locked", nama, nik, boundDeviceName);
-            }
-            if (!silent) showToast("NIK ini sudah terikat di HP lain.", "warning");
-            return;
-          }
-
-          if (!boundDeviceId) {
-            const claim = await claimDeviceBinding(nik, nama, myDeviceId, Boolean(reqData));
-            if (!claim.ok) {
-              lockApplicationAgain("device_locked", nik, claim.winnerName);
-              return;
-            }
-          }
-
-          unlockApplication(nama, nik);
-        } else if (status === "blocked") {
-          if (isAccessApproved) {
-            lockApplicationAgain("blocked", nik);
-          } else {
-            await saveAuthBackup(false, nama, nik, false);
-            showLockState("blocked", nama, nik);
-          }
-          if (!silent) showToast("Akses NIK ini dinonaktifkan.", "warning");
-        } else if (!isAccessApproved) {
-          showLockState("pending", nama, nik);
-          if (!silent) showToast("Masih menunggu persetujuan M. Alvian.", "warning");
-        } else {
-          lockApplicationAgain("pending", nik);
-        }
-      } catch {}
-    }
-
-    function startAccessPolling(nik) {
-      clearInterval(accessPollTimer);
-      currentPendingNik = nik;
-      accessPollTimer = setInterval(() => {
-        checkNikAccessStatus(currentPendingNik, true);
-      }, 3000);
-    }
-
-    async function resetRequestForm() {
-      clearInterval(accessPollTimer);
-      await saveAuthBackup(false, savedName, savedNik, false);
-      showLockState("idle");
-    }
-
-    // =========================================================================
-    // 4. PANEL ADMIN RAHASIA (FIREBASE AUTH EMAIL & PASSWORD)
-    // =========================================================================
-    function registerSecretTap() {
-      secretTapCount++;
-      clearTimeout(secretTapTimer);
-      if (secretTapCount >= 5) {
-        secretTapCount = 0;
-        openAdminPanel();
-        return;
-      }
-      secretTapTimer = setTimeout(() => {
-        secretTapCount = 0;
-      }, 3000);
-    }
-
-    async function openAdminPanel() {
-      await waitForAuthReady();
-      if (currentAdminUser && currentAdminUser.uid === ADMIN_UID) {
-        document.getElementById("adminModal").classList.remove("hidden");
-        loadAdminRequests();
-        return;
-      }
-
-      document.getElementById("adminLoginModal").classList.remove("hidden");
-      setTimeout(() => {
-        document.getElementById("adminEmailInput").focus();
-      }, 100);
-    }
-
-    function closeAdminLoginModal() {
-      document.getElementById("adminLoginModal").classList.add("hidden");
-    }
-
-    function toggleAdminPasswordVisibility() {
-      const inp = document.getElementById("adminPasswordInput");
-      const icon = document.getElementById("adminPassEyeIcon");
-      if (inp.type === "password") {
-        inp.type = "text";
-        icon.className = "fa-regular fa-eye-slash";
-      } else {
-        inp.type = "password";
-        icon.className = "fa-regular fa-eye";
-      }
-    }
-
-    async function submitAdminLogin() {
-      const email = document.getElementById("adminEmailInput").value.trim();
-      const password = document.getElementById("adminPasswordInput").value;
-
-      if (!email || !password) {
-        showToast("Isi email dan password admin.", "warning");
-        return;
-      }
-
-      const btn = document.getElementById("adminLoginSubmitBtn");
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>Memverifikasi...</span>`;
-
-      try {
-        const cred = await auth.signInWithEmailAndPassword(email, password);
-        if (!cred.user || cred.user.uid !== ADMIN_UID) {
-          await auth.signOut();
-          showToast("Akun ini bukan admin yang berwenang.", "warning");
-          return;
-        }
-
-        currentAdminUser = cred.user;
-        document.getElementById("adminPasswordInput").value = "";
-        closeAdminLoginModal();
-        document.getElementById("adminModal").classList.remove("hidden");
-        loadAdminRequests();
-        showToast("Login Admin berhasil.", "success");
-      } catch (err) {
-        let msg = "Gagal login admin.";
-        if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
-          msg = "Email atau password admin salah.";
-        } else if (err.code === "auth/invalid-email") {
-          msg = "Format email tidak valid.";
-        } else if (err.code === "auth/too-many-requests") {
-          msg = "Terlalu banyak percobaan. Coba beberapa saat lagi.";
-        } else if (err.code === "auth/unauthorized-domain") {
-          msg = "Domain belum ditambahkan di Authorized Domains Firebase.";
-        }
-        showToast(msg, "warning");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i><span>Masuk ke Panel Kontrol</span>`;
-      }
-    }
-
-    async function logoutAdmin() {
-      try {
-        await auth.signOut();
-        currentAdminUser = null;
-        closeAdminPanel();
-        showToast("Sesi admin telah keluar.", "success");
-      } catch {}
-    }
-
-    function closeAdminPanel() {
-      document.getElementById("adminModal").classList.add("hidden");
-    }
-
-    function approveAdminSession() {
-      unlockApplication("M. Alvian (Admin)", "ADMIN");
-      closeAdminPanel();
-      showToast("Akses Admin aktif.", "success");
-    }
-
-    async function quickApproveNik() {
-      const nama = document.getElementById("quickAddName").value.trim() || "Pengguna Terdaftar";
-      const nik = document.getElementById("quickAddNik").value.replace(/\D/g, "").trim();
-
-      if (!/^\d{6,16}$/.test(nik)) {
-        showToast("Masukkan NIK 6–16 digit angka.", "warning");
-        document.getElementById("quickAddNik").focus();
-        return;
-      }
-
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-      const nowWIB = formatWaktuWIB();
-      const ts = Date.now();
-
-      try {
-        const authQuery = await getAdminAuthQuery();
-        const [r1, r2] = await Promise.all([
-          fetch(`${cleanUrl}/approved_niks/${nik}.json?${authQuery}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              nik,
-              nama,
-              status: "approved",
-              bound_device_id: "",
-              bound_device_name: "",
-              waktu: nowWIB,
-              timestamp: ts
-            })
-          }),
-          fetch(`${cleanUrl}/access_requests/${nik}.json?${authQuery}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              nik,
-              nama,
-              status: "approved",
-              bound_device_id: "",
-              bound_device_name: "",
-              perangkat: "Menunggu Login HP Pertama",
-              waktu: nowWIB,
-              timestamp: ts
-            })
-          })
-        ]);
-
-        if (!r1.ok || !r2.ok) throw new Error(`HTTP ${r1.status}/${r2.status}`);
-
-        document.getElementById("quickAddName").value = "";
-        document.getElementById("quickAddNik").value = "";
-        await loadAdminRequests();
-        showToast(`NIK ${nik} diizinkan (otomatis terkunci ke HP pertama yang login).`, "success");
-      } catch (err) {
-        showToast(`Gagal menambahkan NIK (${err.message}).`, "warning");
-      }
-    }
-
-    async function setNikStatus(encodedNik, encodedNama, newStatus) {
-      const nik = decodeURIComponent(encodedNik);
-      const nama = decodeURIComponent(encodedNama);
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-      const userObj = adminAllUsers.find(u => u.nik === nik) || {};
-      const targetDeviceId = userObj.bound_device_id || userObj.device_id || "";
-      const targetDeviceName = userObj.bound_device_name || userObj.perangkat || "";
-
-      try {
-        const authQuery = await getAdminAuthQuery();
-        if (newStatus === "delete") {
-          await Promise.all([
-            fetch(`${cleanUrl}/access_requests/${nik}.json?${authQuery}`, { method: "DELETE" }),
-            fetch(`${cleanUrl}/approved_niks/${nik}.json?${authQuery}`, { method: "DELETE" })
-          ]);
-        } else {
-          await Promise.all([
-            fetch(`${cleanUrl}/access_requests/${nik}.json?${authQuery}`, {
-              method: "PATCH",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                nik,
-                nama,
-                status: newStatus,
-                bound_device_id: targetDeviceId,
-                bound_device_name: targetDeviceName
-              })
-            }),
-            fetch(`${cleanUrl}/approved_niks/${nik}.json?${authQuery}`, {
-              method: "PATCH",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                nik,
-                nama,
-                status: newStatus,
-                bound_device_id: targetDeviceId,
-                bound_device_name: targetDeviceName,
-                timestamp: Date.now()
-              })
-            })
-          ]);
-        }
-
-        if (nik === savedNik) {
-          if (newStatus === "approved") checkNikAccessStatus(nik, true);
-          else lockApplicationAgain(newStatus === "blocked" ? "blocked" : "idle", nik);
-        }
-
-        await loadAdminRequests();
-        showToast(
-          newStatus === "approved"
-            ? `NIK ${nik} diizinkan (terikat 1 HP).`
-            : newStatus === "blocked"
-            ? `NIK ${nik} dikunci.`
-            : `NIK ${nik} dihapus.`,
-          "success"
-        );
-      } catch {
-        showToast("Gagal memperbarui izin.", "warning");
-      }
-    }
-
-    async function resetDeviceBinding(encodedNik, encodedNama) {
-      const nik = decodeURIComponent(encodedNik);
-      const nama = decodeURIComponent(encodedNama);
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-
-      try {
-        const authQuery = await getAdminAuthQuery();
-        await Promise.all([
-          fetch(`${cleanUrl}/access_requests/${nik}.json?${authQuery}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              device_id: "",
-              bound_device_id: "",
-              bound_device_name: "",
-              perangkat: "Reset HP — Menunggu Login HP Baru"
-            })
-          }),
-          fetch(`${cleanUrl}/approved_niks/${nik}.json?${authQuery}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              nik,
-              nama,
-              bound_device_id: "",
-              bound_device_name: ""
-            })
-          })
-        ]);
-
-        await loadAdminRequests();
-        showToast(`Ikatan HP untuk NIK ${nik} direset. Bisa dipakai di 1 HP baru.`, "success");
-      } catch {
-        showToast("Gagal mereset ikatan HP.", "warning");
-      }
-    }
-
-    async function approveAllPending() {
-      const pendingList = adminAllUsers.filter(u => (u.status || "pending") === "pending");
-      if (!pendingList.length) return;
-
-      const btn = document.getElementById("approveAllBtn");
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Memproses...`;
-
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-      const ts = Date.now();
-
-      try {
-        const authQuery = await getAdminAuthQuery();
-        await Promise.all(
-          pendingList.flatMap(u => {
-            const devId = u.bound_device_id || u.device_id || "";
-            const devName = u.bound_device_name || u.perangkat || "";
-            return [
-              fetch(`${cleanUrl}/access_requests/${u.nik}.json?${authQuery}`, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  status: "approved",
-                  bound_device_id: devId,
-                  bound_device_name: devName
-                })
-              }),
-              fetch(`${cleanUrl}/approved_niks/${u.nik}.json?${authQuery}`, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  nik: u.nik,
-                  nama: u.nama || "Pengguna",
-                  status: "approved",
-                  bound_device_id: devId,
-                  bound_device_name: devName,
-                  timestamp: ts
-                })
-              })
-            ];
-          })
-        );
-
-        await loadAdminRequests();
-        showToast(`${pendingList.length} permintaan berhasil diizinkan (masing-masing terkunci 1 HP).`, "success");
-      } catch {
-        showToast("Sebagian permintaan gagal diproses.", "warning");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-check-double mr-1"></i> Izinkan Semua`;
-      }
-    }
-
-    function onAdminSearchInput(val) {
-      adminSearchQuery = val.trim().toLowerCase();
-      document.getElementById("adminClearSearchBtn").classList.toggle("hidden", !adminSearchQuery);
-      renderAdminRequests();
-    }
-
-    function clearAdminSearch() {
-      const inp = document.getElementById("adminSearchInput");
-      inp.value = "";
-      onAdminSearchInput("");
-      inp.focus();
-    }
-
-    function setAdminFilter(status) {
-      adminFilterStatus = status;
-      const statuses = ["all", "pending", "approved", "blocked"];
-      const activeStyles = {
-        all: "bg-indigo-600 text-white",
-        pending: "bg-amber-600 text-white",
-        approved: "bg-emerald-600 text-white",
-        blocked: "bg-rose-600 text-white"
-      };
-
-      statuses.forEach(st => {
-        const btn = document.getElementById(`filterBtn_${st}`);
-        if (!btn) return;
-        btn.className =
-          st === status
-            ? `px-2.5 py-1.5 rounded-lg font-semibold ${activeStyles[st]} shrink-0 transition`
-            : "px-2.5 py-1.5 rounded-lg font-semibold bg-slate-800/80 text-slate-400 hover:text-slate-200 shrink-0 transition";
-      });
-
-      renderAdminRequests();
-    }
-
-    function renderAdminRequests() {
-      const listEl = document.getElementById("adminRequestList");
-
-      const totalCount = adminAllUsers.length;
-      const pendingCount = adminAllUsers.filter(u => (u.status || "pending") === "pending").length;
-      const approvedCount = adminAllUsers.filter(u => u.status === "approved").length;
-      const blockedCount = adminAllUsers.filter(u => u.status === "blocked").length;
-
-      document.getElementById("count_all").textContent = totalCount;
-      document.getElementById("count_pending").textContent = pendingCount;
-      document.getElementById("count_approved").textContent = approvedCount;
-      document.getElementById("count_blocked").textContent = blockedCount;
-
-      const approveAllBanner = document.getElementById("approveAllBanner");
-      if (pendingCount > 0) {
-        document.getElementById("pendingBannerCount").textContent = pendingCount;
-        approveAllBanner.classList.remove("hidden");
-      } else {
-        approveAllBanner.classList.add("hidden");
-      }
-
-      if (totalCount === 0) {
-        listEl.innerHTML = `<div class="text-center py-8 text-slate-400">Belum ada permintaan akses atau NIK terdaftar.</div>`;
-        return;
-      }
-
-      const filtered = adminAllUsers.filter(u => {
-        const st = u.status || "pending";
-        if (adminFilterStatus !== "all" && st !== adminFilterStatus) return false;
-        if (adminSearchQuery) {
-          const matchNik = String(u.nik || "").toLowerCase().includes(adminSearchQuery);
-          const matchName = String(u.nama || "").toLowerCase().includes(adminSearchQuery);
-          if (!matchNik && !matchName) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-8 text-slate-400 space-y-1">
-            <p class="font-semibold text-slate-300">Tidak ada data yang cocok</p>
-            <p class="text-[11px] text-slate-500">Coba ubah tab filter status atau kata kunci pencarian.</p>
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(u => {
-        const st = u.status || "pending";
-        const encNik = encodeURIComponent(u.nik || "");
-        const encNama = encodeURIComponent(u.nama || "");
-        const hasBoundHp = Boolean(u.bound_device_id);
-
-        const badge =
-          st === "approved"
-            ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold shrink-0">Diizinkan</span>`
-            : st === "blocked"
-            ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold shrink-0">Diblokir</span>`
-            : `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold shrink-0">Menunggu</span>`;
-
-        const hpLockBadge = hasBoundHp
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-[10px] font-semibold text-sky-300"><i class="fa-solid fa-mobile-screen-button text-[9px]"></i> Terkunci 1 HP</span>`
-          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800 border border-white/[0.08] text-[10px] font-medium text-slate-400"><i class="fa-solid fa-mobile-screen text-[9px]"></i> Belum Terikat HP</span>`;
-
-        return `
-          <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/[0.07] space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="space-y-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-bold text-white text-sm">${escapeHtml(u.nama || "Tanpa Nama")}</span>
-                  <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-[11px] font-mono font-semibold text-indigo-300">
-                    NIK: ${escapeHtml(u.nik || "-")}
-                  </span>
-                  ${hpLockBadge}
-                </div>
-                <div class="text-[11px] text-slate-400">${escapeHtml(u.bound_device_name || u.perangkat || "Menunggu Login HP Pertama")}</div>
-                <div class="text-[10px] text-slate-500">${escapeHtml(u.waktu || "")}</div>
-              </div>
-              ${badge}
-            </div>
-
-            <div class="grid grid-cols-4 gap-1.5 pt-1">
-              <button
-                onclick="setNikStatus('${encNik}', '${encNama}', 'approved')"
-                class="py-1.5 px-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/30 text-emerald-300 font-semibold transition"
-              >
-                <i class="fa-solid fa-check mr-1"></i>Izinkan
-              </button>
-              <button
-                onclick="resetDeviceBinding('${encNik}', '${encNama}')"
-                ${hasBoundHp ? "" : "disabled"}
-                class="py-1.5 px-2 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 disabled:opacity-35 disabled:pointer-events-none border border-sky-500/30 text-sky-300 font-semibold transition"
-                title="Lepas ikatan HP lama agar bisa login di 1 HP baru"
-              >
-                <i class="fa-solid fa-mobile-screen-button mr-1"></i>Reset HP
-              </button>
-              <button
-                onclick="setNikStatus('${encNik}', '${encNama}', 'blocked')"
-                class="py-1.5 px-2 rounded-lg bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/30 text-amber-300 font-semibold transition"
-              >
-                <i class="fa-solid fa-lock mr-1"></i>Kunci
-              </button>
-              <button
-                onclick="setNikStatus('${encNik}', '${encNama}', 'delete')"
-                class="py-1.5 px-2 rounded-lg bg-rose-600/15 hover:bg-rose-600/30 border border-rose-500/25 text-rose-300 font-semibold transition"
-                title="Hapus"
-              >
-                <i class="fa-solid fa-trash mr-1"></i>Hapus
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function loadAdminRequests() {
-      const listEl = document.getElementById("adminRequestList");
-      const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-      try {
-        const authQuery = await getAdminAuthQuery();
-        const [reqRes, appRes] = await Promise.all([
-          fetch(`${cleanUrl}/access_requests.json?t=${Date.now()}&${authQuery}`, { cache: "no-store" }),
-          fetch(`${cleanUrl}/approved_niks.json?t=${Date.now()}&${authQuery}`, { cache: "no-store" })
-        ]);
-
-        if (reqRes.status === 401 || appRes.status === 401) {
-          listEl.innerHTML = `
-            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-2 text-rose-200">
-              <div class="font-bold text-rose-300 flex items-center gap-2">
-                <i class="fa-solid fa-shield-exclamation"></i>
-                <span>Akses Admin Ditolak Server (401)</span>
-              </div>
-              <p class="text-[11px] leading-relaxed text-rose-200/85">
-                Pastikan UID <code class="font-mono bg-black/30 px-1 rounded">${ADMIN_UID}</code> sudah terpasang pada Security Rules Realtime Database dan sesi login admin masih aktif.
-              </p>
-            </div>
-          `;
-          return;
-        }
-
-        if (!reqRes.ok && !appRes.ok) {
-          throw new Error(`HTTP ${reqRes.status}`);
-        }
-
-        const reqRaw = reqRes.ok ? await reqRes.json() : null;
-        const appRaw = appRes.ok ? await appRes.json() : null;
-
-        const mergedMap = new Map();
-
-        if (appRaw && typeof appRaw === "object") {
-          for (const [key, val] of Object.entries(appRaw)) {
-            if (!val) continue;
-            const nik = String(val.nik || key).trim();
-            if (!nik) continue;
-            mergedMap.set(nik, {
-              nik,
-              nama: val.nama || "Pengguna Terdaftar",
-              status: val.status || "approved",
-              device_id: val.bound_device_id || "",
-              bound_device_id: val.bound_device_id || "",
-              bound_device_name: val.bound_device_name || "",
-              perangkat: val.bound_device_name || val.perangkat || "Menunggu Login HP Pertama",
-              waktu: val.waktu || "",
-              timestamp: val.timestamp || 0
-            });
-          }
-        }
-
-        if (reqRaw && typeof reqRaw === "object") {
-          for (const [key, val] of Object.entries(reqRaw)) {
-            if (!val) continue;
-            const nik = String(val.nik || key).trim();
-            if (!nik) continue;
-            const existing = mergedMap.get(nik) || {};
-            mergedMap.set(nik, {
-              ...existing,
-              nik,
-              nama: val.nama || existing.nama || "Tanpa Nama",
-              status: val.status || existing.status || "pending",
-              device_id: val.device_id || existing.device_id || "",
-              bound_device_id: existing.bound_device_id || val.bound_device_id || "",
-              bound_device_name: existing.bound_device_name || val.bound_device_name || "",
-              perangkat: existing.bound_device_name || val.perangkat || existing.perangkat || "-",
-              waktu: val.waktu || existing.waktu || "",
-              timestamp: Math.max(val.timestamp || 0, existing.timestamp || 0)
-            });
-          }
-        }
-
-        adminAllUsers = Array.from(mergedMap.values()).sort(
-          (a, b) => (b.timestamp || 0) - (a.timestamp || 0)
-        );
-        renderAdminRequests();
-      } catch (err) {
-        listEl.innerHTML = `<div class="text-center py-8 text-rose-400">Gagal memuat daftar permintaan (${escapeHtml(err.message || "Error")}).</div>`;
-      }
-    }
-
-    // =========================================================================
-    // 5. PENCATAT PENGUNJUNG TERSEMBUNYI KE FIREBASE (WRITE-ONLY)
-    // =========================================================================
-    function getDeviceSummary() {
-      const ua = navigator.userAgent || "";
-      let os = "Unknown OS";
-      if (/Android/i.test(ua)) os = "Android";
-      else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
-      else if (/Windows/i.test(ua)) os = "Windows";
-      else if (/Mac OS X/i.test(ua)) os = "macOS";
-      else if (/Linux/i.test(ua)) os = "Linux";
-
-      let browser = "Browser";
-      if (/Edg\//i.test(ua)) browser = "Edge";
-      else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
-      else if (/SamsungBrowser/i.test(ua)) browser = "Samsung Internet";
-      else if (/Chrome\//i.test(ua)) browser = "Chrome";
-      else if (/Firefox/i.test(ua)) browser = "Firefox";
-      else if (/Safari/i.test(ua)) browser = "Safari";
-
-      return `${os} • ${browser}`;
-    }
-
-    function formatWaktuWIB() {
-      try {
-        return new Intl.DateTimeFormat("id-ID", {
-          timeZone: "Asia/Jakarta",
-          dateStyle: "medium",
-          timeStyle: "medium"
-        }).format(new Date()) + " WIB";
-      } catch {
-        return new Date().toISOString();
-      }
-    }
-
-    function trackVisitorSilently() {
-      if (!FIREBASE_DB_URL) return;
-
-      try {
-        const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
-        let visitorId = localStorage.getItem("sv_uid_v1");
-        let firstVisit = localStorage.getItem("sv_first_v1");
-        let visitCount = parseInt(localStorage.getItem("sv_count_v1") || "0", 10) + 1;
-        const nowWIB = formatWaktuWIB();
-
-        if (!visitorId) {
-          const rand = Math.random().toString(36).substring(2, 10);
-          visitorId = `user_${Date.now().toString(36)}_${rand}`;
-          firstVisit = nowWIB;
-          localStorage.setItem("sv_uid_v1", visitorId);
-          localStorage.setItem("sv_first_v1", firstVisit);
-        }
-        localStorage.setItem("sv_count_v1", String(visitCount));
-
-        const payload = {
-          nama: localStorage.getItem("sv_req_name_v1") || "-",
-          nik: localStorage.getItem("sv_req_nik_v1") || "-",
-          device_id: currentDeviceId || localStorage.getItem("sv_device_id_v1") || "-",
-          pertama_akses: firstVisit,
-          terakhir_akses: nowWIB,
-          jumlah_buka: visitCount,
-          perangkat: getDeviceSummary(),
-          layar: `${window.screen.width}x${window.screen.height}`,
-          timestamp: Date.now()
-        };
-
-        fetch(`${cleanUrl}/visitors/${visitorId}.json`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-          keepalive: true
-        }).catch(() => {});
-      } catch {}
-    }
-
-    // =========================================================================
-    // 6. HELPER INDEXEDDB (CACHE LOKAL INSTAN)
-    // =========================================================================
-    function openCacheDB() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) return reject(new Error("IndexedDB tidak didukung"));
-        const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE);
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function readFromCache() {
-      try {
-        const db = await openCacheDB();
-        return await new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, "readonly");
-          const store = tx.objectStore(IDB_STORE);
-          const req = store.get(IDB_KEY);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => reject(req.error);
-        });
-      } catch {
-        return null;
-      }
-    }
-
-    async function writeToCache(payload) {
-      try {
-        const db = await openCacheDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          const store = tx.objectStore(IDB_STORE);
-          const req = store.put(payload, IDB_KEY);
-          req.onsuccess = () => resolve();
-          req.onerror = () => reject(req.error);
-        });
-      } catch {}
-    }
-
-    async function clearCacheDB() {
-      try {
-        const db = await openCacheDB();
-        await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).delete(IDB_KEY);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        });
-      } catch {}
-    }
-
-    // =========================================================================
-    // 7. NORMALISASI TEKS & BIGRAM
-    // =========================================================================
-    const CLEAN_REGEX = /[^a-z0-9\s]/g;
-    const SPACE_REGEX = /\s+/g;
-
-    function normalizeText(str) {
-      return String(str ?? "")
-        .toLowerCase()
-        .replace(CLEAN_REGEX, " ")
-        .replace(SPACE_REGEX, " ")
-        .trim();
-    }
-
-    function getBigrams(cleanStr) {
-      const set = new Set();
-      for (let i = 0; i < cleanStr.length - 1; i++) {
-        set.add(cleanStr.slice(i, i + 2));
-      }
-      return set;
-    }
-
-    // =========================================================================
-    // 8. PEMUAT DATA JSON SUPER CEPAT
-    // =========================================================================
-    function setLoadingState(loading) {
-      isCurrentlyLoading = loading;
-      isDatabaseReady = !loading;
-      searchInput.disabled = loading;
-      pasteBtn.disabled = loading;
-
-      if (loading) {
-        loadingWarning.classList.remove("hidden");
-        searchInput.placeholder = "Harap tunggu sebentar...";
-        document.getElementById("statUniqueSub").className = "text-[11px] text-amber-400 mt-1 flex items-center gap-1";
-        document.getElementById("statUniqueSub").innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[10px]"></i> Sedang memuat data...`;
-      } else {
-        loadingWarning.classList.add("hidden");
-        searchInput.placeholder = "Ketik kata kunci atau tempelkan pertanyaan di sini...";
-        document.getElementById("statUniqueSub").className = "text-[11px] text-emerald-400 mt-1 flex items-center gap-1";
-        document.getElementById("statUniqueSub").innerHTML = `<i class="fa-solid fa-circle-check text-[10px]"></i> Siap digunakan untuk mencari`;
-      }
-    }
-
-    function handleLockedClick() {
-      if (!isDatabaseReady) {
-        showToast("Harap tunggu sampai database selesai dimuat.", "warning");
-      }
-    }
-
-    function applyDatabaseUI(ok) {
-      const dbBadgeLabel = document.getElementById("dbBadgeLabel");
-      const dbDot = document.getElementById("dbDot");
-      const dbPing = document.getElementById("dbPing");
-
-      document.getElementById("statUnique").textContent = bankSoal.length.toLocaleString("id-ID");
-      document.getElementById("statSize").textContent = `${fileSizeMB.toFixed(2)} MB`;
-
-      if (ok && bankSoal.length > 0) {
-        dbDot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-400";
-        dbPing.className = "hidden";
-        dbBadgeLabel.textContent = `${bankSoal.length.toLocaleString("id-ID")} Soal`;
-        document.getElementById("emptyDbAlert").classList.add("hidden");
-      } else {
-        dbDot.className = "relative inline-flex rounded-full h-2 w-2 bg-rose-400";
-        dbPing.className = "hidden";
-        dbBadgeLabel.textContent = "Data Kosong";
-        document.getElementById("emptyDbAlert").classList.remove("hidden");
-      }
-
-      renderModalDetails(ok);
-    }
-
-    async function checkServerSignature() {
-      try {
-        const res = await fetch(`./${DATA_FILE}`, { method: "HEAD", cache: "no-store" });
-        if (!res.ok) return null;
-        const lm = res.headers.get("last-modified") || "";
-        const cl = res.headers.get("content-length") || "";
-        const etag = res.headers.get("etag") || "";
-        return `${DATA_FILE}:${etag}:${lm}:${cl}`;
-      } catch {
-        return null;
-      }
-    }
-
-    async function loadDatabase(forceFresh = false) {
-      if (!isAccessApproved) return;
-
-      const dbBadgeLabel = document.getElementById("dbBadgeLabel");
-      const dbDot = document.getElementById("dbDot");
-      const dbPing = document.getElementById("dbPing");
-
-      if (!forceFresh) {
-        const cached = await readFromCache();
-        if (cached && Array.isArray(cached.bankSoal) && cached.bankSoal.length > 0) {
-          bankSoal = cached.bankSoal;
-          uniqueVocab = cached.uniqueVocab || [];
-          fileSizeMB = cached.fileSizeMB || 0;
-
-          applyDatabaseUI(true);
-          setLoadingState(false);
-          runSearch();
-
-          checkServerSignature().then(latestSig => {
-            if (latestSig && cached.signature && latestSig !== cached.signature) {
-              updateBanner.classList.remove("hidden");
-            }
-          });
-          return;
-        }
-      }
-
-      setLoadingState(true);
-      updateBanner.classList.add("hidden");
-      dbBadgeLabel.textContent = "Memuat...";
-      dbDot.className = "relative inline-flex rounded-full h-2 w-2 bg-amber-400";
-      dbPing.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75";
-
-      try {
-        const v = Date.now();
-        const res = await fetch(`./${DATA_FILE}?v=${v}`);
-        if (!res.ok) throw new Error("Not found");
-
-        const lm = res.headers.get("last-modified") || "";
-        const cl = res.headers.get("content-length") || "";
-        const etag = res.headers.get("etag") || "";
-        const sig = `${DATA_FILE}:${etag}:${lm}:${cl}`;
-
-        const buf = await res.arrayBuffer();
-        fileSizeMB = buf.byteLength / (1024 * 1024);
-
-        const text = new TextDecoder("utf-8").decode(buf);
-        const rawList = JSON.parse(text);
-
-        const vocabSet = new Set();
-        const parsed = new Array(rawList.length);
-        let validCount = 0;
-
-        for (let i = 0; i < rawList.length; i++) {
-          const row = rawList[i];
-          if (!Array.isArray(row) || row.length < 2) continue;
-
-          const soal = String(row[0] ?? "").trim();
-          const jawaban = String(row[1] ?? "").trim();
-          const sumber = String(row[2] ?? DATA_FILE).trim();
-          if (!soal || !jawaban) continue;
-
-          const normSoal = normalizeText(soal);
-          const normJawab = normalizeText(jawaban);
-
-          parsed[validCount++] = {
-            soal,
-            jawaban,
-            sumber,
-            normSoal,
-            normJawab
-          };
-
-          const words = normSoal.split(" ");
-          for (let w = 0; w < words.length; w++) {
-            if (words[w].length >= 2) vocabSet.add(words[w]);
-          }
-        }
-
-        parsed.length = validCount;
-        bankSoal = parsed;
-        uniqueVocab = Array.from(vocabSet);
-
-        applyDatabaseUI(true);
-
-        if (bankSoal.length > 0) {
-          await writeToCache({
-            bankSoal,
-            uniqueVocab,
-            fileSizeMB,
-            signature: sig
-          });
-        }
-      } catch {
-        bankSoal = [];
-        uniqueVocab = [];
-        fileSizeMB = 0;
-        applyDatabaseUI(false);
-      } finally {
-        setLoadingState(false);
-        runSearch();
-      }
-    }
-
-    async function forceSyncFromServer() {
-      toggleStatusModal(false);
-      await clearCacheDB();
-      await loadDatabase(true);
-      showToast("Database soal berhasil diperbarui.", "success");
-    }
-
-    // =========================================================================
-    // 9. ALGORITMA PENCARIAN 2-TAHAP & FUZZY MATCHING
-    // =========================================================================
-    function levenshteinDistance(a, b, maxDist) {
-      const lenA = a.length;
-      const lenB = b.length;
-      if (Math.abs(lenA - lenB) > maxDist) return maxDist + 1;
-      if (lenA === 0) return lenB;
-      if (lenB === 0) return lenA;
-
-      let prev = new Array(lenB + 1);
-      let curr = new Array(lenB + 1);
-
-      for (let j = 0; j <= lenB; j++) prev[j] = j;
-
-      for (let i = 1; i <= lenA; i++) {
-        curr[0] = i;
-        let minInRow = curr[0];
-        const ca = a.charCodeAt(i - 1);
-
-        for (let j = 1; j <= lenB; j++) {
-          const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
-          const val = Math.min(
-            prev[j] + 1,
-            curr[j - 1] + 1,
-            prev[j - 1] + cost
-          );
-          curr[j] = val;
-          if (val < minInRow) minInRow = val;
-        }
-
-        if (minInRow > maxDist) return maxDist + 1;
-        [prev, curr] = [curr, prev];
-      }
-
-      return prev[lenB];
-    }
-
-    function computeWordSimilarity(qWord, vWord) {
-      if (qWord === vWord) return 1.0;
-      const qLen = qWord.length;
-      const vLen = vWord.length;
-      if (qLen < 2 || vLen < 2) return 0;
-
-      if (qLen >= 3 && vWord.startsWith(qWord)) return 0.88;
-      if (qLen >= 4 && vWord.includes(qWord)) return 0.84;
-
-      if (qLen <= 4) {
-        if (Math.abs(qLen - vLen) > 1) return 0;
-        const dist = levenshteinDistance(qWord, vWord, 1);
-        return dist === 1 ? 0.78 : 0;
-      }
-
-      if (qLen <= 6) {
-        if (Math.abs(qLen - vLen) > 2) return 0;
-        const dist = levenshteinDistance(qWord, vWord, 2);
-        if (dist === 1) return 0.86;
-        if (dist === 2) return 0.68;
-        return 0;
-      }
-
-      if (Math.abs(qLen - vLen) > 2) return 0;
-      const dist = levenshteinDistance(qWord, vWord, 2);
-      if (dist === 1) return 0.90;
-      if (dist === 2) return 0.76;
-      return 0;
-    }
-
-    function buildQuerySimMaps(queryTokens, highlightSet, allVariantsSet) {
-      return queryTokens.map(qWord => {
-        const isStop = STOPWORDS.has(qWord);
-        const weight = isStop ? 0.7 : (qWord.length >= 5 ? 1.6 : 1.1);
-        const simMap = new Map();
-
-        simMap.set(qWord, 1.0);
-        allVariantsSet.add(qWord);
-        if (qWord.length >= 2) highlightSet.add(qWord);
-
-        for (let i = 0; i < uniqueVocab.length; i++) {
-          const vWord = uniqueVocab[i];
-          const sim = computeWordSimilarity(qWord, vWord);
-          if (sim >= 0.68) {
-            simMap.set(vWord, sim);
-            allVariantsSet.add(vWord);
-            if (sim >= 0.75 && vWord.length >= 2) {
-              highlightSet.add(vWord);
-            }
-          }
-        }
-
-        return { qWord, weight, simMap };
-      });
-    }
-
-    function computeRelevance(queryNorm, queryCompact, tokenPlans, allVariants, qBigrams, item) {
-      if (item.normSoal.includes(queryNorm)) {
-        const lengthRatio = Math.min(1, queryNorm.length / Math.max(item.normSoal.length, 1));
-        const score = Math.round(90 + lengthRatio * 10);
-        return { score, type: score >= 96 ? "exact" : "high" };
-      }
-
-      let hasCandidateHit = false;
-      for (let v = 0; v < allVariants.length; v++) {
-        if (item.normSoal.includes(allVariants[v])) {
-          hasCandidateHit = true;
-          break;
-        }
-      }
-
-      const hasAnswerHit = queryNorm.length >= 4 && item.normJawab.includes(queryNorm);
-      if (!hasCandidateHit && !hasAnswerHit) {
-        if (queryCompact.length >= 5 && item.normSoal.replace(SPACE_REGEX, "").includes(queryCompact)) {
-          return { score: 86, type: "high" };
-        }
-        return null;
-      }
-
-      const itemWords = item.normSoal.split(" ");
-      let matchedWeight = 0;
-      let totalWeight = 0;
-      let strongTokenHits = 0;
-
-      for (let p = 0; p < tokenPlans.length; p++) {
-        const plan = tokenPlans[p];
-        totalWeight += plan.weight;
-
-        let bestSim = 0;
-        for (let t = 0; t < itemWords.length; t++) {
-          const s = plan.simMap.get(itemWords[t]);
-          if (s && s > bestSim) {
-            bestSim = s;
-            if (bestSim === 1.0) break;
-          }
-        }
-
-        if (bestSim >= 0.68) {
-          matchedWeight += plan.weight * bestSim;
-          strongTokenHits++;
-        }
-      }
-
-      const tokenScore = totalWeight > 0 ? (matchedWeight / totalWeight) : 0;
-
-      const itemBigrams = getBigrams(item.normSoal);
-      let bigramOverlap = 0;
-      if (qBigrams.size > 0 && itemBigrams.size > 0) {
-        for (const bg of qBigrams) {
-          if (itemBigrams.has(bg)) bigramOverlap++;
-        }
-      }
-      const diceScore = (qBigrams.size + itemBigrams.size) > 0
-        ? (2 * bigramOverlap) / (qBigrams.size + itemBigrams.size)
-        : 0;
-
-      const answerBonus = hasAnswerHit ? 0.28 : 0;
-      const combined = Math.min(0.95, tokenScore * 0.78 + diceScore * 0.22 + answerBonus);
-      const percent = Math.round(combined * 100);
-
-      if (percent < 30 && !(strongTokenHits >= 1 && percent >= 22)) {
-        return null;
-      }
-
-      return {
-        score: Math.max(percent, 25),
-        type: percent >= 76 ? "high" : "near"
-      };
-    }
-
-    function runSearch() {
-      if (!isDatabaseReady) return;
-
-      const raw = searchInput.value.trim();
-      const hasQuery = raw.length > 0;
-
-      clearBtn.classList.toggle("hidden", !hasQuery);
-      pasteBtn.classList.toggle("hidden", hasQuery);
-
-      heroHeader.classList.toggle("hidden", hasQuery);
-      homeDashboard.classList.toggle("hidden", hasQuery);
-      searchResultsSection.classList.toggle("hidden", !hasQuery);
-
-      if (!hasQuery) {
-        loadMoreWrap.classList.add("hidden");
-        return;
-      }
-
-      const queryNorm = normalizeText(raw);
-      if (!queryNorm) return;
-
-      const queryCompact = queryNorm.replace(SPACE_REGEX, "");
-      const rawTokens = queryNorm.split(" ").filter(Boolean);
-
-      const coreTokens = rawTokens.filter(t => t.length > 1 && !STOPWORDS.has(t));
-      const effectiveTokens = (rawTokens.length > 3 && coreTokens.length >= 2)
-        ? coreTokens
-        : rawTokens;
-
-      const highlightSet = new Set();
-      const allVariantsSet = new Set();
-      const tokenPlans = buildQuerySimMaps(effectiveTokens, highlightSet, allVariantsSet);
-      const allVariants = Array.from(allVariantsSet);
-      const qBigrams = getBigrams(queryNorm);
-
-      const matches = [];
-
-      for (let i = 0; i < bankSoal.length; i++) {
-        const item = bankSoal[i];
-        const res = computeRelevance(queryNorm, queryCompact, tokenPlans, allVariants, qBigrams, item);
-        if (res) {
-          matches.push({ item, score: res.score, type: res.type });
-        }
-      }
-
-      matches.sort((a, b) => b.score - a.score);
-
-      currentMatches = matches;
-      currentHighlightWords = Array.from(highlightSet);
-      visibleLimit = 25;
-      renderMatches();
-    }
-
-    // =========================================================================
-    // 10. RENDER HASIL PENCARIAN
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    function highlightWords(text, tokens) {
-      let safe = escapeHtml(text);
-      const validTokens = [...new Set(tokens.filter(t => t.length >= 2))]
-        .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-        .sort((a, b) => b.length - a.length);
-
-      if (!validTokens.length) return safe;
-      const regex = new RegExp(`(${validTokens.join("|")})`, "gi");
-      return safe.replace(regex, "<mark>$1</mark>");
-    }
-
-    function renderMatches() {
-      resultCountText.textContent = `Ditemukan ${currentMatches.length} hasil yang relevan`;
-
-      if (currentMatches.length === 0) {
-        loadMoreWrap.classList.add("hidden");
-        resultsContainer.innerHTML = `
-          <div class="text-center py-14 px-4 bg-slate-900/60 border border-white/[0.07] rounded-2xl space-y-2">
-            <div class="w-12 h-12 rounded-2xl bg-slate-800/80 text-slate-400 flex items-center justify-center mx-auto">
-              <i class="fa-regular fa-face-frown text-xl"></i>
-            </div>
-            <p class="text-sm font-semibold text-slate-200">Tidak ditemukan soal yang sesuai</p>
-            <p class="text-xs text-slate-400">Silakan coba gunakan 2 hingga 3 kata kunci utama dari pertanyaan tersebut.</p>
-          </div>
-        `;
-        return;
-      }
-
-      const slice = currentMatches.slice(0, visibleLimit);
-      loadMoreWrap.classList.toggle("hidden", currentMatches.length <= visibleLimit);
-
-      resultsContainer.innerHTML = slice.map(({ item, score, type }) => {
-        let badgeHtml = "";
-        if (type === "exact") {
-          badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"><i class="fa-solid fa-check text-[10px]"></i> Sesuai</span>`;
-        } else if (type === "high") {
-          badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">Sangat Mirip &bull; ${score}%</span>`;
-        } else {
-          badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">Mendekati &bull; ${score}%</span>`;
-        }
-
-        return `
-          <article class="soal-card bg-slate-900/85 border border-white/[0.08] hover:border-white/[0.15] rounded-2xl p-4 sm:p-5 transition shadow-md">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2">
-                ${badgeHtml}
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-medium bg-slate-800/90 text-slate-400 border border-white/[0.06]">
-                  ${escapeHtml(item.sumber)}
-                </span>
-              </div>
-
-              <button
-                onclick="copyText('${encodeURIComponent(item.jawaban)}')"
-                class="text-xs font-medium text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 transition active:scale-95"
-              >
-                <i class="fa-regular fa-copy"></i>
-                <span>Salin Jawaban</span>
-              </button>
-            </div>
-
-            <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed whitespace-pre-line">${highlightWords(item.soal, currentHighlightWords)}</p>
-
-            <div class="mt-4 bg-emerald-950/30 px-4 py-3 rounded-xl border border-emerald-500/25">
-              <div class="text-[11px] uppercase tracking-wider font-bold text-emerald-400 mb-1 flex items-center gap-1.5">
-                <i class="fa-solid fa-circle-check"></i> Jawaban:
-              </div>
-              <p class="text-sm sm:text-base font-semibold text-emerald-100 leading-relaxed whitespace-pre-line">${highlightWords(item.jawaban, currentHighlightWords)}</p>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function loadMore() {
-      visibleLimit += 25;
-      renderMatches();
-    }
-
-    // =========================================================================
-    // 11. EVENT HANDLERS & MODAL
-    // =========================================================================
-    searchInput.addEventListener("input", () => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(runSearch, 110);
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== searchInput && isAccessApproved) {
-        e.preventDefault();
-        if (!isDatabaseReady) {
-          showToast("Harap tunggu sampai database selesai dimuat.", "warning");
-          return;
-        }
-        searchInput.focus();
-      } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
-        clearSearch();
-      }
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && isAccessApproved && savedNik && savedNik !== "ADMIN") {
-        checkNikAccessStatus(savedNik, true);
-      }
-    });
-
-    function clearSearch() {
-      searchInput.value = "";
-      runSearch();
-      if (isDatabaseReady) searchInput.focus();
-    }
-
-    async function pasteFromClipboard() {
-      if (!isDatabaseReady) {
-        showToast("Harap tunggu sampai database selesai dimuat.", "warning");
-        return;
-      }
-      try {
-        const text = await navigator.clipboard.readText();
-        if (text && text.trim()) {
-          searchInput.value = text.trim();
-          runSearch();
-        } else {
-          showToast("Papan klip (clipboard) kosong.", "warning");
-        }
-      } catch {
-        searchInput.focus();
-        showToast("Tekan dan tahan pada kolom pencarian lalu pilih Tempel.", "warning");
-      }
-    }
-
-    function copyText(encoded) {
-      navigator.clipboard.writeText(decodeURIComponent(encoded)).then(() => {
-        showToast("Jawaban berhasil disalin.", "success");
-      });
-    }
-
-    function toggleStatusModal(show) {
-      document.getElementById("statusModal").classList.toggle("hidden", !show);
-    }
-
-    function renderModalDetails(ok) {
-      const container = document.getElementById("modalDetails");
-      const summary = document.getElementById("modalSummary");
-
-      if (ok && bankSoal.length > 0) {
-        summary.textContent = "Database aktif & tersimpan di cache lokal";
-        container.innerHTML = `
-          <div class="p-3.5 rounded-xl bg-emerald-950/35 border border-emerald-500/25 flex items-center justify-between">
-            <div>
-              <div class="font-mono font-bold text-emerald-300 text-sm">${DATA_FILE}</div>
-              <div class="text-emerald-400/80 mt-0.5">Gabungan bersih soal1.xlsx – soal68.xlsx</div>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold">Aktif</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-xl bg-slate-950/60 border border-white/[0.06]">
-              <div class="text-slate-400">Total Soal Unik</div>
-              <div class="font-mono font-bold text-white text-sm mt-0.5">${bankSoal.length.toLocaleString("id-ID")}</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/60 border border-white/[0.06]">
-              <div class="text-slate-400">Ukuran Berkas</div>
-              <div class="font-mono font-bold text-white text-sm mt-0.5">${fileSizeMB.toFixed(2)} MB</div>
-            </div>
-          </div>
-        `;
-      } else {
-        summary.textContent = "Berkas data1.json belum ditemukan";
-        container.innerHTML = `
-          <div class="p-3.5 rounded-xl bg-rose-950/35 border border-rose-500/25 text-rose-300">
-            Pastikan <span class="font-mono font-bold">${DATA_FILE}</span> sudah diunggah ke folder utama repositori GitHub.
-          </div>
-        `;
-      }
-    }
-
-    let toastTimer;
-    function showToast(msg, type = "success") {
-      const toast = document.getElementById("toast");
-      const icon = document.getElementById("toastIcon");
-      document.getElementById("toastMsg").textContent = msg;
-
-      if (type === "warning") {
-        icon.className = "fa-solid fa-circle-exclamation text-amber-400";
-      } else {
-        icon.className = "fa-solid fa-circle-check text-emerald-400";
-      }
-
-      toast.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
-    }
-
-    // =========================================================================
-    // 12. INISIALISASI GERBANG KUNCI SAAT HALAMAN DIBUKA
-    // =========================================================================
-    (async function initGate() {
-      await getOrCreateDeviceId();
-      await waitForAuthReady();
-
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.has("admin")) {
-        setTimeout(openAdminPanel, 200);
-      }
-
-      const approvedNik = localStorage.getItem("sv_approved_nik_v1");
+      const approvedNik = localStorage.getItem("approved_nik") || "";
       if (approvedNik) {
-        if (approvedNik === "ADMIN" && currentAdminUser && currentAdminUser.uid === ADMIN_UID) {
-          unlockApplication(savedName || "M. Alvian (Admin)", "ADMIN");
+        if (approvedNik === "ADMIN" && isAdminLoggedIn()) {
+          unlockApplication("M. Alvian (Admin)", "ADMIN");
         } else if (approvedNik === "ADMIN") {
-          lockApplicationAgain("idle");
+          showLockState("idle");
         } else {
-          await checkNikAccessStatus(approvedNik, true);
+          unlockApplication(savedName || "Pengguna", approvedNik);
+          checkNikAccessStatus(approvedNik, true);
         }
         return;
       }
 
-      const backup = await readAuthBackup();
-      if (backup) {
-        if (backup.name) {
-          savedName = backup.name;
-          localStorage.setItem("sv_req_name_v1", savedName);
-          document.getElementById("requesterNameInput").value = savedName;
-        }
-        if (backup.nik) {
-          savedNik = backup.nik;
-          localStorage.setItem("sv_req_nik_v1", savedNik);
-          document.getElementById("requesterNikInput").value = savedNik;
-          document.getElementById("directNikInput").value = savedNik;
-        }
-        if (backup.approved && savedNik) {
-          if (savedNik === "ADMIN" && currentAdminUser && currentAdminUser.uid === ADMIN_UID) {
-            unlockApplication(savedName, "ADMIN");
-          } else if (savedNik === "ADMIN") {
-            lockApplicationAgain("idle");
-          } else {
-            await checkNikAccessStatus(savedNik, true);
-          }
-          return;
-        }
-      }
-
-      const pendingNik = localStorage.getItem("sv_pending_nik_v1") || (backup && backup.pending ? savedNik : "");
+      const pendingNik = localStorage.getItem("pending_nik") || "";
       if (pendingNik) {
         showLockState("pending", savedName, pendingNik);
         checkNikAccessStatus(pendingNik, true);
@@ -2829,7 +966,1153 @@
       } else {
         showLockState("idle");
       }
-    })();
+    }
+
+    function unlockApplication(userName, userNik) {
+      localStorage.setItem("saved_name", userName);
+      localStorage.setItem("saved_nik", userNik);
+      localStorage.setItem("approved_nik", userNik);
+      localStorage.removeItem("pending_nik");
+
+      if (isAccessApproved) return;
+      isAccessApproved = true;
+      clearInterval(pollTimer);
+
+      $("lockContainer").classList.add("hidden");
+      $("mainContainer").classList.remove("hidden");
+
+      clearInterval(sessionWatchTimer);
+      sessionWatchTimer = setInterval(() => {
+        const nik = localStorage.getItem("saved_nik") || "";
+        if (isAccessApproved && nik && nik !== "ADMIN") {
+          checkNikAccessStatus(nik, true);
+        }
+      }, 20000);
+
+      trackVisitorSilently(userName, userNik);
+      loadDatabase(false);
+    }
+
+    function lockApplicationAgain(state, nik, extraHolder = "") {
+      isAccessApproved = false;
+      isDatabaseReady = false;
+      clearInterval(sessionWatchTimer);
+      localStorage.removeItem("approved_nik");
+      localStorage.removeItem("pending_nik");
+      bankSoal = [];
+      uniqueVocab = [];
+      $("etSearch").value = "";
+      $("btnDbStatus").textContent = "Terkunci";
+      const savedName = localStorage.getItem("saved_name") || "";
+      showLockState(state, savedName, nik, extraHolder);
+    }
+
+    function startAccessPolling(nik) {
+      currentPendingNik = nik;
+      clearInterval(pollTimer);
+      pollTimer = setInterval(() => {
+        if (!isAccessApproved && currentPendingNik) {
+          checkNikAccessStatus(currentPendingNik, true);
+        }
+      }, 3500);
+    }
+
+    function resetGateForm() {
+      clearInterval(pollTimer);
+      localStorage.removeItem("approved_nik");
+      localStorage.removeItem("pending_nik");
+      showLockState("idle");
+    }
+
+    async function fetchNikRecord(nik) {
+      const ts = Date.now();
+      const [appRes, reqRes] = await Promise.all([
+        fetch(`${FIREBASE_DB_URL}/approved_niks/${nik}.json?t=${ts}`),
+        fetch(`${FIREBASE_DB_URL}/access_requests/${nik}.json?t=${ts}`)
+      ]);
+      const appData = appRes.ok ? await appRes.json() : null;
+      const reqData = reqRes.ok ? await reqRes.json() : null;
+      return { appObj: appData, reqObj: reqData };
+    }
+
+    async function claimDeviceBinding(nik, nama, hasReqRecord) {
+      const nowWIB = formatWaktuWIB();
+      const ts = Date.now();
+      const appBody = {
+        nik,
+        nama,
+        status: "approved",
+        bound_device_id: DEVICE_ID,
+        bound_device_name: DEVICE_LABEL,
+        bound_time: nowWIB,
+        timestamp: ts
+      };
+      await fetch(`${FIREBASE_DB_URL}/approved_niks/${nik}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(appBody)
+      });
+
+      if (hasReqRecord) {
+        await fetch(`${FIREBASE_DB_URL}/access_requests/${nik}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...appBody,
+            device_id: DEVICE_ID,
+            perangkat: DEVICE_LABEL,
+            waktu: nowWIB
+          })
+        });
+      }
+
+      await new Promise((r) => setTimeout(r, 300));
+      const { appObj, reqObj } = await fetchNikRecord(nik);
+      const winnerId = (appObj && appObj.bound_device_id) || (reqObj && reqObj.bound_device_id) || "";
+      const winnerName = (appObj && appObj.bound_device_name) || (reqObj && reqObj.bound_device_name) || "perangkat lain";
+      return { ok: winnerId === DEVICE_ID, holder: winnerName };
+    }
+
+    async function submitAccessRequest() {
+      const nama = $("etReqName").value.trim();
+      const nik = $("etReqNik").value.replace(/\D/g, "").trim();
+
+      if (nama.length < 2) return showToast("Masukkan nama lengkap atau panggilan.");
+      if (!/^\d{6,16}$/.test(nik)) return showToast("Masukkan NIK yang valid (6–16 digit angka).");
+
+      const btn = $("btnSubmitRequest");
+      btn.disabled = true;
+      btn.textContent = "Memeriksa perangkat...";
+
+      try {
+        const { appObj, reqObj } = await fetchNikRecord(nik);
+        const isBlocked = (appObj && appObj.status === "blocked") || (reqObj && reqObj.status === "blocked");
+        if (isBlocked) {
+          showLockState("blocked", nama, nik);
+          return;
+        }
+
+        const isApproved = (appObj && appObj.status === "approved") || (reqObj && reqObj.status === "approved");
+        const boundDevId = (appObj && appObj.bound_device_id) || (reqObj && reqObj.bound_device_id) || "";
+        const boundDevName = (appObj && appObj.bound_device_name) || (reqObj && reqObj.bound_device_name) || (reqObj && reqObj.perangkat) || "perangkat lain";
+
+        if (isApproved) {
+          const finalName = nama || (appObj && appObj.nama) || (reqObj && reqObj.nama) || "Pengguna";
+          if (boundDevId && boundDevId !== DEVICE_ID) {
+            showLockState("device_locked", finalName, nik, boundDevName);
+            return;
+          }
+          if (!boundDevId) {
+            const claim = await claimDeviceBinding(nik, finalName, !!reqObj);
+            if (!claim.ok) {
+              showLockState("device_locked", finalName, nik, claim.holder);
+              return;
+            }
+          }
+          unlockApplication(finalName, nik);
+          showToast("NIK terverifikasi untuk perangkat ini!");
+          return;
+        }
+
+        const reqDevId = (reqObj && reqObj.device_id) || "";
+        if (reqObj && reqObj.status === "pending" && reqDevId && reqDevId !== DEVICE_ID) {
+          showLockState("device_locked", nama, nik, reqObj.perangkat || "perangkat lain");
+          return;
+        }
+
+        const payload = {
+          nik,
+          nama,
+          status: "pending",
+          device_id: DEVICE_ID,
+          perangkat: DEVICE_LABEL,
+          waktu: formatWaktuWIB(),
+          timestamp: Date.now()
+        };
+
+        const res = await fetch(`${FIREBASE_DB_URL}/access_requests/${nik}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        localStorage.setItem("saved_name", nama);
+        localStorage.setItem("saved_nik", nik);
+        localStorage.setItem("pending_nik", nik);
+
+        showLockState("pending", nama, nik);
+        startAccessPolling(nik);
+        showToast("Permintaan terkirim. Menunggu izin M. Alvian.");
+      } catch (err) {
+        showToast("Gagal terhubung ke server: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Minta Izin Akses";
+      }
+    }
+
+    async function loginWithNikOnly() {
+      const nik = $("etDirectNik").value.replace(/\D/g, "").trim();
+      if (!/^\d{6,16}$/.test(nik)) return showToast("Masukkan NIK yang valid (6–16 digit angka).");
+
+      const btn = $("btnDirectLogin");
+      btn.disabled = true;
+      btn.textContent = "Memverifikasi perangkat...";
+
+      try {
+        const { appObj, reqObj } = await fetchNikRecord(nik);
+        const record = appObj || reqObj;
+        if (!record) {
+          showToast("NIK belum terdaftar. Isi Nama & NIK untuk minta izin.");
+          $("etReqNik").value = nik;
+          switchGateTab("request", false);
+          return;
+        }
+
+        const status = (appObj && appObj.status) || (reqObj && reqObj.status) || "pending";
+        const nama = record.nama || "Pengguna";
+        const boundDevId = (appObj && appObj.bound_device_id) || (reqObj && reqObj.bound_device_id) || "";
+        const boundDevName = (appObj && appObj.bound_device_name) || (reqObj && reqObj.bound_device_name) || (reqObj && reqObj.perangkat) || "perangkat lain";
+
+        if (status === "approved") {
+          if (boundDevId && boundDevId !== DEVICE_ID) {
+            showLockState("device_locked", nama, nik, boundDevName);
+            return;
+          }
+          if (!boundDevId) {
+            const claim = await claimDeviceBinding(nik, nama, !!reqObj);
+            if (!claim.ok) {
+              showLockState("device_locked", nama, nik, claim.holder);
+              return;
+            }
+          }
+          unlockApplication(nama, nik);
+          showToast(`Selamat datang, ${nama}!`);
+        } else if (status === "blocked") {
+          showLockState("blocked", nama, nik);
+        } else {
+          const reqDev = (reqObj && reqObj.device_id) || "";
+          if (reqDev && reqDev !== DEVICE_ID) {
+            showLockState("device_locked", nama, nik, (reqObj && reqObj.perangkat) || "perangkat lain");
+          } else {
+            localStorage.setItem("saved_name", nama);
+            localStorage.setItem("saved_nik", nik);
+            localStorage.setItem("pending_nik", nik);
+            showLockState("pending", nama, nik);
+            startAccessPolling(nik);
+          }
+        }
+      } catch (err) {
+        showToast("Gagal memverifikasi NIK.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Langsung Masuk";
+      }
+    }
+
+    async function checkNikAccessStatus(nik, silent) {
+      if (!nik || nik === "ADMIN") return;
+      try {
+        const { appObj, reqObj } = await fetchNikRecord(nik);
+        if (!appObj && !reqObj) {
+          if (isAccessApproved) lockApplicationAgain("idle", nik);
+          else if (currentLockScreenState !== "idle") showLockState("idle");
+          return;
+        }
+
+        const status = (appObj && appObj.status) || (reqObj && reqObj.status) || "pending";
+        const nama = (reqObj && reqObj.nama) || (appObj && appObj.nama) || "Pengguna";
+        const boundDevId = (appObj && appObj.bound_device_id) || (reqObj && reqObj.bound_device_id) || "";
+        const boundDevName = (appObj && appObj.bound_device_name) || (reqObj && reqObj.bound_device_name) || (reqObj && reqObj.perangkat) || "perangkat lain";
+
+        if (status === "approved") {
+          if (boundDevId && boundDevId !== DEVICE_ID) {
+            if (isAccessApproved) lockApplicationAgain("device_locked", nik, boundDevName);
+            else showLockState("device_locked", nama, nik, boundDevName);
+            if (!silent) showToast("NIK sudah terikat di perangkat lain.");
+            return;
+          }
+          if (!boundDevId) {
+            const claim = await claimDeviceBinding(nik, nama, !!reqObj);
+            if (!claim.ok) {
+              lockApplicationAgain("device_locked", nik, claim.holder);
+              return;
+            }
+          }
+          unlockApplication(nama, nik);
+        } else if (status === "blocked") {
+          if (isAccessApproved) lockApplicationAgain("blocked", nik);
+          else showLockState("blocked", nama, nik);
+          if (!silent) showToast("Akses NIK dinonaktifkan.");
+        } else {
+          if (isAccessApproved) lockApplicationAgain("pending", nik);
+          else {
+            showLockState("pending", nama, nik);
+            if (!silent) showToast("Masih menunggu izin M. Alvian.");
+          }
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 2. PEMUATAN & SINKRONISASI DATABASE (1:1 DENGAN APK)
+    // =========================================================================
+    function normalizeText(str) {
+      return str.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function getBigrams(cleanStr) {
+      const set = new Set();
+      if (cleanStr.length < 2) return set;
+      for (let i = 0; i < cleanStr.length - 1; i++) {
+        set.add(cleanStr.substring(i, i + 2));
+      }
+      return set;
+    }
+
+    function buildIndexInMemory(rawArray) {
+      const list = [];
+      const vocabSet = new Set();
+      for (let i = 0; i < rawArray.length; i++) {
+        const row = rawArray[i];
+        if (!Array.isArray(row) || row.length < 2) continue;
+        const soal = String(row[0] || "").trim();
+        const jawaban = String(row[1] || "").trim();
+        if (!soal || !jawaban) continue;
+
+        const normSoal = normalizeText(soal);
+        const normJawab = normalizeText(jawaban);
+        const words = normSoal ? normSoal.split(" ") : [];
+        const bigrams = getBigrams(normSoal);
+
+        list.push({ soal, jawaban, normSoal, normJawab, words, bigrams });
+        for (const w of words) {
+          if (w.length >= 2) vocabSet.add(w);
+        }
+      }
+      bankSoal = list;
+      uniqueVocab = Array.from(vocabSet);
+    }
+
+    function setLoadingUI(loading) {
+      isDatabaseReady = !loading && bankSoal.length > 0;
+      $("etSearch").disabled = loading;
+      $("btnPaste").disabled = loading;
+      $("btnScanCamera").disabled = loading;
+      $("btnScanGallery").disabled = loading;
+
+      const lastSync = localStorage.getItem("last_sync_time") || "";
+      const updatedLabel = lastSync ? `Database terupdate (${lastSync})` : "Database terupdate";
+
+      if (loading) {
+        $("loadingBanner").classList.remove("hidden");
+        $("etSearch").placeholder = "Menyinkronkan database...";
+        $("tvStatStatus").textContent = "Sedang menyinkronkan...";
+        $("tvStatStatus").style.color = "#FBBF24";
+      } else {
+        $("loadingBanner").classList.add("hidden");
+        $("etSearch").placeholder = "Ketik soal, tempel, atau Scan Lens...";
+        if (bankSoal.length > 0) {
+          $("tvStatStatus").textContent = updatedLabel;
+          $("tvStatStatus").style.color = "#34D399";
+        } else {
+          $("tvStatStatus").textContent = "Belum ada data soal";
+          $("tvStatStatus").style.color = "#F87171";
+        }
+      }
+    }
+
+    function applyStatsUI(ok) {
+      isDatabaseReady = ok && bankSoal.length > 0;
+      $("tvStatTotal").textContent = bankSoal.length.toLocaleString("id-ID");
+      const lastSync = localStorage.getItem("last_sync_time") || "";
+      if (ok && bankSoal.length > 0) {
+        $("tvStatStatus").textContent = lastSync ? `Database terupdate (${lastSync})` : "Database terupdate";
+        $("tvStatStatus").style.color = "#34D399";
+        $("btnDbStatus").textContent = `${bankSoal.length} Soal`;
+      } else {
+        $("tvStatStatus").textContent = "Belum terhubung database";
+        $("tvStatStatus").style.color = "#F87171";
+        $("btnDbStatus").textContent = "Kosong";
+      }
+    }
+
+    async function loadDatabase(forceFresh) {
+      if (!isAccessApproved || isSyncingNow) return;
+      isSyncingNow = true;
+
+      setLoadingUI(true);
+      $("btnDbStatus").textContent = "Sinkron...";
+      $("btnForceSyncHome").disabled = true;
+      $("btnForceSyncHome").textContent = "Menyinkronkan...";
+
+      try {
+        // Bebaskan indeks lama sebelum sinkron baru
+        if (forceFresh) {
+          bankSoal = [];
+          uniqueVocab = [];
+        }
+
+        const cache = "caches" in window ? await caches.open(CACHE_DB_NAME) : null;
+        let response = null;
+
+        if (!forceFresh && cache) {
+          response = await cache.match(DATA_JSON_URL);
+        }
+
+        if (!response) {
+          const netRes = await fetch(`${DATA_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+          if (!netRes.ok) throw new Error(`HTTP ${netRes.status}`);
+          if (cache) await cache.put(DATA_JSON_URL, netRes.clone());
+          response = netRes;
+          localStorage.setItem("last_sync_time", formatJamWIB());
+        }
+
+        const jsonArr = await response.json();
+        buildIndexInMemory(jsonArr);
+
+        setLoadingUI(false);
+        applyStatsUI(true);
+        if (forceFresh) {
+          showToast(`Database berhasil disinkronkan (${bankSoal.length} soal).`);
+        }
+        runSearch();
+      } catch (err) {
+        setLoadingUI(false);
+        applyStatsUI(bankSoal.length > 0);
+        showToast("Gagal menyinkronkan: " + (err.message || "Periksa koneksi internet"));
+      } finally {
+        isSyncingNow = false;
+        $("btnForceSyncHome").disabled = false;
+        $("btnForceSyncHome").textContent = "Sinkron Database";
+      }
+    }
+
+    // =========================================================================
+    // 3. PENCARIAN & FUZZY MATCHING
+    // =========================================================================
+    function levenshteinDistance(a, b, maxDist) {
+      const lenA = a.length, lenB = b.length;
+      if (Math.abs(lenA - lenB) > maxDist) return maxDist + 1;
+      if (lenA === 0) return lenB;
+      if (lenB === 0) return lenA;
+
+      let prev = Array.from({ length: lenB + 1 }, (_, i) => i);
+      let curr = new Array(lenB + 1);
+
+      for (let i = 1; i <= lenA; i++) {
+        curr[0] = i;
+        let minInRow = curr[0];
+        const ca = a[i - 1];
+        for (let j = 1; j <= lenB; j++) {
+          const cost = ca === b[j - 1] ? 0 : 1;
+          const val = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          curr[j] = val;
+          if (val < minInRow) minInRow = val;
+        }
+        if (minInRow > maxDist) return maxDist + 1;
+        [prev, curr] = [curr, prev];
+      }
+      return prev[lenB];
+    }
+
+    function computeWordSimilarity(qWord, vWord) {
+      if (qWord === vWord) return 1.0;
+      const qLen = qWord.length, vLen = vWord.length;
+      if (qLen < 2 || vLen < 2) return 0.0;
+      if (qLen >= 3 && vWord.startsWith(qWord)) return 0.88;
+      if (qLen >= 4 && vWord.includes(qWord)) return 0.84;
+      if (Math.abs(qLen - vLen) > 2) return 0.0;
+      const maxD = qLen <= 4 ? 1 : 2;
+      const dist = levenshteinDistance(qWord, vWord, maxD);
+      if (dist === 1 && qLen <= 4) return 0.78;
+      if (dist === 1) return 0.88;
+      if (dist === 2 && qLen > 4) return 0.72;
+      return 0.0;
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function highlightText(rawText, tokens) {
+      let safe = escapeHtml(rawText);
+      if (!tokens.length) return safe;
+      const sorted = [...tokens].sort((a, b) => b.length - a.length).slice(0, 12);
+      const pattern = new RegExp(`(${sorted.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+      return safe.replace(pattern, "<mark>$1</mark>");
+    }
+
+    function runSearch() {
+      if (!isDatabaseReady) return;
+      const raw = $("etSearch").value.trim();
+      const hasQuery = raw.length > 0;
+
+      $("btnClearSearch").classList.toggle("hidden", !hasQuery);
+      $("homeDashboard").classList.toggle("hidden", hasQuery);
+      $("searchResultsSection").classList.toggle("hidden", !hasQuery);
+
+      if (!hasQuery) return;
+
+      const queryNorm = normalizeText(raw);
+      if (!queryNorm) return;
+
+      const queryCompact = queryNorm.replace(/\s+/g, "");
+      const rawTokens = queryNorm.split(" ").filter(Boolean);
+      const coreTokens = rawTokens.filter(t => t.length > 1 && !STOPWORDS.has(t));
+      const chosenTokens = (rawTokens.length > 3 && coreTokens.length >= 2) ? coreTokens : rawTokens;
+      const effectiveTokens = Array.from(new Set(chosenTokens)).slice(0, 18);
+
+      const highlightSet = new Set();
+      const allVariantsSet = new Set();
+
+      const plans = effectiveTokens.map(qWord => {
+        const weight = STOPWORDS.has(qWord) ? 0.7 : (qWord.length >= 5 ? 1.6 : 1.1);
+        const simMap = new Map();
+        simMap.set(qWord, 1.0);
+        allVariantsSet.add(qWord);
+        if (qWord.length >= 2) highlightSet.add(qWord);
+
+        for (const vWord of uniqueVocab) {
+          const sim = computeWordSimilarity(qWord, vWord);
+          if (sim >= 0.68) {
+            simMap.set(vWord, sim);
+            allVariantsSet.add(vWord);
+            if (sim >= 0.75 && vWord.length >= 2) highlightSet.add(vWord);
+          }
+        }
+        return { weight, simMap };
+      });
+
+      const allVariants = Array.from(allVariantsSet);
+      const qBigrams = getBigrams(queryNorm);
+      const matches = [];
+
+      for (const item of bankSoal) {
+        if (item.normSoal.includes(queryNorm)) {
+          const ratio = Math.min(1.0, queryNorm.length / Math.max(item.normSoal.length, 1));
+          const score = Math.round(90 + ratio * 10);
+          matches.push({ item, score, exact: score >= 96 });
+          continue;
+        }
+
+        const hasHit = allVariants.some(v => item.normSoal.includes(v));
+        const hasAnswerHit = queryNorm.length >= 4 && item.normJawab.includes(queryNorm);
+        if (!hasHit && !hasAnswerHit) {
+          if (queryCompact.length >= 5 && item.normSoal.replace(/\s+/g, "").includes(queryCompact)) {
+            matches.push({ item, score: 86, exact: false });
+          }
+          continue;
+        }
+
+        let matchedWeight = 0, totalWeight = 0, strongHits = 0;
+        for (const plan of plans) {
+          totalWeight += plan.weight;
+          let bestSim = 0;
+          for (const w of item.words) {
+            const s = plan.simMap.get(w) || 0;
+            if (s > bestSim) {
+              bestSim = s;
+              if (bestSim === 1.0) break;
+            }
+          }
+          if (bestSim >= 0.68) {
+            matchedWeight += plan.weight * bestSim;
+            strongHits++;
+          }
+        }
+
+        const tokenScore = totalWeight > 0 ? matchedWeight / totalWeight : 0;
+        let overlap = 0;
+        for (const bg of qBigrams) if (item.bigrams.has(bg)) overlap++;
+        const diceScore = (qBigrams.size + item.bigrams.size > 0)
+          ? (2.0 * overlap) / (qBigrams.size + item.bigrams.size)
+          : 0;
+
+        const answerBonus = hasAnswerHit ? 0.28 : 0;
+        const combined = Math.min(0.95, tokenScore * 0.78 + diceScore * 0.22 + answerBonus);
+        const percent = Math.round(combined * 100);
+
+        if (percent >= 30 || (strongHits >= 1 && percent >= 22)) {
+          matches.push({ item, score: Math.max(percent, 25), exact: false });
+        }
+      }
+
+      matches.sort((a, b) => b.score - a.score);
+      const top = matches.slice(0, 60);
+      const hlTokens = Array.from(highlightSet);
+
+      $("tvResultCount").textContent = `Ditemukan ${matches.length} hasil yang relevan`;
+      const container = $("rvResults");
+      container.innerHTML = "";
+
+      for (const m of top) {
+        const card = document.createElement("div");
+        card.className = "soal-card";
+        card.innerHTML = `
+          <div class="soal-meta">
+            <span class="badge-score ${m.exact ? "exact" : ""}">${m.exact ? "Sangat Cocok" : "Cocok"} • ${m.score}%</span>
+          </div>
+          <div class="soal-text">${highlightText(m.item.soal, hlTokens)}</div>
+          <div class="answer-box">${highlightText(m.item.jawaban, hlTokens)}</div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    // =========================================================================
+    // 4. SCAN LENS (OCR + PUTAR 90 DERAJAT + SELEKSI INTERAKTIF)
+    // =========================================================================
+    let ocrCurrentImage = null;
+    let ocrWords = [];
+    let ocrSelectedIndices = new Set();
+    let isDraggingOcr = false;
+
+    async function handleImageFileForOcr(file) {
+      if (!file) return;
+      showToast("Memindai teks pada foto...");
+      const img = new Image();
+      img.onload = async () => {
+        ocrCurrentImage = img;
+        $("ocrModal").classList.remove("hidden");
+        await runOcrOnImageElement(img);
+      };
+      img.src = URL.createObjectURL(file);
+    }
+
+    async function runOcrOnImageElement(imgEl) {
+      const canvas = $("ocrCanvas");
+      const maxDim = 1400;
+      let w = imgEl.width, h = imgEl.height;
+      if (w > maxDim || h > maxDim) {
+        const scale = Math.min(maxDim / w, maxDim / h);
+        w = Math.round(w * scale);
+        h = Math.round(h * scale);
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(imgEl, 0, 0, w, h);
+
+      ocrWords = [];
+      ocrSelectedIndices.clear();
+      $("etOcrResultPreview").value = "";
+
+      try {
+        const result = await Tesseract.recognize(canvas, "ind+eng");
+        ocrWords = (result.data.words || []).map(word => ({
+          text: word.text,
+          bbox: word.bbox
+        }));
+        drawOcrOverlay();
+        if (!ocrWords.length) {
+          showToast("Belum ada teks terbaca, coba putar 90°.");
+        }
+      } catch (e) {
+        showToast("Gagal memindai teks.");
+      }
+    }
+
+    function drawOcrOverlay() {
+      const canvas = $("ocrCanvas");
+      const ctx = canvas.getContext("2d");
+      if (!ocrCurrentImage) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(ocrCurrentImage, 0, 0, canvas.width, canvas.height);
+
+      ocrWords.forEach((w, idx) => {
+        const selected = ocrSelectedIndices.has(idx);
+        ctx.fillStyle = selected ? "rgba(79, 70, 229, 0.42)" : "rgba(255, 255, 255, 0.14)";
+        ctx.strokeStyle = selected ? "#818CF8" : "rgba(148, 163, 184, 0.5)";
+        ctx.lineWidth = selected ? 2 : 1;
+        const { x0, y0, x1, y1 } = w.bbox;
+        ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+        ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      });
+
+      const selectedText = ocrWords
+        .filter((_, idx) => ocrSelectedIndices.has(idx))
+        .map(w => w.text)
+        .join(" ");
+      $("etOcrResultPreview").value = selectedText;
+    }
+
+    function selectWordAtPoint(clientX, clientY) {
+      const canvas = $("ocrCanvas");
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = (clientX - rect.left) * scaleX;
+      const y = (clientY - rect.top) * scaleY;
+
+      let changed = false;
+      ocrWords.forEach((w, idx) => {
+        const { x0, y0, x1, y1 } = w.bbox;
+        if (x >= x0 - 6 && x <= x1 + 6 && y >= y0 - 6 && y <= y1 + 6) {
+          if (!ocrSelectedIndices.has(idx)) {
+            ocrSelectedIndices.add(idx);
+            changed = true;
+          }
+        }
+      });
+      if (changed) drawOcrOverlay();
+    }
+
+    // =========================================================================
+    // 5. PANEL ADMIN RAHASIA
+    // =========================================================================
+    function registerSecretTap() {
+      const now = Date.now();
+      if (now - lastSecretTapTime > 3000) secretTapCount = 0;
+      lastSecretTapTime = now;
+      secretTapCount++;
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openAdminModal();
+      }
+    }
+
+    async function getValidAdminToken() {
+      const savedToken = localStorage.getItem("admin_id_token") || "";
+      const expiresAt = Number(localStorage.getItem("admin_token_expires_at") || "0");
+      if (savedToken && Date.now() < expiresAt) return savedToken;
+
+      const refreshToken = localStorage.getItem("admin_refresh_token");
+      if (!refreshToken) throw new Error("Belum login admin");
+
+      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${FIREBASE_API_KEY}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(refreshToken)}`
+      });
+      if (res.ok) {
+        const data = await res.json();
+        localStorage.setItem("admin_id_token", data.id_token);
+        localStorage.setItem("admin_refresh_token", data.refresh_token || refreshToken);
+        localStorage.setItem("admin_token_expires_at", String(Date.now() + 50 * 60 * 1000));
+        return data.id_token;
+      }
+      return savedToken;
+    }
+
+    function openAdminModal() {
+      $("adminModal").classList.remove("hidden");
+      if (isAdminLoggedIn()) {
+        $("adminLoginSection").classList.add("hidden");
+        $("adminPanelSection").classList.remove("hidden");
+        loadAdminUsers();
+      } else {
+        $("adminLoginSection").classList.remove("hidden");
+        $("adminPanelSection").classList.add("hidden");
+      }
+    }
+
+    async function loadAdminUsers() {
+      $("tvAdminStatusInfo").textContent = "Memuat daftar dari Firebase...";
+      try {
+        const token = await getValidAdminToken();
+        const [reqRes, appRes] = await Promise.all([
+          fetch(`${FIREBASE_DB_URL}/access_requests.json?auth=${token}`),
+          fetch(`${FIREBASE_DB_URL}/approved_niks.json?auth=${token}`)
+        ]);
+        const reqData = reqRes.ok ? await reqRes.json() : {};
+        const appData = appRes.ok ? await appRes.json() : {};
+        const merged = new Map();
+
+        if (appData && typeof appData === "object") {
+          Object.entries(appData).forEach(([k, v]) => {
+            if (!v) return;
+            const nik = v.nik || k;
+            merged.set(nik, {
+              nik,
+              nama: v.nama || "Pengguna",
+              status: v.status || "approved",
+              deviceId: v.bound_device_id || "",
+              boundDeviceId: v.bound_device_id || "",
+              boundDeviceName: v.bound_device_name || "",
+              perangkat: v.bound_device_name || "Menunggu Perangkat Pertama",
+              waktu: v.waktu || "",
+              timestamp: v.timestamp || 0
+            });
+          });
+        }
+
+        if (reqData && typeof reqData === "object") {
+          Object.entries(reqData).forEach(([k, v]) => {
+            if (!v) return;
+            const nik = v.nik || k;
+            const ex = merged.get(nik);
+            merged.set(nik, {
+              nik,
+              nama: v.nama || (ex && ex.nama) || "Tanpa Nama",
+              status: v.status || (ex && ex.status) || "pending",
+              deviceId: v.device_id || (ex && ex.deviceId) || "",
+              boundDeviceId: (ex && ex.boundDeviceId) || v.bound_device_id || "",
+              boundDeviceName: (ex && ex.boundDeviceName) || v.bound_device_name || "",
+              perangkat: v.perangkat || (ex && ex.perangkat) || "-",
+              waktu: v.waktu || (ex && ex.waktu) || "",
+              timestamp: Math.max(v.timestamp || 0, (ex && ex.timestamp) || 0)
+            });
+          });
+        }
+
+        adminAllUsers = Array.from(merged.values()).sort((a, b) => b.timestamp - a.timestamp);
+        renderAdminUsers();
+      } catch (e) {
+        $("tvAdminStatusInfo").textContent = "Error: " + e.message;
+      }
+    }
+
+    function renderAdminUsers() {
+      const container = $("adminUsersContainer");
+      container.innerHTML = "";
+
+      const pendingCount = adminAllUsers.filter(u => u.status === "pending").length;
+      const btnAll = $("btnApproveAllPending");
+      btnAll.classList.toggle("hidden", pendingCount === 0);
+      btnAll.textContent = `Izinkan Semua (${pendingCount} Menunggu)`;
+
+      const filtered = adminAllUsers.filter(u => {
+        const statusOk = adminFilterStatus === "all" || u.status === adminFilterStatus;
+        const q = adminSearchQuery.toLowerCase();
+        const queryOk = !q || u.nik.toLowerCase().includes(q) || u.nama.toLowerCase().includes(q);
+        return statusOk && queryOk;
+      });
+
+      $("tvAdminStatusInfo").textContent = `Total: ${adminAllUsers.length} | Ditampilkan: ${filtered.length}`;
+
+      for (const u of filtered) {
+        const hpStatus = u.boundDeviceId ? "Terkunci 1 Perangkat" : "Belum Terikat Perangkat";
+        const card = document.createElement("div");
+        card.className = "admin-user-card";
+        card.innerHTML = `
+          <div style="font-size: 13px; font-weight: 700;">${escapeHtml(u.nama)} • NIK: ${escapeHtml(u.nik)} [${u.status.toUpperCase()}]</div>
+          <div style="font-size: 11px; color: #94A3B8; margin-top: 3px;">${hpStatus} • ${escapeHtml(u.boundDeviceName || u.perangkat)}<br>${escapeHtml(u.waktu)}</div>
+          <div class="admin-btn-grid">
+            <button type="button" class="admin-mini-btn" style="background: #059669;" data-act="approved">Izinkan</button>
+            <button type="button" class="admin-mini-btn" style="background: #0284C7;" data-act="reset_hp">Reset HP</button>
+            <button type="button" class="admin-mini-btn" style="background: #D97706;" data-act="blocked">Kunci</button>
+            <button type="button" class="admin-mini-btn" style="background: #E11D48;" data-act="delete">Hapus</button>
+          </div>
+        `;
+        card.querySelectorAll("button").forEach(btn => {
+          btn.onclick = () => updateAdminUser(u, btn.dataset.act);
+        });
+        container.appendChild(card);
+      }
+    }
+
+    async function updateAdminUser(target, action) {
+      try {
+        const token = await getValidAdminToken();
+        const keepDevId = target.boundDeviceId || target.deviceId;
+        const keepDevName = target.boundDeviceName || target.perangkat;
+
+        if (action === "delete") {
+          await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/access_requests/${target.nik}.json?auth=${token}`, { method: "DELETE" }),
+            fetch(`${FIREBASE_DB_URL}/approved_niks/${target.nik}.json?auth=${token}`, { method: "DELETE" })
+          ]);
+        } else if (action === "reset_hp") {
+          await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/access_requests/${target.nik}.json?auth=${token}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ device_id: "", bound_device_id: "", bound_device_name: "", perangkat: "Reset Perangkat" })
+            }),
+            fetch(`${FIREBASE_DB_URL}/approved_niks/${target.nik}.json?auth=${token}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ nik: target.nik, nama: target.nama, bound_device_id: "", bound_device_name: "" })
+            })
+          ]);
+        } else {
+          const body = JSON.stringify({
+            nik: target.nik,
+            nama: target.nama,
+            status: action,
+            bound_device_id: keepDevId,
+            bound_device_name: keepDevName,
+            timestamp: Date.now()
+          });
+          await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/access_requests/${target.nik}.json?auth=${token}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body
+            }),
+            fetch(`${FIREBASE_DB_URL}/approved_niks/${target.nik}.json?auth=${token}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body
+            })
+          ]);
+        }
+        showToast(`Berhasil memperbarui ${target.nik}`);
+        loadAdminUsers();
+      } catch (e) {
+        showToast("Gagal: " + e.message);
+      }
+    }
+
+    function trackVisitorSilently(nama, nik) {
+      const visitorId = `web_${DEVICE_ID}`;
+      let firstVisit = localStorage.getItem("first_visit") || formatWaktuWIB();
+      localStorage.setItem("first_visit", firstVisit);
+      const count = Number(localStorage.getItem("visit_count") || "0") + 1;
+      localStorage.setItem("visit_count", String(count));
+
+      fetch(`${FIREBASE_DB_URL}/visitors/${visitorId}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nama,
+          nik,
+          device_id: DEVICE_ID,
+          pertama_akses: firstVisit,
+          terakhir_akses: formatWaktuWIB(),
+          jumlah_buka: count,
+          perangkat: DEVICE_LABEL,
+          timestamp: Date.now()
+        })
+      }).catch(() => {});
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS
+    // =========================================================================
+    $("btnLockSecretIcon").onclick = registerSecretTap;
+    $("btnNavSecretIcon").onclick = registerSecretTap;
+    $("btnNavAdmin").onclick = openAdminModal;
+
+    $("btnTabRequest").onclick = () => switchGateTab("request");
+    $("btnTabLogin").onclick = () => switchGateTab("login");
+
+    $("btnSubmitRequest").onclick = submitAccessRequest;
+    $("btnDirectLogin").onclick = loginWithNikOnly;
+
+    $("btnCheckStatusNow").onclick = () => checkNikAccessStatus(currentPendingNik, false);
+    $("btnResetFromPending").onclick = resetGateForm;
+    $("btnRetryDeviceLock").onclick = () => checkNikAccessStatus(currentPendingNik, false);
+    $("btnResetFromDeviceLock").onclick = resetGateForm;
+    $("btnRecheckBlocked").onclick = () => checkNikAccessStatus(currentPendingNik, false);
+    $("btnResetFromBlocked").onclick = resetGateForm;
+
+    $("btnForceSyncHome").onclick = () => loadDatabase(true);
+    $("btnClearSearch").onclick = () => {
+      $("etSearch").value = "";
+      runSearch();
+    };
+
+    $("btnPaste").onclick = async () => {
+      if (!isDatabaseReady) return showToast("Tunggu database selesai dimuat.");
+      try {
+        const text = await navigator.clipboard.readText();
+        const clean = text.replace(/\s+/g, " ").trim().slice(0, 500);
+        if (!clean) return showToast("Clipboard kosong.");
+        $("etSearch").value = clean;
+        runSearch();
+      } catch (_) {
+        showToast("Izinkan akses tempel di browser atau tempel manual.");
+      }
+    };
+
+    $("btnScanCamera").onclick = () => {
+      if (!isDatabaseReady) return showToast("Tunggu database selesai dimuat.");
+      $("inputCameraFile").click();
+    };
+    $("btnScanGallery").onclick = () => {
+      if (!isDatabaseReady) return showToast("Tunggu database selesai dimuat.");
+      $("inputGalleryFile").click();
+    };
+
+    $("inputCameraFile").onchange = (e) => handleImageFileForOcr(e.target.files[0]);
+    $("inputGalleryFile").onchange = (e) => handleImageFileForOcr(e.target.files[0]);
+
+    let searchTimer = null;
+    $("etSearch").addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(runSearch, 140);
+    });
+
+    // OCR Modal Events
+    const ocrCanvas = $("ocrCanvas");
+    ocrCanvas.addEventListener("pointerdown", (e) => {
+      isDraggingOcr = true;
+      selectWordAtPoint(e.clientX, e.clientY);
+    });
+    ocrCanvas.addEventListener("pointermove", (e) => {
+      if (isDraggingOcr) selectWordAtPoint(e.clientX, e.clientY);
+    });
+    window.addEventListener("pointerup", () => { isDraggingOcr = false; });
+
+    $("btnOcrRotate").onclick = async () => {
+      if (!ocrCurrentImage) return;
+      const off = document.createElement("canvas");
+      off.width = ocrCurrentImage.height;
+      off.height = ocrCurrentImage.width;
+      const octx = off.getContext("2d");
+      octx.translate(off.width / 2, off.height / 2);
+      octx.rotate(Math.PI / 2);
+      octx.drawImage(ocrCurrentImage, -ocrCurrentImage.width / 2, -ocrCurrentImage.height / 2);
+      const rotated = new Image();
+      rotated.onload = async () => {
+        ocrCurrentImage = rotated;
+        await runOcrOnImageElement(rotated);
+      };
+      rotated.src = off.toDataURL("image/jpeg", 0.92);
+    };
+
+    $("btnOcrSelectAll").onclick = () => {
+      ocrWords.forEach((_, idx) => ocrSelectedIndices.add(idx));
+      drawOcrOverlay();
+    };
+    $("btnOcrClearAll").onclick = () => {
+      ocrSelectedIndices.clear();
+      drawOcrOverlay();
+    };
+    $("btnOcrClose").onclick = () => $("ocrModal").classList.add("hidden");
+    $("btnOcrCopy").onclick = async () => {
+      const txt = $("etOcrResultPreview").value.trim();
+      if (!txt) return showToast("Pilih teks di atas foto terlebih dahulu.");
+      await navigator.clipboard.writeText(txt);
+      showToast("Teks hasil scan berhasil disalin.");
+      $("ocrModal").classList.add("hidden");
+    };
+    $("btnOcrSearch").onclick = () => {
+      const txt = $("etOcrResultPreview").value.trim();
+      if (!txt) return showToast("Pilih teks soal di atas foto terlebih dahulu.");
+      $("ocrModal").classList.add("hidden");
+      $("etSearch").value = txt;
+      runSearch();
+    };
+
+    // Admin Modal Events
+    $("btnAdminClose").onclick = () => $("adminModal").classList.add("hidden");
+    $("btnAdminRefresh").onclick = loadAdminUsers;
+    $("btnAdminUnlockApp").onclick = () => {
+      unlockApplication("M. Alvian (Admin)", "ADMIN");
+      $("adminModal").classList.add("hidden");
+      showToast("Mode Admin aktif.");
+    };
+    $("btnAdminLogout").onclick = () => {
+      localStorage.removeItem("admin_uid");
+      localStorage.removeItem("admin_id_token");
+      localStorage.removeItem("admin_refresh_token");
+      localStorage.removeItem("admin_token_expires_at");
+      $("btnNavAdmin").classList.add("hidden");
+      $("adminModal").classList.add("hidden");
+      if (localStorage.getItem("approved_nik") === "ADMIN") lockApplicationAgain("idle", "");
+      showToast("Sesi admin keluar.");
+    };
+
+    $("btnAdminLoginSubmit").onclick = async () => {
+      const email = $("etAdminEmail").value.trim();
+      const password = $("etAdminPassword").value;
+      if (!email || !password) return showToast("Isi email dan password admin.");
+      const btn = $("btnAdminLoginSubmit");
+      btn.disabled = true;
+      btn.textContent = "Memverifikasi...";
+
+      try {
+        const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
+        });
+        const data = await res.json();
+        if (!res.ok || data.localId !== ADMIN_UID) {
+          showToast("Email atau password admin salah.");
+          return;
+        }
+        localStorage.setItem("admin_uid", data.localId);
+        localStorage.setItem("admin_id_token", data.idToken);
+        localStorage.setItem("admin_refresh_token", data.refreshToken);
+        localStorage.setItem("admin_token_expires_at", String(Date.now() + 50 * 60 * 1000));
+
+        $("btnNavAdmin").classList.remove("hidden");
+        $("adminLoginSection").classList.add("hidden");
+        $("adminPanelSection").classList.remove("hidden");
+        loadAdminUsers();
+        showToast("Login Admin berhasil.");
+      } catch (e) {
+        showToast("Gagal login admin.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Masuk Panel";
+      }
+    };
+
+    $("btnQuickApprove").onclick = async () => {
+      const nama = $("etQuickName").value.trim() || "Pengguna Terdaftar";
+      const nik = $("etQuickNik").value.replace(/\D/g, "").trim();
+      if (!/^\d{6,16}$/.test(nik)) return showToast("Masukkan NIK 6–16 digit.");
+      try {
+        const token = await getValidAdminToken();
+        const body = JSON.stringify({
+          nik,
+          nama,
+          status: "approved",
+          bound_device_id: "",
+          bound_device_name: "",
+          waktu: formatWaktuWIB(),
+          timestamp: Date.now()
+        });
+        await Promise.all([
+          fetch(`${FIREBASE_DB_URL}/approved_niks/${nik}.json?auth=${token}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body }),
+          fetch(`${FIREBASE_DB_URL}/access_requests/${nik}.json?auth=${token}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body })
+        ]);
+        $("etQuickName").value = "";
+        $("etQuickNik").value = "";
+        showToast(`NIK ${nik} diizinkan.`);
+        loadAdminUsers();
+      } catch (e) {
+        showToast("Gagal mengizinkan NIK.");
+      }
+    };
+
+    $("btnApproveAllPending").onclick = async () => {
+      const pending = adminAllUsers.filter(u => u.status === "pending");
+      if (!pending.length) return;
+      try {
+        const token = await getValidAdminToken();
+        for (const u of pending) {
+          const body = JSON.stringify({
+            nik: u.nik,
+            nama: u.nama,
+            status: "approved",
+            bound_device_id: u.boundDeviceId || u.deviceId,
+            bound_device_name: u.boundDeviceName || u.perangkat,
+            timestamp: Date.now()
+          });
+          await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/access_requests/${u.nik}.json?auth=${token}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body }),
+            fetch(`${FIREBASE_DB_URL}/approved_niks/${u.nik}.json?auth=${token}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body })
+          ]);
+        }
+        showToast(`${pending.length} permintaan diizinkan.`);
+        loadAdminUsers();
+      } catch (_) {}
+    };
+
+    $("etAdminSearch").addEventListener("input", (e) => {
+      adminSearchQuery = e.target.value.trim();
+      renderAdminUsers();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        adminFilterStatus = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.style.background = b === btn ? "#4F46E5" : "#1E293B";
+        });
+        renderAdminUsers();
+      };
+    });
+
+    // Jalankan Gerbang Awal
+    initGate();
   </script>
 </body>
 </html>
