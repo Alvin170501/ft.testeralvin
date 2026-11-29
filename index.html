@@ -300,6 +300,15 @@
       flex-shrink: 0;
     }
 
+    .spinner-lg {
+      width: 38px;
+      height: 38px;
+      border: 3.5px solid rgba(129, 140, 248, 0.25);
+      border-top-color: #6366F1;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
@@ -458,30 +467,47 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.85);
+      background: rgba(2, 6, 23, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 999;
     }
 
     .modal-card {
       width: 100%;
       max-width: 500px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Layar Jeda Pemindaian OCR */
+    .ocr-scanning-box {
+      width: 100%;
+      min-height: 240px;
+      background: #020617;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 10px;
     }
 
     .ocr-canvas-wrap {
@@ -494,13 +520,15 @@
       align-items: center;
       margin-bottom: 10px;
       border: 1px solid var(--border-light);
+      position: relative;
     }
 
     #ocrCanvas {
       max-width: 100%;
-      max-height: 44vh;
+      max-height: 46vh;
       touch-action: none;
-      cursor: crosshair;
+      cursor: pointer;
+      display: block;
     }
 
     .toast {
@@ -667,7 +695,7 @@
         <input id="inputGalleryFile" type="file" accept="image/*" class="hidden" />
       </div>
 
-      <!-- Kartu Status & Tombol Sinkron Database (Tanpa Info MB / data1.json) -->
+      <!-- Kartu Status & Tombol Sinkron Database -->
       <div id="homeDashboard" class="card stats-card">
         <div class="stats-row">
           <div>
@@ -690,7 +718,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 3. MODAL SCAN LENS (OCR + PUTAR 90 DERAJAT + SELEKSI TEKS)            -->
+  <!-- 3. MODAL SCAN LENS (JEDA MEMINDAI + GAGANG TETESAN AIR + PUTAR 90°)   -->
   <!-- ===================================================================== -->
   <div id="ocrModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -699,25 +727,37 @@
         <button id="btnOcrClose" type="button" class="clear-btn">✕</button>
       </div>
 
-      <p style="font-size: 11.5px; color: #94A3B8; margin-bottom: 8px;">
-        Geser jari di atas gambar untuk menandai teks, atau ketuk Pilih Semua.
-      </p>
-
-      <div class="ocr-canvas-wrap">
-        <canvas id="ocrCanvas"></canvas>
+      <!-- Tahap 1: Layar Jeda Sedang Memindai Teks (Gambar Belum Ditampilkan) -->
+      <div id="ocrScanningState" class="ocr-scanning-box">
+        <div class="spinner-lg"></div>
+        <div>
+          <div id="tvOcrScanningTitle" style="font-size: 14px; font-weight: 700; color: #F8FAFC;">Sedang memindai teks...</div>
+          <div id="tvOcrScanningSub" style="font-size: 12px; color: #94A3B8; margin-top: 4px;">Membaca tulisan pada foto, mohon tunggu sebentar</div>
+        </div>
       </div>
 
-      <div style="display: flex; gap: 6px; margin-bottom: 10px;">
-        <button id="btnOcrRotate" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Putar 90°</button>
-        <button id="btnOcrSelectAll" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Pilih Semua</button>
-        <button id="btnOcrClearAll" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Bersihkan</button>
-      </div>
+      <!-- Tahap 2: Hasil Pindaian + Gagang Tetesan Air (Muncul Setelah Selesai Scan) -->
+      <div id="ocrInteractiveArea" class="hidden">
+        <p style="font-size: 11.5px; color: #94A3B8; margin-bottom: 8px;">
+          Ketuk kata di foto lalu tarik <strong>2 gagang tetesan air biru</strong> untuk mengatur batas teks soal.
+        </p>
 
-      <textarea id="etOcrResultPreview" rows="3" style="width: 100%; background: #1E293B; border: 1px solid #334155; border-radius: 10px; padding: 10px; color: #FFF; font-size: 13px; margin-bottom: 10px;" placeholder="Hasil teks scan akan muncul di sini..."></textarea>
+        <div class="ocr-canvas-wrap">
+          <canvas id="ocrCanvas"></canvas>
+        </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;">
-        <button id="btnOcrCopy" type="button" class="btn btn-slate" style="height: 42px;">Salin Teks</button>
-        <button id="btnOcrSearch" type="button" class="btn btn-indigo" style="height: 42px;">Cari Soal Ini</button>
+        <div style="display: flex; gap: 6px; margin-bottom: 10px;">
+          <button id="btnOcrRotate" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Putar 90°</button>
+          <button id="btnOcrSelectAll" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Pilih Semua</button>
+          <button id="btnOcrClearAll" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Bersihkan</button>
+        </div>
+
+        <textarea id="etOcrResultPreview" rows="3" style="width: 100%; background: #1E293B; border: 1px solid #334155; border-radius: 10px; padding: 10px; color: #FFF; font-size: 13px; margin-bottom: 10px;" placeholder="Ketuk kata di atas foto untuk mulai menandai..."></textarea>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;">
+          <button id="btnOcrCopy" type="button" class="btn btn-slate" style="height: 42px;">Salin Teks</button>
+          <button id="btnOcrSearch" type="button" class="btn btn-indigo" style="height: 42px;">Cari Soal Ini</button>
+        </div>
       </div>
     </div>
   </div>
@@ -732,7 +772,6 @@
         <button id="btnAdminClose" type="button" class="clear-btn">✕</button>
       </div>
 
-      <!-- Login Admin -->
       <div id="adminLoginSection">
         <label class="field-label">Email Admin</label>
         <input id="etAdminEmail" type="email" class="field-input" placeholder="Email admin Firebase" />
@@ -741,7 +780,6 @@
         <button id="btnAdminLoginSubmit" type="button" class="btn btn-indigo" style="margin-top: 14px;">Masuk Panel</button>
       </div>
 
-      <!-- Dashboard Admin -->
       <div id="adminPanelSection" class="hidden">
         <div style="display: flex; gap: 6px; margin-bottom: 12px;">
           <button id="btnAdminUnlockApp" type="button" class="btn btn-emerald" style="height: 36px; font-size: 11px;">Buka App (Admin)</button>
@@ -792,7 +830,6 @@
       "bisa", "harus", "antara", "bawah", "atas", "kecuali", "dimaksud"
     ]);
 
-    // Identitas Perangkat Unik (1 NIK = 1 Browser/HP)
     function getOrCreateDeviceId() {
       let id = localStorage.getItem("alviatech_device_id");
       if (!id) {
@@ -815,12 +852,11 @@
     const DEVICE_ID = getOrCreateDeviceId();
     const DEVICE_LABEL = getDeviceLabel();
 
-    // State Aplikasi
     let isAccessApproved = false;
     let isDatabaseReady = false;
     let isSyncingNow = false;
     let currentPendingNik = "";
-    let activeGateTab = "request"; // FIX BUG: Kunci state tab agar tidak mental balik ke Minta Izin
+    let activeGateTab = "request";
     let currentLockScreenState = "idle";
 
     let bankSoal = [];
@@ -866,7 +902,7 @@
     }
 
     // =========================================================================
-    // 1. SISTEM GERBANG & LOGIN NIK (FIX BUG MENTAL KE TAB MINTA IZIN)
+    // 1. SISTEM GERBANG & LOGIN NIK
     // =========================================================================
     function switchGateTab(tab, preserveInput = true) {
       activeGateTab = tab;
@@ -924,7 +960,6 @@
       } else {
         $("tvLockTitle").textContent = "Akses Aplikasi Terkunci";
         $("gateTabs").classList.remove("hidden");
-        // Pertahankan tab yang sedang dipilih user (tidak dipaksa balik ke "request")
         switchGateTab(activeGateTab, true);
       }
     }
@@ -1256,7 +1291,7 @@
     }
 
     // =========================================================================
-    // 2. PEMUATAN & SINKRONISASI DATABASE (1:1 DENGAN APK)
+    // 2. PEMUATAN & SINKRONISASI DATABASE
     // =========================================================================
     function normalizeText(str) {
       return str.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
@@ -1348,7 +1383,6 @@
       $("btnForceSyncHome").textContent = "Menyinkronkan...";
 
       try {
-        // Bebaskan indeks lama sebelum sinkron baru
         if (forceFresh) {
           bankSoal = [];
           uniqueVocab = [];
@@ -1562,27 +1596,50 @@
     }
 
     // =========================================================================
-    // 4. SCAN LENS (OCR + PUTAR 90 DERAJAT + SELEKSI INTERAKTIF)
+    // 4. SCAN LENS (JEDA MEMINDAI + GAGANG TETESAN AIR + PUTAR 90 DERAJAT)
     // =========================================================================
     let ocrCurrentImage = null;
     let ocrWords = [];
-    let ocrSelectedIndices = new Set();
-    let isDraggingOcr = false;
+    let selStartIdx = -1;
+    let selEndIdx = -1;
+    let activeDragHandle = null; // "start" | "end" | "range" | null
+    let startHandleCenter = { x: 0, y: 0 };
+    let endHandleCenter = { x: 0, y: 0 };
 
-    async function handleImageFileForOcr(file) {
+    function setOcrModalScanning(isScanning, customTitle = "Sedang memindai teks...", customSub = "Membaca tulisan pada foto, mohon tunggu sebentar") {
+      $("ocrModal").classList.remove("hidden");
+      if (isScanning) {
+        $("tvOcrScanningTitle").textContent = customTitle;
+        $("tvOcrScanningSub").textContent = customSub;
+        $("ocrScanningState").classList.remove("hidden");
+        $("ocrInteractiveArea").classList.add("hidden");
+      } else {
+        $("ocrScanningState").classList.add("hidden");
+        $("ocrInteractiveArea").classList.remove("hidden");
+      }
+    }
+
+    function handleImageFileForOcr(file) {
       if (!file) return;
-      showToast("Memindai teks pada foto...");
+      // Tampilkan layar jeda "Sedang memindai teks..." TERLEBIH DAHULU sebelum gambar tampil
+      setOcrModalScanning(true, "Sedang memindai teks...", "Memproses gambar & membaca tulisan...");
+
       const img = new Image();
       img.onload = async () => {
         ocrCurrentImage = img;
-        $("ocrModal").classList.remove("hidden");
         await runOcrOnImageElement(img);
+      };
+      img.onerror = () => {
+        $("ocrModal").classList.add("hidden");
+        showToast("Gagal memuat gambar.");
       };
       img.src = URL.createObjectURL(file);
     }
 
     async function runOcrOnImageElement(imgEl) {
-      const canvas = $("ocrCanvas");
+      setOcrModalScanning(true, "Sedang memindai teks...", "Membaca tulisan pada foto, mohon tunggu sebentar");
+
+      const offCanvas = document.createElement("canvas");
       const maxDim = 1400;
       let w = imgEl.width, h = imgEl.height;
       if (w > maxDim || h > maxDim) {
@@ -1590,74 +1647,215 @@
         w = Math.round(w * scale);
         h = Math.round(h * scale);
       }
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(imgEl, 0, 0, w, h);
+      offCanvas.width = w;
+      offCanvas.height = h;
+      const offCtx = offCanvas.getContext("2d");
+      offCtx.drawImage(imgEl, 0, 0, w, h);
 
       ocrWords = [];
-      ocrSelectedIndices.clear();
+      selStartIdx = -1;
+      selEndIdx = -1;
       $("etOcrResultPreview").value = "";
 
       try {
-        const result = await Tesseract.recognize(canvas, "ind+eng");
-        ocrWords = (result.data.words || []).map(word => ({
-          text: word.text,
-          bbox: word.bbox
-        }));
+        const result = await Tesseract.recognize(offCanvas, "ind+eng");
+        ocrWords = (result.data.words || [])
+          .filter(word => word.text && word.text.trim().length > 0)
+          .map(word => ({
+            text: word.text.trim(),
+            bbox: word.bbox
+          }));
+
+        const displayCanvas = $("ocrCanvas");
+        displayCanvas.width = w;
+        displayCanvas.height = h;
+
+        // Baru tampilkan gambar & hasil kotak kata setelah pemindaian selesai
+        setOcrModalScanning(false);
         drawOcrOverlay();
+
         if (!ocrWords.length) {
-          showToast("Belum ada teks terbaca, coba putar 90°.");
+          showToast("Belum ada teks terbaca, coba tekan Putar 90°.");
         }
       } catch (e) {
+        $("ocrModal").classList.add("hidden");
         showToast("Gagal memindai teks.");
       }
+    }
+
+    function drawTeardropHandle(ctx, tipX, tipY, isLeft) {
+      const r = Math.max(15, Math.round(ctx.canvas.width * 0.022));
+      const angleOffset = isLeft ? Math.PI * 0.75 : Math.PI * 0.25;
+      const dist = r * 1.45;
+      const cx = tipX + Math.cos(angleOffset) * dist;
+      const cy = tipY + Math.sin(angleOffset) * dist;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+      const perpAngle = angleOffset + Math.PI / 2;
+      ctx.lineTo(cx + Math.cos(perpAngle) * r * 0.88, cy + Math.sin(perpAngle) * r * 0.88);
+      ctx.arc(cx, cy, r, perpAngle, perpAngle + Math.PI, isLeft);
+      ctx.closePath();
+
+      ctx.fillStyle = "#3B82F6";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.stroke();
+
+      // Titik putih kecil di tengah tetesan air
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.28, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.restore();
+
+      return { x: cx, y: cy, radius: r * 1.6 };
     }
 
     function drawOcrOverlay() {
       const canvas = $("ocrCanvas");
       const ctx = canvas.getContext("2d");
       if (!ocrCurrentImage) return;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(ocrCurrentImage, 0, 0, canvas.width, canvas.height);
 
+      const hasSelection = selStartIdx >= 0 && selEndIdx >= 0 && ocrWords.length > 0;
+      const lo = hasSelection ? Math.min(selStartIdx, selEndIdx) : -1;
+      const hi = hasSelection ? Math.max(selStartIdx, selEndIdx) : -1;
+
       ocrWords.forEach((w, idx) => {
-        const selected = ocrSelectedIndices.has(idx);
-        ctx.fillStyle = selected ? "rgba(79, 70, 229, 0.42)" : "rgba(255, 255, 255, 0.14)";
-        ctx.strokeStyle = selected ? "#818CF8" : "rgba(148, 163, 184, 0.5)";
+        const selected = hasSelection && idx >= lo && idx <= hi;
+        ctx.fillStyle = selected ? "rgba(59, 130, 246, 0.42)" : "rgba(255, 255, 255, 0.14)";
+        ctx.strokeStyle = selected ? "#60A5FA" : "rgba(148, 163, 184, 0.45)";
         ctx.lineWidth = selected ? 2 : 1;
         const { x0, y0, x1, y1 } = w.bbox;
         ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
         ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
       });
 
-      const selectedText = ocrWords
-        .filter((_, idx) => ocrSelectedIndices.has(idx))
-        .map(w => w.text)
-        .join(" ");
-      $("etOcrResultPreview").value = selectedText;
+      if (hasSelection) {
+        const firstBox = ocrWords[lo].bbox;
+        const lastBox = ocrWords[hi].bbox;
+
+        // Garis vertikal tipis di batas awal & akhir
+        ctx.strokeStyle = "#3B82F6";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(firstBox.x0, firstBox.y0);
+        ctx.lineTo(firstBox.x0, firstBox.y1);
+        ctx.moveTo(lastBox.x1, lastBox.y0);
+        ctx.lineTo(lastBox.x1, lastBox.y1);
+        ctx.stroke();
+
+        // Gambar 2 gagang tetesan air di bawah awal & akhir seleksi
+        startHandleCenter = drawTeardropHandle(ctx, firstBox.x0, firstBox.y1, true);
+        endHandleCenter = drawTeardropHandle(ctx, lastBox.x1, lastBox.y1, false);
+
+        const chosenText = ocrWords.slice(lo, hi + 1).map(w => w.text).join(" ");
+        $("etOcrResultPreview").value = chosenText;
+      } else {
+        startHandleCenter = { x: -999, y: -999, radius: 0 };
+        endHandleCenter = { x: -999, y: -999, radius: 0 };
+        $("etOcrResultPreview").value = "";
+      }
     }
 
-    function selectWordAtPoint(clientX, clientY) {
+    function getCanvasCoords(clientX, clientY) {
       const canvas = $("ocrCanvas");
       const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
-      const x = (clientX - rect.left) * scaleX;
-      const y = (clientY - rect.top) * scaleY;
-
-      let changed = false;
-      ocrWords.forEach((w, idx) => {
-        const { x0, y0, x1, y1 } = w.bbox;
-        if (x >= x0 - 6 && x <= x1 + 6 && y >= y0 - 6 && y <= y1 + 6) {
-          if (!ocrSelectedIndices.has(idx)) {
-            ocrSelectedIndices.add(idx);
-            changed = true;
-          }
-        }
-      });
-      if (changed) drawOcrOverlay();
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
     }
+
+    function findWordIndexAt(x, y, nearestFallback = false) {
+      for (let i = 0; i < ocrWords.length; i++) {
+        const { x0, y0, x1, y1 } = ocrWords[i].bbox;
+        if (x >= x0 - 8 && x <= x1 + 8 && y >= y0 - 8 && y <= y1 + 8) {
+          return i;
+        }
+      }
+      if (!nearestFallback || !ocrWords.length) return -1;
+
+      let bestIdx = -1;
+      let bestDist = Infinity;
+      for (let i = 0; i < ocrWords.length; i++) {
+        const { x0, y0, x1, y1 } = ocrWords[i].bbox;
+        const cx = (x0 + x1) / 2;
+        const cy = (y0 + y1) / 2;
+        const d = Math.hypot(x - cx, y - cy);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      }
+      return bestIdx;
+    }
+
+    const ocrCanvas = $("ocrCanvas");
+    ocrCanvas.addEventListener("pointerdown", (e) => {
+      if (!ocrWords.length) return;
+      const pt = getCanvasCoords(e.clientX, e.clientY);
+
+      // Cek apakah pengguna menyentuh gagang tetesan air awal atau akhir
+      if (selStartIdx >= 0 && selEndIdx >= 0) {
+        const dStart = Math.hypot(pt.x - startHandleCenter.x, pt.y - startHandleCenter.y);
+        const dEnd = Math.hypot(pt.x - endHandleCenter.x, pt.y - endHandleCenter.y);
+        if (dStart <= startHandleCenter.radius * 1.4 && dStart <= dEnd) {
+          activeDragHandle = "start";
+          return;
+        }
+        if (dEnd <= endHandleCenter.radius * 1.4) {
+          activeDragHandle = "end";
+          return;
+        }
+      }
+
+      // Jika mengetuk kata baru, mulai seleksi dari kata itu dan tampilkan 2 tetesan air
+      const hitIdx = findWordIndexAt(pt.x, pt.y, false);
+      if (hitIdx >= 0) {
+        selStartIdx = hitIdx;
+        selEndIdx = hitIdx;
+        activeDragHandle = "range";
+        drawOcrOverlay();
+      }
+    });
+
+    ocrCanvas.addEventListener("pointermove", (e) => {
+      if (!activeDragHandle || !ocrWords.length) return;
+      const pt = getCanvasCoords(e.clientX, e.clientY);
+      // Offset sedikit ke atas saat menarik gagang tetesan air agar tepat menunjuk baris kata di atas jari
+      const targetY = (activeDragHandle === "start" || activeDragHandle === "end") ? pt.y - 24 : pt.y;
+      const idx = findWordIndexAt(pt.x, targetY, true);
+      if (idx < 0) return;
+
+      if (activeDragHandle === "start") {
+        const hi = Math.max(selStartIdx, selEndIdx);
+        selStartIdx = Math.min(idx, hi);
+        selEndIdx = hi;
+        drawOcrOverlay();
+      } else if (activeDragHandle === "end") {
+        const lo = Math.min(selStartIdx, selEndIdx);
+        selStartIdx = lo;
+        selEndIdx = Math.max(idx, lo);
+        drawOcrOverlay();
+      } else if (activeDragHandle === "range") {
+        selEndIdx = idx;
+        drawOcrOverlay();
+      }
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (activeDragHandle && selStartIdx > selEndIdx) {
+        [selStartIdx, selEndIdx] = [selEndIdx, selStartIdx];
+        drawOcrOverlay();
+      }
+      activeDragHandle = null;
+    });
 
     // =========================================================================
     // 5. PANEL ADMIN RAHASIA
@@ -1920,10 +2118,12 @@
 
     $("btnScanCamera").onclick = () => {
       if (!isDatabaseReady) return showToast("Tunggu database selesai dimuat.");
+      $("inputCameraFile").value = "";
       $("inputCameraFile").click();
     };
     $("btnScanGallery").onclick = () => {
       if (!isDatabaseReady) return showToast("Tunggu database selesai dimuat.");
+      $("inputGalleryFile").value = "";
       $("inputGalleryFile").click();
     };
 
@@ -1936,19 +2136,10 @@
       searchTimer = setTimeout(runSearch, 140);
     });
 
-    // OCR Modal Events
-    const ocrCanvas = $("ocrCanvas");
-    ocrCanvas.addEventListener("pointerdown", (e) => {
-      isDraggingOcr = true;
-      selectWordAtPoint(e.clientX, e.clientY);
-    });
-    ocrCanvas.addEventListener("pointermove", (e) => {
-      if (isDraggingOcr) selectWordAtPoint(e.clientX, e.clientY);
-    });
-    window.addEventListener("pointerup", () => { isDraggingOcr = false; });
-
+    // OCR Modal Controls
     $("btnOcrRotate").onclick = async () => {
       if (!ocrCurrentImage) return;
+      setOcrModalScanning(true, "Memutar & memindai ulang teks...", "Mohon tunggu sebentar...");
       const off = document.createElement("canvas");
       off.width = ocrCurrentImage.height;
       off.height = ocrCurrentImage.width;
@@ -1965,30 +2156,33 @@
     };
 
     $("btnOcrSelectAll").onclick = () => {
-      ocrWords.forEach((_, idx) => ocrSelectedIndices.add(idx));
+      if (!ocrWords.length) return;
+      selStartIdx = 0;
+      selEndIdx = ocrWords.length - 1;
       drawOcrOverlay();
     };
     $("btnOcrClearAll").onclick = () => {
-      ocrSelectedIndices.clear();
+      selStartIdx = -1;
+      selEndIdx = -1;
       drawOcrOverlay();
     };
     $("btnOcrClose").onclick = () => $("ocrModal").classList.add("hidden");
     $("btnOcrCopy").onclick = async () => {
       const txt = $("etOcrResultPreview").value.trim();
-      if (!txt) return showToast("Pilih teks di atas foto terlebih dahulu.");
+      if (!txt) return showToast("Ketuk kata lalu geser tetesan air di atas foto terlebih dahulu.");
       await navigator.clipboard.writeText(txt);
       showToast("Teks hasil scan berhasil disalin.");
       $("ocrModal").classList.add("hidden");
     };
     $("btnOcrSearch").onclick = () => {
       const txt = $("etOcrResultPreview").value.trim();
-      if (!txt) return showToast("Pilih teks soal di atas foto terlebih dahulu.");
+      if (!txt) return showToast("Ketuk kata lalu geser tetesan air di atas foto terlebih dahulu.");
       $("ocrModal").classList.add("hidden");
       $("etSearch").value = txt;
       runSearch();
     };
 
-    // Admin Modal Events
+    // Admin Modal Controls
     $("btnAdminClose").onclick = () => $("adminModal").classList.add("hidden");
     $("btnAdminRefresh").onclick = loadAdminUsers;
     $("btnAdminUnlockApp").onclick = () => {
@@ -2111,7 +2305,6 @@
       };
     });
 
-    // Jalankan Gerbang Awal
     initGate();
   </script>
 </body>
