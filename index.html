@@ -819,8 +819,9 @@
     const FIREBASE_DB_URL = "https://trafficview-c2caf-default-rtdb.asia-southeast1.firebasedatabase.app";
     const FIREBASE_API_KEY = "AIzaSyC_Yuv2sw3Z7rCTv7rEf7O0CC0Qp-vRxls";
     const ADMIN_UID = "uPhmSoVXyJVl9FpeLvJtv1YJPu52";
-    const DATA_JSON_URL = "https://alvin170501.github.io/ft.testeralvin/data1.json";
-    const CACHE_DB_NAME = "alviatech_soal_cache_v1";
+    // Gunakan path relatif agar tidak terkena HTTP 301 redirect saat pindah ke custom domain alviatech.my.id
+    const DATA_JSON_PATH = "./data1.json";
+    const CACHE_DB_NAME = "alviatech_soal_cache_v2";
 
     const STOPWORDS = new Set([
       "apa", "yang", "di", "ke", "dari", "pada", "adalah", "yaitu", "yakni",
@@ -1386,19 +1387,27 @@
         if (forceFresh) {
           bankSoal = [];
           uniqueVocab = [];
+          if ("caches" in window) {
+            await caches.delete("alviatech_soal_cache_v1").catch(() => {});
+            await caches.delete(CACHE_DB_NAME).catch(() => {});
+          }
         }
 
+        const resolvedDataUrl = new URL(DATA_JSON_PATH, window.location.href).href;
         const cache = "caches" in window ? await caches.open(CACHE_DB_NAME) : null;
         let response = null;
 
         if (!forceFresh && cache) {
-          response = await cache.match(DATA_JSON_URL);
+          response = await cache.match(resolvedDataUrl);
         }
 
         if (!response) {
-          const netRes = await fetch(`${DATA_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+          const netRes = await fetch(`${DATA_JSON_PATH}?t=${Date.now()}`, {
+            cache: "no-store",
+            redirect: "follow"
+          });
           if (!netRes.ok) throw new Error(`HTTP ${netRes.status}`);
-          if (cache) await cache.put(DATA_JSON_URL, netRes.clone());
+          if (cache) await cache.put(resolvedDataUrl, netRes.clone());
           response = netRes;
           localStorage.setItem("last_sync_time", formatJamWIB());
         }
@@ -1602,7 +1611,7 @@
     let ocrWords = [];
     let selStartIdx = -1;
     let selEndIdx = -1;
-    let activeDragHandle = null; // "start" | "end" | "range" | null
+    let activeDragHandle = null;
     let startHandleCenter = { x: 0, y: 0 };
     let endHandleCenter = { x: 0, y: 0 };
 
@@ -1621,7 +1630,6 @@
 
     function handleImageFileForOcr(file) {
       if (!file) return;
-      // Tampilkan layar jeda "Sedang memindai teks..." TERLEBIH DAHULU sebelum gambar tampil
       setOcrModalScanning(true, "Sedang memindai teks...", "Memproses gambar & membaca tulisan...");
 
       const img = new Image();
@@ -1670,7 +1678,6 @@
         displayCanvas.width = w;
         displayCanvas.height = h;
 
-        // Baru tampilkan gambar & hasil kotak kata setelah pemindaian selesai
         setOcrModalScanning(false);
         drawOcrOverlay();
 
@@ -1704,7 +1711,6 @@
       ctx.strokeStyle = "#FFFFFF";
       ctx.stroke();
 
-      // Titik putih kecil di tengah tetesan air
       ctx.beginPath();
       ctx.arc(cx, cy, r * 0.28, 0, Math.PI * 2);
       ctx.fillStyle = "#FFFFFF";
@@ -1740,7 +1746,6 @@
         const firstBox = ocrWords[lo].bbox;
         const lastBox = ocrWords[hi].bbox;
 
-        // Garis vertikal tipis di batas awal & akhir
         ctx.strokeStyle = "#3B82F6";
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -1750,7 +1755,6 @@
         ctx.lineTo(lastBox.x1, lastBox.y1);
         ctx.stroke();
 
-        // Gambar 2 gagang tetesan air di bawah awal & akhir seleksi
         startHandleCenter = drawTeardropHandle(ctx, firstBox.x0, firstBox.y1, true);
         endHandleCenter = drawTeardropHandle(ctx, lastBox.x1, lastBox.y1, false);
 
@@ -1801,7 +1805,6 @@
       if (!ocrWords.length) return;
       const pt = getCanvasCoords(e.clientX, e.clientY);
 
-      // Cek apakah pengguna menyentuh gagang tetesan air awal atau akhir
       if (selStartIdx >= 0 && selEndIdx >= 0) {
         const dStart = Math.hypot(pt.x - startHandleCenter.x, pt.y - startHandleCenter.y);
         const dEnd = Math.hypot(pt.x - endHandleCenter.x, pt.y - endHandleCenter.y);
@@ -1815,7 +1818,6 @@
         }
       }
 
-      // Jika mengetuk kata baru, mulai seleksi dari kata itu dan tampilkan 2 tetesan air
       const hitIdx = findWordIndexAt(pt.x, pt.y, false);
       if (hitIdx >= 0) {
         selStartIdx = hitIdx;
@@ -1828,7 +1830,6 @@
     ocrCanvas.addEventListener("pointermove", (e) => {
       if (!activeDragHandle || !ocrWords.length) return;
       const pt = getCanvasCoords(e.clientX, e.clientY);
-      // Offset sedikit ke atas saat menarik gagang tetesan air agar tepat menunjuk baris kata di atas jari
       const targetY = (activeDragHandle === "start" || activeDragHandle === "end") ? pt.y - 24 : pt.y;
       const idx = findWordIndexAt(pt.x, targetY, true);
       if (idx < 0) return;
