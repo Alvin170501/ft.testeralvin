@@ -7,21 +7,21 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg-main: #070B14;
-      --bg-card: #0F172A;
-      --bg-input: #1E293B;
-      --border-subtle: #1E293B;
-      --border-light: #334155;
+      --bg-base: #060913;
+      --glass-surface: rgba(255, 255, 255, 0.065);
+      --glass-surface-strong: rgba(15, 23, 42, 0.68);
+      --glass-input: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.32);
+      --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       --text-primary: #F8FAFC;
-      --text-secondary: #CBD5E1;
+      --text-secondary: #E2E8F0;
       --text-muted: #94A3B8;
-      --indigo: #4F46E5;
-      --indigo-light: #818CF8;
-      --emerald: #059669;
-      --emerald-light: #34D399;
-      --rose: #E11D48;
-      --amber: #D97706;
-      --sky: #0284C7;
+      --accent-blue: #38BDF8;
+      --accent-indigo: #6366F1;
+      --accent-emerald: #10B981;
+      --accent-rose: #F43F5E;
+      --accent-amber: #F59E0B;
     }
 
     * {
@@ -29,65 +29,130 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: var(--bg-main);
+      background-color: var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
       justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Liquid Orbs di Latar Belakang */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, #0F172A 0%, #050811 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.55;
+      animation: liquidFloat 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #6366F1, #3B82F6);
+      top: -80px;
+      left: -70px;
+    }
+
+    .orb-2 {
+      width: 290px;
+      height: 290px;
+      background: radial-gradient(circle, #06B6D4, #10B981);
+      bottom: 8%;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, #8B5CF6, #EC4899);
+      top: 42%;
+      left: 18%;
+      opacity: 0.32;
+      animation-delay: -10s;
+    }
+
+    @keyframes liquidFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -28px) scale(1.08); }
+      100% { transform: translate(-18px, 22px) scale(0.95); }
     }
 
     .app-shell {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 540px;
       min-height: 100vh;
-      padding: 20px 16px 28px;
+      padding: 20px 16px 32px;
       display: flex;
       flex-direction: column;
     }
 
+    /* Kartu Liquid Glass */
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-highlight);
+      border-left-color: rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--glass-shadow);
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Banner Download APK */
+    /* Banner Download APK Liquid Pill */
     .apk-promo-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(5, 150, 105, 0.18));
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.26), rgba(16, 185, 129, 0.22));
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-top-color: rgba(255, 255, 255, 0.42);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
       text-decoration: none;
       color: var(--text-primary);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .apk-promo-banner:active {
-      transform: scale(0.99);
+      transform: scale(0.97);
     }
 
     .apk-promo-text {
       font-size: 12.5px;
       line-height: 1.4;
-      color: #E2E8F0;
+      color: #F1F5F9;
     }
 
     .apk-promo-link {
-      color: #34D399;
+      color: #6EE7B7;
       font-weight: 700;
       text-decoration: underline;
     }
@@ -103,23 +168,36 @@
     }
 
     .secret-icon-btn {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-top-color: rgba(255, 255, 255, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: var(--indigo-light);
+      color: #A5B4FC;
+      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .secret-icon-btn:active {
+      transform: scale(0.92);
     }
 
     .lock-title {
       margin-top: 16px;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       text-align: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .lock-subtitle {
@@ -134,43 +212,51 @@
       margin-top: 20px;
       display: flex;
       gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
       padding: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .tab-btn {
       flex: 1;
       height: 42px;
       border: none;
-      border-radius: 10px;
-      font-size: 12px;
+      border-radius: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       background: transparent;
       color: var(--text-muted);
-      transition: all 0.15s ease;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .tab-btn.active-indigo {
-      background: var(--indigo);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(59, 130, 246, 0.78));
       color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .tab-btn.active-emerald {
-      background: var(--emerald);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.85), rgba(6, 182, 212, 0.78));
       color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .form-box {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .field-label {
       display: block;
       font-size: 12px;
+      font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
@@ -178,24 +264,36 @@
     .field-input {
       width: 100%;
       height: 48px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 0 14px;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 15px;
+      padding: 0 15px;
       color: #FFFFFF;
       font-size: 14px;
       outline: none;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: rgba(148, 163, 184, 0.75);
     }
 
     .field-input:focus {
-      border-color: var(--indigo-light);
+      border-color: rgba(129, 140, 248, 0.75);
+      background: rgba(15, 23, 42, 0.65);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22), inset 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
+    /* Tombol Liquid Glass Specular */
     .btn {
       width: 100%;
-      height: 46px;
-      border: none;
-      border-radius: 12px;
+      height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-top-color: rgba(255, 255, 255, 0.45);
+      border-radius: 16px;
       font-size: 13.5px;
       font-weight: 700;
       color: #FFFFFF;
@@ -204,41 +302,88 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: opacity 0.15s ease;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .btn-indigo { background: var(--indigo); }
-    .btn-emerald { background: var(--emerald); }
-    .btn-sky { background: var(--sky); }
-    .btn-slate { background: var(--bg-input); color: var(--text-secondary); border: 1px solid var(--border-light); }
-    .btn-rose { background: var(--rose); }
-    .btn-amber { background: var(--amber); }
+    .btn-indigo {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.88), rgba(59, 130, 246, 0.82));
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.85));
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-sky {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(2, 132, 199, 0.84));
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-slate {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.88), rgba(225, 29, 72, 0.84));
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.88), rgba(217, 119, 6, 0.84));
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
 
     /* Header Main App */
     .top-header {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top-color: rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .nav-icon-btn {
       width: 42px;
       height: 42px;
-      border-radius: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top-color: rgba(255, 255, 255, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--indigo-light);
+      color: #A5B4FC;
       cursor: pointer;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-icon-btn:active {
+      transform: scale(0.92);
     }
 
     .brand-info {
@@ -248,37 +393,40 @@
 
     .brand-title {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       color: var(--text-primary);
     }
 
     .brand-sub {
       font-size: 11px;
       font-weight: 700;
-      color: var(--indigo-light);
+      color: #7DD3FC;
     }
 
     .btn-admin-pill {
       height: 32px;
       padding: 0 12px;
-      border-radius: 10px;
-      border: none;
-      background: var(--rose);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.85), rgba(225, 29, 72, 0.85));
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
     .status-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 10px;
-      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 6px 11px;
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--emerald-light);
+      color: #6EE7B7;
       white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     /* Loading Banner */
@@ -286,15 +434,16 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
-      padding: 12px 14px;
+      margin-bottom: 12px;
+      padding: 12px 16px;
+      border-radius: 18px;
     }
 
     .spinner {
       width: 18px;
       height: 18px;
       border: 2.5px solid rgba(129, 140, 248, 0.3);
-      border-top-color: #6366F1;
+      border-top-color: #38BDF8;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       flex-shrink: 0;
@@ -304,7 +453,7 @@
       width: 38px;
       height: 38px;
       border: 3.5px solid rgba(129, 140, 248, 0.25);
-      border-top-color: #6366F1;
+      border-top-color: #38BDF8;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
@@ -317,15 +466,18 @@
     .search-input-wrap {
       display: flex;
       align-items: center;
-      height: 50px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 0 8px 0 14px;
+      height: 52px;
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 0 8px 0 15px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .search-input-wrap:focus-within {
-      border-color: var(--indigo-light);
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), inset 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
     .search-input {
@@ -350,24 +502,32 @@
 
     .action-row {
       display: grid;
-      grid-template-columns: 1fr 1.2fr 1fr;
+      grid-template-columns: 1fr 1.25fr 1fr;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .action-btn {
       height: 44px;
-      border: none;
-      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-top-color: rgba(255, 255, 255, 0.42);
+      border-radius: 14px;
       font-size: 12px;
       font-weight: 700;
       color: #FFFFFF;
       cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.95);
     }
 
     /* Dashboard Stats */
     .stats-card {
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .stats-row {
@@ -383,36 +543,46 @@
     }
 
     .stats-total {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 800;
       margin-top: 2px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #FFFFFF 0%, #93C5FD 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .stats-status {
       font-size: 12px;
       font-weight: 700;
-      color: var(--emerald-light);
+      color: #6EE7B7;
       text-align: right;
     }
 
     /* Results */
     .results-section {
-      margin-top: 12px;
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .result-count {
       font-size: 12px;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-left: 4px;
     }
 
     .soal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 14px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top-color: rgba(255, 255, 255, 0.32);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .soal-meta {
@@ -425,49 +595,55 @@
     .badge-score {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
-      background: rgba(79, 70, 229, 0.25);
-      color: #A5B4FC;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(165, 180, 252, 0.3);
+      color: #C7D2FE;
     }
 
     .badge-score.exact {
-      background: rgba(5, 150, 105, 0.25);
+      background: rgba(16, 185, 129, 0.24);
+      border: 1px solid rgba(110, 231, 183, 0.35);
       color: #6EE7B7;
     }
 
     .soal-text {
       font-size: 13.5px;
-      line-height: 1.5;
-      color: #E2E8F0;
-      margin-bottom: 10px;
+      line-height: 1.55;
+      color: #F1F5F9;
+      margin-bottom: 11px;
       white-space: pre-wrap;
     }
 
     .answer-box {
-      background: rgba(5, 150, 105, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(6, 182, 212, 0.14));
+      border: 1px solid rgba(110, 231, 183, 0.38);
+      border-top-color: rgba(255, 255, 255, 0.32);
+      border-radius: 14px;
+      padding: 11px 13px;
       font-size: 13.5px;
       font-weight: 700;
       color: #6EE7B7;
       line-height: 1.45;
       white-space: pre-wrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     mark {
-      background: rgba(250, 204, 21, 0.28);
-      color: #FDE047;
-      border-radius: 3px;
-      padding: 0 2px;
+      background: rgba(250, 204, 21, 0.32);
+      color: #FEF08A;
+      border-radius: 4px;
+      padding: 0 3px;
     }
 
-    /* Modal */
+    /* Modal Liquid Glass */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.88);
+      background: rgba(3, 7, 18, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -480,26 +656,30 @@
       max-width: 500px;
       max-height: 92vh;
       overflow-y: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 18px;
-      padding: 16px;
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.85) 100%);
+      backdrop-filter: blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top-color: rgba(255, 255, 255, 0.42);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     /* Layar Jeda Pemindaian OCR */
     .ocr-scanning-box {
       width: 100%;
       min-height: 240px;
-      background: #020617;
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -512,14 +692,14 @@
 
     .ocr-canvas-wrap {
       width: 100%;
-      background: #020617;
-      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.65);
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
       margin-bottom: 10px;
-      border: 1px solid var(--border-light);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       position: relative;
     }
 
@@ -536,22 +716,26 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1E293B;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
       color: #F8FAFC;
-      border: 1px solid #475569;
-      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-top-color: rgba(255, 255, 255, 0.45);
+      padding: 11px 18px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
       z-index: 2000;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
       max-width: 90vw;
       text-align: center;
     }
 
     .admin-user-card {
-      background: var(--bg-input);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
       padding: 12px;
       margin-bottom: 10px;
     }
@@ -565,8 +749,8 @@
 
     .admin-mini-btn {
       height: 32px;
-      border: none;
-      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
       font-size: 11px;
       font-weight: 700;
       color: #FFFFFF;
@@ -575,6 +759,13 @@
   </style>
 </head>
 <body>
+  <!-- Lapisan Cahaya Liquid di Latar Belakang -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
   <div class="app-shell">
 
     <!-- =================================================================== -->
@@ -687,9 +878,9 @@
         </div>
 
         <div class="action-row">
-          <button id="btnPaste" type="button" class="action-btn" style="background: #1E293B;">Tempel</button>
-          <button id="btnScanCamera" type="button" class="action-btn" style="background: #4F46E5;">Kamera Lens</button>
-          <button id="btnScanGallery" type="button" class="action-btn" style="background: #059669;">Galeri</button>
+          <button id="btnPaste" type="button" class="action-btn" style="background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));">Tempel</button>
+          <button id="btnScanCamera" type="button" class="action-btn" style="background: linear-gradient(135deg, rgba(99,102,241,0.88), rgba(59,130,246,0.82)); box-shadow: 0 6px 16px rgba(79,70,229,0.35);">Kamera Lens</button>
+          <button id="btnScanGallery" type="button" class="action-btn" style="background: linear-gradient(135deg, rgba(16,185,129,0.88), rgba(5,150,105,0.82)); box-shadow: 0 6px 16px rgba(5,150,105,0.35);">Galeri</button>
         </div>
         <input id="inputCameraFile" type="file" accept="image/*" capture="environment" class="hidden" />
         <input id="inputGalleryFile" type="file" accept="image/*" class="hidden" />
@@ -711,7 +902,7 @@
       <!-- Daftar Hasil Pencarian -->
       <div id="searchResultsSection" class="results-section hidden">
         <div id="tvResultCount" class="result-count">Ditemukan 0 hasil</div>
-        <div id="rvResults" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        <div id="rvResults" style="display: flex; flex-direction: column; gap: 12px;"></div>
       </div>
     </div>
 
@@ -727,7 +918,6 @@
         <button id="btnOcrClose" type="button" class="clear-btn">✕</button>
       </div>
 
-      <!-- Tahap 1: Layar Jeda Sedang Memindai Teks (Gambar Belum Ditampilkan) -->
       <div id="ocrScanningState" class="ocr-scanning-box">
         <div class="spinner-lg"></div>
         <div>
@@ -736,9 +926,8 @@
         </div>
       </div>
 
-      <!-- Tahap 2: Hasil Pindaian + Gagang Tetesan Air (Muncul Setelah Selesai Scan) -->
       <div id="ocrInteractiveArea" class="hidden">
-        <p style="font-size: 11.5px; color: #94A3B8; margin-bottom: 8px;">
+        <p style="font-size: 11.5px; color: #CBD5E1; margin-bottom: 8px;">
           Ketuk kata di foto lalu tarik <strong>2 gagang tetesan air biru</strong> untuk mengatur batas teks soal.
         </p>
 
@@ -752,11 +941,11 @@
           <button id="btnOcrClearAll" type="button" class="btn btn-slate" style="height: 38px; font-size: 12px;">Bersihkan</button>
         </div>
 
-        <textarea id="etOcrResultPreview" rows="3" style="width: 100%; background: #1E293B; border: 1px solid #334155; border-radius: 10px; padding: 10px; color: #FFF; font-size: 13px; margin-bottom: 10px;" placeholder="Ketuk kata di atas foto untuk mulai menandai..."></textarea>
+        <textarea id="etOcrResultPreview" rows="3" style="width: 100%; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 14px; padding: 10px; color: #FFF; font-size: 13px; margin-bottom: 10px; outline: none;" placeholder="Ketuk kata di atas foto untuk mulai menandai..."></textarea>
 
         <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;">
-          <button id="btnOcrCopy" type="button" class="btn btn-slate" style="height: 42px;">Salin Teks</button>
-          <button id="btnOcrSearch" type="button" class="btn btn-indigo" style="height: 42px;">Cari Soal Ini</button>
+          <button id="btnOcrCopy" type="button" class="btn btn-slate" style="height: 44px;">Salin Teks</button>
+          <button id="btnOcrSearch" type="button" class="btn btn-indigo" style="height: 44px;">Cari Soal Ini</button>
         </div>
       </div>
     </div>
@@ -787,7 +976,7 @@
           <button id="btnAdminLogout" type="button" class="btn btn-rose" style="height: 36px; font-size: 11px;">Keluar</button>
         </div>
 
-        <div style="background: #1E293B; padding: 10px; border-radius: 12px; margin-bottom: 10px;">
+        <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); padding: 12px; border-radius: 16px; margin-bottom: 10px;">
           <div style="font-size: 11.5px; font-weight: 700; margin-bottom: 6px;">Tambah / Izinkan NIK Cepat</div>
           <div style="display: flex; gap: 6px;">
             <input id="etQuickName" type="text" class="field-input" style="height: 38px; font-size: 12px;" placeholder="Nama" />
@@ -800,11 +989,11 @@
 
         <input id="etAdminSearch" type="text" class="field-input" style="height: 38px; font-size: 12px; margin-bottom: 8px;" placeholder="Cari nama atau NIK..." />
 
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px;">
-          <button type="button" class="admin-mini-btn filter-btn" data-filter="all" style="background: #4F46E5;">Semua</button>
-          <button type="button" class="admin-mini-btn filter-btn" data-filter="pending" style="background: #1E293B;">Pending</button>
-          <button type="button" class="admin-mini-btn filter-btn" data-filter="approved" style="background: #1E293B;">Aktif</button>
-          <button type="button" class="admin-mini-btn filter-btn" data-filter="blocked" style="background: #1E293B;">Kunci</button>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px;">
+          <button type="button" class="admin-mini-btn filter-btn" data-filter="all" style="background: rgba(99, 102, 241, 0.85);">Semua</button>
+          <button type="button" class="admin-mini-btn filter-btn" data-filter="pending" style="background: rgba(255, 255, 255, 0.08);">Pending</button>
+          <button type="button" class="admin-mini-btn filter-btn" data-filter="approved" style="background: rgba(255, 255, 255, 0.08);">Aktif</button>
+          <button type="button" class="admin-mini-btn filter-btn" data-filter="blocked" style="background: rgba(255, 255, 255, 0.08);">Kunci</button>
         </div>
 
         <div id="tvAdminStatusInfo" style="font-size: 11px; color: #94A3B8; margin-bottom: 8px;">Memuat...</div>
@@ -819,7 +1008,6 @@
     const FIREBASE_DB_URL = "https://trafficview-c2caf-default-rtdb.asia-southeast1.firebasedatabase.app";
     const FIREBASE_API_KEY = "AIzaSyC_Yuv2sw3Z7rCTv7rEf7O0CC0Qp-vRxls";
     const ADMIN_UID = "uPhmSoVXyJVl9FpeLvJtv1YJPu52";
-    // Gunakan path relatif agar tidak terkena HTTP 301 redirect saat pindah ke custom domain alviatech.my.id
     const DATA_JSON_PATH = "./data1.json";
     const CACHE_DB_NAME = "alviatech_soal_cache_v2";
 
@@ -1351,10 +1539,10 @@
         $("etSearch").placeholder = "Ketik soal, tempel, atau Scan Lens...";
         if (bankSoal.length > 0) {
           $("tvStatStatus").textContent = updatedLabel;
-          $("tvStatStatus").style.color = "#34D399";
+          $("tvStatStatus").style.color = "#6EE7B7";
         } else {
           $("tvStatStatus").textContent = "Belum ada data soal";
-          $("tvStatStatus").style.color = "#F87171";
+          $("tvStatStatus").style.color = "#FCA5A5";
         }
       }
     }
@@ -1365,11 +1553,11 @@
       const lastSync = localStorage.getItem("last_sync_time") || "";
       if (ok && bankSoal.length > 0) {
         $("tvStatStatus").textContent = lastSync ? `Database terupdate (${lastSync})` : "Database terupdate";
-        $("tvStatStatus").style.color = "#34D399";
+        $("tvStatStatus").style.color = "#6EE7B7";
         $("btnDbStatus").textContent = `${bankSoal.length} Soal`;
       } else {
         $("tvStatStatus").textContent = "Belum terhubung database";
-        $("tvStatStatus").style.color = "#F87171";
+        $("tvStatStatus").style.color = "#FCA5A5";
         $("btnDbStatus").textContent = "Kosong";
       }
     }
@@ -1705,7 +1893,7 @@
       ctx.arc(cx, cy, r, perpAngle, perpAngle + Math.PI, isLeft);
       ctx.closePath();
 
-      ctx.fillStyle = "#3B82F6";
+      ctx.fillStyle = "#38BDF8";
       ctx.fill();
       ctx.lineWidth = 2.5;
       ctx.strokeStyle = "#FFFFFF";
@@ -1734,8 +1922,8 @@
 
       ocrWords.forEach((w, idx) => {
         const selected = hasSelection && idx >= lo && idx <= hi;
-        ctx.fillStyle = selected ? "rgba(59, 130, 246, 0.42)" : "rgba(255, 255, 255, 0.14)";
-        ctx.strokeStyle = selected ? "#60A5FA" : "rgba(148, 163, 184, 0.45)";
+        ctx.fillStyle = selected ? "rgba(56, 189, 248, 0.42)" : "rgba(255, 255, 255, 0.14)";
+        ctx.strokeStyle = selected ? "#7DD3FC" : "rgba(148, 163, 184, 0.45)";
         ctx.lineWidth = selected ? 2 : 1;
         const { x0, y0, x1, y1 } = w.bbox;
         ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
@@ -1746,7 +1934,7 @@
         const firstBox = ocrWords[lo].bbox;
         const lastBox = ocrWords[hi].bbox;
 
-        ctx.strokeStyle = "#3B82F6";
+        ctx.strokeStyle = "#38BDF8";
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(firstBox.x0, firstBox.y0);
@@ -1989,10 +2177,10 @@
           <div style="font-size: 13px; font-weight: 700;">${escapeHtml(u.nama)} • NIK: ${escapeHtml(u.nik)} [${u.status.toUpperCase()}]</div>
           <div style="font-size: 11px; color: #94A3B8; margin-top: 3px;">${hpStatus} • ${escapeHtml(u.boundDeviceName || u.perangkat)}<br>${escapeHtml(u.waktu)}</div>
           <div class="admin-btn-grid">
-            <button type="button" class="admin-mini-btn" style="background: #059669;" data-act="approved">Izinkan</button>
-            <button type="button" class="admin-mini-btn" style="background: #0284C7;" data-act="reset_hp">Reset HP</button>
-            <button type="button" class="admin-mini-btn" style="background: #D97706;" data-act="blocked">Kunci</button>
-            <button type="button" class="admin-mini-btn" style="background: #E11D48;" data-act="delete">Hapus</button>
+            <button type="button" class="admin-mini-btn" style="background: rgba(16,185,129,0.85);" data-act="approved">Izinkan</button>
+            <button type="button" class="admin-mini-btn" style="background: rgba(14,165,233,0.85);" data-act="reset_hp">Reset HP</button>
+            <button type="button" class="admin-mini-btn" style="background: rgba(245,158,11,0.85);" data-act="blocked">Kunci</button>
+            <button type="button" class="admin-mini-btn" style="background: rgba(244,63,94,0.85);" data-act="delete">Hapus</button>
           </div>
         `;
         card.querySelectorAll("button").forEach(btn => {
@@ -2300,7 +2488,7 @@
       btn.onclick = () => {
         adminFilterStatus = btn.dataset.filter;
         document.querySelectorAll(".filter-btn").forEach(b => {
-          b.style.background = b === btn ? "#4F46E5" : "#1E293B";
+          b.style.background = b === btn ? "rgba(99, 102, 241, 0.85)" : "rgba(255, 255, 255, 0.08)";
         });
         renderAdminUsers();
       };
