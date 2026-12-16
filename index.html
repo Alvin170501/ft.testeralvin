@@ -1,816 +1,1102 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Latihan Soal — Alviatech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Soal & Jawaban — M. Alvian</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-bg-strong: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.94);
-      --glass-shadow: 0 12px 32px rgba(56, 189, 248, 0.14), 0 4px 16px rgba(244, 114, 182, 0.10);
-      --blue-accent: #2563eb;
-      --sky-accent: #38bdf8;
-      --pink-accent: #ec4899;
-      --pink-soft: #f472b6;
-      --text-main: #0f172a;
-      --text-muted: #475569;
+    html, body {
+      overscroll-behavior-y: contain;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     body {
-      min-height: 100vh;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.36) 0%, transparent 45%),
-        radial-gradient(circle at 88% 12%, rgba(244, 114, 182, 0.34) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(186, 230, 253, 0.45) 0%, transparent 55%),
-        linear-gradient(145deg, #ffffff 0%, #f0f9ff 48%, #fdf2f8 100%);
-      background-attachment: fixed;
-      padding: 16px 14px 56px;
-      overflow-x: hidden;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(79, 70, 229, 0.16), transparent),
+        radial-gradient(ellipse 50% 35% at 85% 10%, rgba(16, 185, 129, 0.07), transparent);
     }
-
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      filter: blur(68px);
-      z-index: -1;
-      pointer-events: none;
-      animation: floatOrb 12s ease-in-out infinite alternate;
-    }
-
-    body::before {
-      top: -60px;
-      left: -50px;
-      background: rgba(56, 189, 248, 0.40);
-    }
-
-    body::after {
-      bottom: -60px;
-      right: -40px;
-      background: rgba(244, 114, 182, 0.36);
-      animation-delay: -6s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(24px, 28px) scale(1.08); }
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    /* Header Liquid Glass */
-    .glass-header {
-      position: sticky;
-      top: 12px;
-      z-index: 20;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border: 1.5px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 18px 16px 16px;
-      box-shadow: var(--glass-shadow), inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
-      margin-bottom: 16px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .app-title {
-      font-size: 1.22rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--blue-accent) 0%, var(--pink-accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.02em;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #1e3a8a;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(224, 242, 254, 0.8), rgba(252, 231, 243, 0.8));
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.12);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--sky-accent), var(--pink-accent));
-      box-shadow: 0 0 8px rgba(236, 72, 153, 0.65);
-      flex-shrink: 0;
-    }
-
-    /* Search & Lens Bar */
-    .search-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 13px;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 13px 38px 13px 15px;
-      border-radius: 18px;
-      border: 1.5px solid rgba(255, 255, 255, 0.98);
-      background: rgba(255, 255, 255, 0.86);
-      color: var(--text-main);
-      font-size: 0.92rem;
-      font-weight: 500;
-      outline: none;
-      box-shadow: inset 0 2px 6px rgba(148, 163, 184, 0.08), 0 6px 18px rgba(56, 189, 248, 0.09);
-      transition: all 0.22s ease;
-    }
-
-    .search-input::placeholder {
-      color: #64748b;
-    }
-
-    .search-input:focus {
-      background: rgba(255, 255, 255, 0.98);
-      border-color: var(--pink-soft);
-      box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.18), 0 8px 24px rgba(56, 189, 248, 0.15);
-    }
-
-    .clear-btn {
-      position: absolute;
-      right: 9px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 26px;
-      height: 26px;
-      border: none;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(224, 242, 254, 0.92), rgba(252, 231, 243, 0.92));
-      color: #be185d;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .clear-btn.visible {
-      display: flex;
-    }
-
-    /* Tombol Lens Kamera & Galeri */
-    .lens-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .lens-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(255, 255, 255, 0.98);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(224, 242, 254, 0.85), rgba(252, 231, 243, 0.88));
-      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.16), inset 0 1px 1px #ffffff;
-      color: var(--blue-accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .lens-btn.pink {
-      color: var(--pink-accent);
-    }
-
-    .lens-btn:active {
-      transform: scale(0.93);
-    }
-
-    .lens-btn svg {
-      width: 21px;
-      height: 21px;
-    }
-
-    /* Panel Hasil Lens OCR */
-    .lens-panel {
-      display: none;
-      margin-top: 13px;
-      padding: 13px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(239, 246, 255, 0.82), rgba(253, 242, 248, 0.85));
-      border: 1.5px solid rgba(255, 255, 255, 0.98);
-      box-shadow: inset 0 1px 2px #ffffff, 0 8px 20px rgba(236, 72, 153, 0.1);
-    }
-
-    .lens-panel.active {
-      display: block;
-    }
-
-    .lens-panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #1e3a8a;
-    }
-
-    .lens-close {
-      border: none;
-      background: rgba(255, 255, 255, 0.9);
-      color: #be185d;
-      font-weight: 800;
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .lens-preview-row {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .lens-thumb {
-      width: 68px;
-      height: 68px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-      flex-shrink: 0;
-      background: #f8fafc;
-    }
-
-    .lens-textarea {
-      width: 100%;
-      min-height: 72px;
-      padding: 9px 11px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text-main);
-      font-size: 0.84rem;
+    mark {
+      background-color: rgba(250, 204, 21, 0.28);
+      color: #fef08a;
+      border-bottom: 1.5px solid #facc15;
+      padding: 0 3px;
+      border-radius: 3px;
       font-weight: 600;
-      line-height: 1.45;
-      resize: vertical;
-      outline: none;
     }
-
-    .lens-progress {
-      margin-top: 8px;
-      height: 6px;
-      width: 100%;
-      border-radius: 999px;
-      background: rgba(203, 213, 225, 0.45);
-      overflow: hidden;
-      display: none;
-    }
-
-    .lens-progress.active {
-      display: block;
-    }
-
-    .lens-progress-bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--sky-accent), var(--pink-accent));
-      transition: width 0.2s ease;
-    }
-
-    .lens-toolbar {
-      display: flex;
-      gap: 8px;
-      margin-top: 9px;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      flex: 1;
-      min-width: 120px;
-      padding: 8px 12px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .pill-btn:active {
-      transform: scale(0.96);
-    }
-
-    .pill-copy {
-      background: rgba(255, 255, 255, 0.92);
-      color: #be185d;
-    }
-
-    .pill-search {
-      background: linear-gradient(135deg, #2563eb, #ec4899);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
-    }
-
-    .result-meta {
-      margin: 0 4px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    /* Kartu Soal Liquid Glass */
-    .result-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1.5px solid var(--glass-border);
-      border-radius: 24px;
-      padding: 17px 17px 16px;
-      margin-bottom: 13px;
-      box-shadow: var(--glass-shadow), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .result-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(56, 189, 248, 0.18), 0 6px 18px rgba(236, 72, 153, 0.12);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .match-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #be185d;
-      background: linear-gradient(135deg, rgba(224, 242, 254, 0.9), rgba(252, 231, 243, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.98);
-    }
-
-    .copy-btn {
-      padding: 4px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--blue-accent);
-      font-size: 0.73rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .question-text {
-      font-size: 0.95rem;
-      line-height: 1.55;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 12px;
-      white-space: pre-line;
-      word-break: break-word;
-    }
-
-    .answer-box {
-      padding: 13px 15px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(239, 246, 255, 0.76) 52%, rgba(253, 242, 248, 0.8) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.95), 0 4px 14px rgba(56, 189, 248, 0.08);
-      color: #1d4ed8;
-      font-size: 0.93rem;
-      font-weight: 700;
-      line-height: 1.5;
-      white-space: pre-line;
-      word-break: break-word;
-    }
-
-    .empty-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1.5px solid var(--glass-border);
-      border-radius: 24px;
-      padding: 30px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      font-weight: 600;
-      line-height: 1.55;
-      box-shadow: var(--glass-shadow);
-    }
-
-    .footer-note {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #64748b;
+    .soal-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 165px;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="glass-header">
-      <div class="header-top">
-        <h1 class="app-title">Latihan Soal Alviatech</h1>
-        <div class="status-badge" id="dbStatus">
-          <span class="status-dot"></span>
-          <span>Memuat pembaruan...</span>
+<body class="text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Top Navigation Bar -->
+  <nav class="sticky top-0 z-30 bg-[#070b14]/85 backdrop-blur-xl border-b border-white/[0.07]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" onclick="clearSearch(); return false;" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center shadow-lg shadow-indigo-600/25 ring-1 ring-white/15 group-hover:scale-105 transition">
+          <i class="fa-solid fa-magnifying-glass text-white text-sm"></i>
+        </div>
+        <div>
+          <span class="font-bold text-sm sm:text-base tracking-tight text-white block leading-tight">Bank Soal & Jawaban</span>
+          <span class="text-[11px] text-slate-400 block leading-none mt-0.5">Oleh <span class="text-slate-200 font-medium">M. Alvian</span></span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button
+          onclick="toggleStatusModal(true)"
+          class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/[0.08] hover:border-white/[0.15] text-xs font-medium text-slate-300 flex items-center gap-2 transition shadow-sm"
+          title="Lihat status database data1.json"
+        >
+          <span class="relative flex h-2 w-2">
+            <span id="dbPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span id="dbDot" class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+          </span>
+          <span id="dbBadgeLabel" class="font-mono text-[11px]">Memuat...</span>
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-500"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sticky Search Section -->
+  <section class="sticky top-16 z-20 bg-[#070b14]/85 backdrop-blur-xl border-b border-white/[0.05] transition-all">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4">
+      <!-- Hero Title & Profil Pembuat -->
+      <div id="heroHeader" class="text-center max-w-2xl mx-auto pt-3 pb-6 space-y-3">
+        <a
+          href="https://www.instagram.com/alviannnnm/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] text-slate-300 text-xs font-medium transition group"
+        >
+          <i class="fa-brands fa-instagram text-pink-400 text-sm group-hover:scale-110 transition"></i>
+          <span>M. Alvian</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="text-indigo-300 font-mono">@alviannnnm</span>
+        </a>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Pencarian Soal dan Kunci Jawaban
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Silakan ketik potongan pertanyaan, kata kunci, atau tempelkan teks soal pada kolom di bawah. Halaman ini akan menampilkan jawaban yang sesuai maupun soal yang paling mendekati dari kumpulan berkas soal.
+        </p>
+      </div>
+
+      <!-- Indikator Muat Singkat -->
+      <div id="loadingWarning" class="max-w-3xl mx-auto mb-3.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl px-4 py-3 flex items-center gap-3 text-xs text-amber-200 shadow-sm">
+        <i class="fa-solid fa-circle-notch fa-spin text-amber-400 text-base shrink-0"></i>
+        <div class="leading-relaxed">
+          <span class="font-bold text-amber-300">Menyiapkan database:</span> Mengunduh indeks soal dari <span class="font-mono text-amber-100">data1.json</span>...
         </div>
       </div>
 
-      <div class="search-row">
-        <div class="search-box">
+      <!-- Banner Pembaruan Berkas -->
+      <div id="updateBanner" class="hidden max-w-3xl mx-auto mb-3.5 bg-indigo-500/15 border border-indigo-500/35 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-indigo-200">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-cloud-arrow-down text-indigo-400"></i>
+          <span>Tersedia pembaruan data pada <span class="font-mono">data1.json</span> di server.</span>
+        </div>
+        <button
+          onclick="forceSyncFromServer()"
+          class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shrink-0 transition"
+        >
+          Perbarui Sekarang
+        </button>
+      </div>
+
+      <!-- Main Search Box -->
+      <div class="relative max-w-3xl mx-auto" onclick="handleLockedClick()">
+        <div class="relative flex items-center group">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 group-focus-within:text-indigo-400 transition pointer-events-none"></i>
           <input
             type="text"
             id="searchInput"
-            class="search-input"
-            placeholder="Ketik soal atau scan foto..."
+            disabled
+            placeholder="Harap tunggu sebentar..."
             autocomplete="off"
-            spellcheck="false"
+            class="w-full pl-11 pr-28 py-3.5 sm:py-4 rounded-2xl bg-slate-900/95 border border-white/[0.1] focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-sm sm:text-base text-white placeholder-slate-500 shadow-xl shadow-black/30 transition disabled:opacity-60 disabled:cursor-not-allowed"
           />
-          <button type="button" id="clearBtn" class="clear-btn" aria-label="Hapus pencarian">✕</button>
+
+          <div class="absolute right-2.5 flex items-center gap-1.5">
+            <kbd class="hidden md:inline-flex items-center justify-center px-2 py-1 text-[10px] font-mono text-slate-500 bg-slate-800/80 border border-white/[0.07] rounded-lg">
+              /
+            </kbd>
+
+            <button
+              id="pasteBtn"
+              disabled
+              onclick="pasteFromClipboard()"
+              class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-indigo-600/25 transition active:scale-95"
+              title="Tempel teks soal dari clipboard"
+            >
+              <i class="fa-regular fa-paste"></i>
+              <span>Tempel</span>
+            </button>
+
+            <button
+              id="clearBtn"
+              onclick="clearSearch()"
+              class="hidden w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs border border-white/[0.08] transition"
+              title="Hapus pencarian"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- HOME DASHBOARD VIEW -->
+    <div id="homeDashboard" class="space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="bg-slate-900/75 border border-white/[0.07] rounded-2xl p-4 sm:p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400">Total Soal Tersedia</p>
+            <p id="statUnique" class="text-2xl font-extrabold text-white mt-1 font-mono tracking-tight">0</p>
+            <p id="statUniqueSub" class="text-[11px] text-amber-400 mt-1 flex items-center gap-1">
+              <i class="fa-solid fa-spinner fa-spin text-[10px]"></i> Sedang memuat data...
+            </p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
         </div>
 
-        <div class="lens-actions">
-          <!-- Tombol Kamera Langsung -->
-          <button type="button" id="cameraBtn" class="lens-btn" title="Scan dari Kamera" aria-label="Scan dari Kamera">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-              <circle cx="12" cy="13" r="4"></circle>
-            </svg>
-          </button>
+        <div class="bg-slate-900/75 border border-white/[0.07] rounded-2xl p-4 sm:p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400">Sumber Data</p>
+            <p id="statSourceCount" class="text-2xl font-extrabold text-white mt-1 font-mono tracking-tight">68 Berkas</p>
+            <p class="text-[11px] text-slate-400 mt-1">Tergabung dalam <span class="font-mono text-slate-300">data1.json</span></p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <i class="fa-solid fa-database"></i>
+          </div>
+        </div>
 
-          <!-- Tombol Pilih dari Galeri -->
-          <button type="button" id="galleryBtn" class="lens-btn pink" title="Scan dari Galeri" aria-label="Scan dari Galeri">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-          </button>
+        <div class="bg-slate-900/75 border border-white/[0.07] rounded-2xl p-4 sm:p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400">Ukuran Indeks</p>
+            <p id="statSize" class="text-2xl font-extrabold text-white mt-1 font-mono tracking-tight">0 MB</p>
+            <p class="text-[11px] text-slate-400 mt-1">Soal ganda sudah dibersihkan</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
         </div>
       </div>
 
-      <!-- Hidden File Inputs -->
-      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
-      <input type="file" id="galleryInput" accept="image/*" hidden />
-
-      <!-- Panel Hasil OCR Lens -->
-      <section class="lens-panel" id="lensPanel">
-        <div class="lens-panel-header">
-          <span id="lensStatusText">Alviatech Lens • Hasil Scan Teks</span>
-          <button type="button" id="closeLensBtn" class="lens-close">Tutup ✕</button>
+      <!-- Alert jika data1.json tidak ditemukan -->
+      <div id="emptyDbAlert" class="hidden bg-rose-950/30 border border-rose-500/30 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold text-rose-200">Berkas data1.json Tidak Ditemukan</h3>
+            <p class="text-xs text-rose-300/80 leading-relaxed">
+              Pastikan <code class="font-mono bg-black/30 px-1.5 py-0.5 rounded">data1.json</code> sudah diunggah sejajar dengan <code class="font-mono bg-black/30 px-1.5 py-0.5 rounded">index.html</code> pada repositori GitHub.
+            </p>
+          </div>
         </div>
+        <button
+          onclick="forceSyncFromServer()"
+          class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-200 text-xs font-semibold shrink-0 transition"
+        >
+          <i class="fa-solid fa-rotate mr-1"></i> Muat Ulang
+        </button>
+      </div>
+    </div>
 
-        <div class="lens-preview-row">
-          <img id="lensThumb" class="lens-thumb" alt="Preview foto" />
-          <textarea id="lensText" class="lens-textarea" placeholder="Teks hasil scan akan muncul di sini dan bisa langsung disalin atau diedit..."></textarea>
+    <!-- SEARCH RESULTS VIEW -->
+    <div id="searchResultsSection" class="hidden">
+      <div class="flex items-center justify-between text-xs text-slate-400 mb-3.5 px-1">
+        <span id="resultCountText" class="font-medium text-slate-300"></span>
+        <span class="text-slate-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-down-short-wide text-indigo-400"></i> Diurutkan berdasarkan tingkat kemiripan
+        </span>
+      </div>
+
+      <div id="resultsContainer" class="space-y-3.5"></div>
+
+      <div id="loadMoreWrap" class="hidden mt-6 text-center">
+        <button
+          onclick="loadMore()"
+          class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/[0.1] text-xs font-semibold text-indigo-400 transition shadow-sm"
+        >
+          Tampilkan hasil lainnya
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.06] bg-slate-950/60 py-5 mt-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500">
+      <div>
+        Disusun oleh <span class="text-slate-200 font-semibold">M. Alvian</span>
+      </div>
+      <a
+        href="https://www.instagram.com/alviannnnm/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-slate-400 hover:text-pink-400 font-mono transition"
+      >
+        <i class="fa-brands fa-instagram text-pink-400"></i>
+        <span>@alviannnnm</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Modal Info Database -->
+  <div id="statusModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-slate-900 border border-white/[0.1] rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3.5 border-b border-white/[0.08]">
+        <div>
+          <h2 class="font-bold text-base text-white flex items-center gap-2">
+            <i class="fa-solid fa-database text-indigo-400"></i>
+            Status Database Soal
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Sumber terpadu <span class="font-mono">data1.json</span> (soal1–soal68)</p>
         </div>
+        <button onclick="toggleStatusModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-        <div class="lens-progress" id="lensProgress">
-          <div class="lens-progress-bar" id="lensProgressBar"></div>
-        </div>
+      <div id="modalDetails" class="mt-4 space-y-2.5 text-xs"></div>
 
-        <div class="lens-toolbar">
-          <button type="button" id="copyOcrBtn" class="pill-btn pill-copy">Salin Teks Scan</button>
-          <button type="button" id="searchOcrBtn" class="pill-btn pill-search">Cari di Soal</button>
-        </div>
-      </section>
-    </header>
+      <div class="mt-5 pt-3.5 border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs">
+        <span class="text-slate-400 font-medium" id="modalSummary"></span>
+        <button
+          onclick="forceSyncFromServer()"
+          class="px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-300 font-semibold flex items-center gap-1.5 shrink-0 transition"
+          title="Unduh ulang data1.json dari server"
+        >
+          <i class="fa-solid fa-rotate"></i> Sinkron Server
+        </button>
+      </div>
+    </div>
+  </div>
 
-    <div class="result-meta" id="resultMeta"></div>
-    <main id="resultsContainer">
-      <div class="empty-card">Menyiapkan database soal...</div>
-    </main>
-
-    <footer class="footer-note">Latihan Soal by Alviatech</footer>
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-800 border border-white/15 text-white text-xs font-semibold shadow-2xl flex items-center gap-2">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMsg">Tersalin!</span>
   </div>
 
   <script>
-    let soalList = [];
+    // =========================================================================
+    // 1. KONFIGURASI FIREBASE & SUMBER DATA JSON
+    // =========================================================================
+    const FIREBASE_DB_URL = "https://trafficview-c2caf-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    const DATA_FILE = "data1.json";
+    const IDB_NAME = "BankSoalCache_Alvian";
+    const IDB_STORE = "indexStore";
+    const IDB_KEY = "data1_json_index_v1";
+
+    const STOPWORDS = new Set([
+      "apa", "yang", "di", "ke", "dari", "pada", "adalah", "yaitu", "yakni",
+      "berikut", "ini", "itu", "tersebut", "manakah", "sebutkan", "jelaskan",
+      "dan", "atau", "untuk", "dengan", "dalam", "tidak", "bukan", "jika",
+      "maka", "oleh", "sebagai", "suatu", "sebuah", "para", "akan", "dapat",
+      "bisa", "harus", "antara", "bawah", "atas", "kecuali", "dimaksud"
+    ]);
+
+    let isDatabaseReady = false;
+    let isCurrentlyLoading = false;
+    let bankSoal = [];
+    let uniqueVocab = [];
+    let fileSizeMB = 0;
+    let currentMatches = [];
+    let currentHighlightWords = [];
+    let visibleLimit = 25;
     let debounceTimer = null;
 
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
-    const dbStatus = document.getElementById("dbStatus");
-    const resultMeta = document.getElementById("resultMeta");
+    const pasteBtn = document.getElementById("pasteBtn");
+    const loadingWarning = document.getElementById("loadingWarning");
+    const updateBanner = document.getElementById("updateBanner");
+    const heroHeader = document.getElementById("heroHeader");
+    const homeDashboard = document.getElementById("homeDashboard");
+    const searchResultsSection = document.getElementById("searchResultsSection");
     const resultsContainer = document.getElementById("resultsContainer");
+    const resultCountText = document.getElementById("resultCountText");
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
 
-    // Elemen Alviatech Lens
-    const cameraBtn = document.getElementById("cameraBtn");
-    const galleryBtn = document.getElementById("galleryBtn");
-    const cameraInput = document.getElementById("cameraInput");
-    const galleryInput = document.getElementById("galleryInput");
-    const lensPanel = document.getElementById("lensPanel");
-    const lensStatusText = document.getElementById("lensStatusText");
-    const closeLensBtn = document.getElementById("closeLensBtn");
-    const lensThumb = document.getElementById("lensThumb");
-    const lensText = document.getElementById("lensText");
-    const lensProgress = document.getElementById("lensProgress");
-    const lensProgressBar = document.getElementById("lensProgressBar");
-    const copyOcrBtn = document.getElementById("copyOcrBtn");
-    const searchOcrBtn = document.getElementById("searchOcrBtn");
+    // =========================================================================
+    // 2. PENCATAT PENGUNJUNG TERSEMBUNYI KE FIREBASE (WRITE-ONLY)
+    // =========================================================================
+    function getDeviceSummary() {
+      const ua = navigator.userAgent || "";
+      let os = "Unknown OS";
+      if (/Android/i.test(ua)) os = "Android";
+      else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+      else if (/Windows/i.test(ua)) os = "Windows";
+      else if (/Mac OS X/i.test(ua)) os = "macOS";
+      else if (/Linux/i.test(ua)) os = "Linux";
+
+      let browser = "Browser";
+      if (/Edg\//i.test(ua)) browser = "Edge";
+      else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
+      else if (/SamsungBrowser/i.test(ua)) browser = "Samsung Internet";
+      else if (/Chrome\//i.test(ua)) browser = "Chrome";
+      else if (/Firefox\//i.test(ua)) browser = "Firefox";
+      else if (/Safari\//i.test(ua)) browser = "Safari";
+
+      return `${os} • ${browser}`;
+    }
+
+    function formatWaktuWIB() {
+      try {
+        return new Intl.DateTimeFormat("id-ID", {
+          timeZone: "Asia/Jakarta",
+          dateStyle: "medium",
+          timeStyle: "medium"
+        }).format(new Date()) + " WIB";
+      } catch {
+        return new Date().toISOString();
+      }
+    }
+
+    function trackVisitorSilently() {
+      if (!FIREBASE_DB_URL) return;
+
+      try {
+        const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+        let visitorId = localStorage.getItem("sv_uid_v1");
+        let firstVisit = localStorage.getItem("sv_first_v1");
+        let visitCount = parseInt(localStorage.getItem("sv_count_v1") || "0", 10) + 1;
+        const nowWIB = formatWaktuWIB();
+
+        if (!visitorId) {
+          const rand = Math.random().toString(36).substring(2, 10);
+          visitorId = `user_${Date.now().toString(36)}_${rand}`;
+          firstVisit = nowWIB;
+          localStorage.setItem("sv_uid_v1", visitorId);
+          localStorage.setItem("sv_first_v1", firstVisit);
+        }
+        localStorage.setItem("sv_count_v1", String(visitCount));
+
+        const payload = {
+          pertama_akses: firstVisit,
+          terakhir_akses: nowWIB,
+          jumlah_buka: visitCount,
+          perangkat: getDeviceSummary(),
+          layar: `${window.screen.width}x${window.screen.height}`,
+          timestamp: Date.now()
+        };
+
+        fetch(`${cleanUrl}/visitors/${visitorId}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      } catch {}
+    }
+
+    // =========================================================================
+    // 3. HELPER INDEXEDDB (CACHE LOKAL INSTAN)
+    // =========================================================================
+    function openCacheDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB tidak didukung"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function readFromCache() {
+      try {
+        const db = await openCacheDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.get(IDB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function writeToCache(payload) {
+      try {
+        const db = await openCacheDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.put(payload, IDB_KEY);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch {}
+    }
+
+    async function clearCacheDB() {
+      try {
+        const db = await openCacheDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch {}
+    }
+
+    // =========================================================================
+    // 4. NORMALISASI TEKS & BIGRAM
+    // =========================================================================
+    const CLEAN_REGEX = /[^a-z0-9\s]/g;
+    const SPACE_REGEX = /\s+/g;
 
     function normalizeText(str) {
-      return String(str || "")
+      return String(str ?? "")
         .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, " ")
-        .replace(/\s+/g, " ")
+        .replace(CLEAN_REGEX, " ")
+        .replace(SPACE_REGEX, " ")
         .trim();
     }
 
+    function getBigrams(cleanStr) {
+      const set = new Set();
+      for (let i = 0; i < cleanStr.length - 1; i++) {
+        set.add(cleanStr.slice(i, i + 2));
+      }
+      return set;
+    }
+
+    // =========================================================================
+    // 5. PEMUAT DATA JSON SUPER CEPAT
+    // =========================================================================
+    function setLoadingState(loading) {
+      isCurrentlyLoading = loading;
+      isDatabaseReady = !loading;
+      searchInput.disabled = loading;
+      pasteBtn.disabled = loading;
+
+      if (loading) {
+        loadingWarning.classList.remove("hidden");
+        searchInput.placeholder = "Harap tunggu sebentar...";
+        document.getElementById("statUniqueSub").className = "text-[11px] text-amber-400 mt-1 flex items-center gap-1";
+        document.getElementById("statUniqueSub").innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[10px]"></i> Sedang memuat data...`;
+      } else {
+        loadingWarning.classList.add("hidden");
+        searchInput.placeholder = "Ketik kata kunci atau tempelkan pertanyaan di sini...";
+        document.getElementById("statUniqueSub").className = "text-[11px] text-emerald-400 mt-1 flex items-center gap-1";
+        document.getElementById("statUniqueSub").innerHTML = `<i class="fa-solid fa-circle-check text-[10px]"></i> Siap digunakan untuk mencari`;
+      }
+    }
+
+    function handleLockedClick() {
+      if (!isDatabaseReady) {
+        showToast("Harap tunggu sampai database selesai dimuat.", "warning");
+      }
+    }
+
+    function applyDatabaseUI(ok) {
+      const dbBadgeLabel = document.getElementById("dbBadgeLabel");
+      const dbDot = document.getElementById("dbDot");
+      const dbPing = document.getElementById("dbPing");
+
+      document.getElementById("statUnique").textContent = bankSoal.length.toLocaleString("id-ID");
+      document.getElementById("statSize").textContent = `${fileSizeMB.toFixed(2)} MB`;
+
+      if (ok && bankSoal.length > 0) {
+        dbDot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-400";
+        dbPing.className = "hidden";
+        dbBadgeLabel.textContent = `${bankSoal.length.toLocaleString("id-ID")} Soal`;
+        document.getElementById("emptyDbAlert").classList.add("hidden");
+      } else {
+        dbDot.className = "relative inline-flex rounded-full h-2 w-2 bg-rose-400";
+        dbPing.className = "hidden";
+        dbBadgeLabel.textContent = "Data Kosong";
+        document.getElementById("emptyDbAlert").classList.remove("hidden");
+      }
+
+      renderModalDetails(ok);
+    }
+
+    async function checkServerSignature() {
+      try {
+        const res = await fetch(`./${DATA_FILE}`, { method: "HEAD", cache: "no-store" });
+        if (!res.ok) return null;
+        const lm = res.headers.get("last-modified") || "";
+        const cl = res.headers.get("content-length") || "";
+        const etag = res.headers.get("etag") || "";
+        return `${DATA_FILE}:${etag}:${lm}:${cl}`;
+      } catch {
+        return null;
+      }
+    }
+
+    async function loadDatabase(forceFresh = false) {
+      const dbBadgeLabel = document.getElementById("dbBadgeLabel");
+      const dbDot = document.getElementById("dbDot");
+      const dbPing = document.getElementById("dbPing");
+
+      if (!forceFresh) {
+        const cached = await readFromCache();
+        if (cached && Array.isArray(cached.bankSoal) && cached.bankSoal.length > 0) {
+          bankSoal = cached.bankSoal;
+          uniqueVocab = cached.uniqueVocab || [];
+          fileSizeMB = cached.fileSizeMB || 0;
+
+          applyDatabaseUI(true);
+          setLoadingState(false);
+          runSearch();
+
+          checkServerSignature().then(latestSig => {
+            if (latestSig && cached.signature && latestSig !== cached.signature) {
+              updateBanner.classList.remove("hidden");
+            }
+          });
+          return;
+        }
+      }
+
+      setLoadingState(true);
+      updateBanner.classList.add("hidden");
+      dbBadgeLabel.textContent = "Memuat...";
+      dbDot.className = "relative inline-flex rounded-full h-2 w-2 bg-amber-400";
+      dbPing.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75";
+
+      try {
+        const v = Date.now();
+        const res = await fetch(`./${DATA_FILE}?v=${v}`);
+        if (!res.ok) throw new Error("Not found");
+
+        const lm = res.headers.get("last-modified") || "";
+        const cl = res.headers.get("content-length") || "";
+        const etag = res.headers.get("etag") || "";
+        const sig = `${DATA_FILE}:${etag}:${lm}:${cl}`;
+
+        const buf = await res.arrayBuffer();
+        fileSizeMB = buf.byteLength / (1024 * 1024);
+
+        const text = new TextDecoder("utf-8").decode(buf);
+        const rawList = JSON.parse(text);
+
+        const vocabSet = new Set();
+        const parsed = new Array(rawList.length);
+        let validCount = 0;
+
+        for (let i = 0; i < rawList.length; i++) {
+          const row = rawList[i];
+          if (!Array.isArray(row) || row.length < 2) continue;
+
+          const soal = String(row[0] ?? "").trim();
+          const jawaban = String(row[1] ?? "").trim();
+          const sumber = String(row[2] ?? DATA_FILE).trim();
+          if (!soal || !jawaban) continue;
+
+          const normSoal = normalizeText(soal);
+          const normJawab = normalizeText(jawaban);
+
+          parsed[validCount++] = {
+            soal,
+            jawaban,
+            sumber,
+            normSoal,
+            normJawab
+          };
+
+          const words = normSoal.split(" ");
+          for (let w = 0; w < words.length; w++) {
+            if (words[w].length >= 2) vocabSet.add(words[w]);
+          }
+        }
+
+        parsed.length = validCount;
+        bankSoal = parsed;
+        uniqueVocab = Array.from(vocabSet);
+
+        applyDatabaseUI(true);
+
+        if (bankSoal.length > 0) {
+          await writeToCache({
+            bankSoal,
+            uniqueVocab,
+            fileSizeMB,
+            signature: sig
+          });
+        }
+      } catch {
+        bankSoal = [];
+        uniqueVocab = [];
+        fileSizeMB = 0;
+        applyDatabaseUI(false);
+      } finally {
+        setLoadingState(false);
+        runSearch();
+      }
+    }
+
+    async function forceSyncFromServer() {
+      toggleStatusModal(false);
+      await clearCacheDB();
+      await loadDatabase(true);
+      showToast("Database soal berhasil diperbarui.", "success");
+    }
+
+    // =========================================================================
+    // 6. ALGORITMA PENCARIAN 2-TAHAP & FUZZY MATCHING
+    // =========================================================================
+    function levenshteinDistance(a, b, maxDist) {
+      const lenA = a.length;
+      const lenB = b.length;
+      if (Math.abs(lenA - lenB) > maxDist) return maxDist + 1;
+      if (lenA === 0) return lenB;
+      if (lenB === 0) return lenA;
+
+      let prev = new Array(lenB + 1);
+      let curr = new Array(lenB + 1);
+
+      for (let j = 0; j <= lenB; j++) prev[j] = j;
+
+      for (let i = 1; i <= lenA; i++) {
+        curr[0] = i;
+        let minInRow = curr[0];
+        const ca = a.charCodeAt(i - 1);
+
+        for (let j = 1; j <= lenB; j++) {
+          const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+          const val = Math.min(
+            prev[j] + 1,
+            curr[j - 1] + 1,
+            prev[j - 1] + cost
+          );
+          curr[j] = val;
+          if (val < minInRow) minInRow = val;
+        }
+
+        if (minInRow > maxDist) return maxDist + 1;
+        [prev, curr] = [curr, prev];
+      }
+
+      return prev[lenB];
+    }
+
+    function computeWordSimilarity(qWord, vWord) {
+      if (qWord === vWord) return 1.0;
+      const qLen = qWord.length;
+      const vLen = vWord.length;
+      if (qLen < 2 || vLen < 2) return 0;
+
+      if (qLen >= 3 && vWord.startsWith(qWord)) return 0.88;
+      if (qLen >= 4 && vWord.includes(qWord)) return 0.84;
+
+      if (qLen <= 4) {
+        if (Math.abs(qLen - vLen) > 1) return 0;
+        const dist = levenshteinDistance(qWord, vWord, 1);
+        return dist === 1 ? 0.78 : 0;
+      }
+
+      if (qLen <= 6) {
+        if (Math.abs(qLen - vLen) > 2) return 0;
+        const dist = levenshteinDistance(qWord, vWord, 2);
+        if (dist === 1) return 0.86;
+        if (dist === 2) return 0.68;
+        return 0;
+      }
+
+      if (Math.abs(qLen - vLen) > 2) return 0;
+      const dist = levenshteinDistance(qWord, vWord, 2);
+      if (dist === 1) return 0.90;
+      if (dist === 2) return 0.76;
+      return 0;
+    }
+
+    function buildQuerySimMaps(queryTokens, highlightSet, allVariantsSet) {
+      return queryTokens.map(qWord => {
+        const isStop = STOPWORDS.has(qWord);
+        const weight = isStop ? 0.7 : (qWord.length >= 5 ? 1.6 : 1.1);
+        const simMap = new Map();
+
+        simMap.set(qWord, 1.0);
+        allVariantsSet.add(qWord);
+        if (qWord.length >= 2) highlightSet.add(qWord);
+
+        for (let i = 0; i < uniqueVocab.length; i++) {
+          const vWord = uniqueVocab[i];
+          const sim = computeWordSimilarity(qWord, vWord);
+          if (sim >= 0.68) {
+            simMap.set(vWord, sim);
+            allVariantsSet.add(vWord);
+            if (sim >= 0.75 && vWord.length >= 2) {
+              highlightSet.add(vWord);
+            }
+          }
+        }
+
+        return { qWord, weight, simMap };
+      });
+    }
+
+    function computeRelevance(queryNorm, queryCompact, tokenPlans, allVariants, qBigrams, item) {
+      if (item.normSoal.includes(queryNorm)) {
+        const lengthRatio = Math.min(1, queryNorm.length / Math.max(item.normSoal.length, 1));
+        const score = Math.round(90 + lengthRatio * 10);
+        return { score, type: score >= 96 ? "exact" : "high" };
+      }
+
+      let hasCandidateHit = false;
+      for (let v = 0; v < allVariants.length; v++) {
+        if (item.normSoal.includes(allVariants[v])) {
+          hasCandidateHit = true;
+          break;
+        }
+      }
+
+      const hasAnswerHit = queryNorm.length >= 4 && item.normJawab.includes(queryNorm);
+      if (!hasCandidateHit && !hasAnswerHit) {
+        if (queryCompact.length >= 5 && item.normSoal.replace(SPACE_REGEX, "").includes(queryCompact)) {
+          return { score: 86, type: "high" };
+        }
+        return null;
+      }
+
+      const itemWords = item.normSoal.split(" ");
+      let matchedWeight = 0;
+      let totalWeight = 0;
+      let strongTokenHits = 0;
+
+      for (let p = 0; p < tokenPlans.length; p++) {
+        const plan = tokenPlans[p];
+        totalWeight += plan.weight;
+
+        let bestSim = 0;
+        for (let t = 0; t < itemWords.length; t++) {
+          const s = plan.simMap.get(itemWords[t]);
+          if (s && s > bestSim) {
+            bestSim = s;
+            if (bestSim === 1.0) break;
+          }
+        }
+
+        if (bestSim >= 0.68) {
+          matchedWeight += plan.weight * bestSim;
+          strongTokenHits++;
+        }
+      }
+
+      const tokenScore = totalWeight > 0 ? (matchedWeight / totalWeight) : 0;
+
+      const itemBigrams = getBigrams(item.normSoal);
+      let bigramOverlap = 0;
+      if (qBigrams.size > 0 && itemBigrams.size > 0) {
+        for (const bg of qBigrams) {
+          if (itemBigrams.has(bg)) bigramOverlap++;
+        }
+      }
+      const diceScore = (qBigrams.size + itemBigrams.size) > 0
+        ? (2 * bigramOverlap) / (qBigrams.size + itemBigrams.size)
+        : 0;
+
+      const answerBonus = hasAnswerHit ? 0.28 : 0;
+      const combined = Math.min(0.95, tokenScore * 0.78 + diceScore * 0.22 + answerBonus);
+      const percent = Math.round(combined * 100);
+
+      if (percent < 30 && !(strongTokenHits >= 1 && percent >= 22)) {
+        return null;
+      }
+
+      return {
+        score: Math.max(percent, 25),
+        type: percent >= 76 ? "high" : "near"
+      };
+    }
+
+    function runSearch() {
+      if (!isDatabaseReady) return;
+
+      const raw = searchInput.value.trim();
+      const hasQuery = raw.length > 0;
+
+      clearBtn.classList.toggle("hidden", !hasQuery);
+      pasteBtn.classList.toggle("hidden", hasQuery);
+
+      heroHeader.classList.toggle("hidden", hasQuery);
+      homeDashboard.classList.toggle("hidden", hasQuery);
+      searchResultsSection.classList.toggle("hidden", !hasQuery);
+
+      if (!hasQuery) {
+        loadMoreWrap.classList.add("hidden");
+        return;
+      }
+
+      const queryNorm = normalizeText(raw);
+      if (!queryNorm) return;
+
+      const queryCompact = queryNorm.replace(SPACE_REGEX, "");
+      const rawTokens = queryNorm.split(" ").filter(Boolean);
+
+      const coreTokens = rawTokens.filter(t => t.length > 1 && !STOPWORDS.has(t));
+      const effectiveTokens = (rawTokens.length > 3 && coreTokens.length >= 2)
+        ? coreTokens
+        : rawTokens;
+
+      const highlightSet = new Set();
+      const allVariantsSet = new Set();
+      const tokenPlans = buildQuerySimMaps(effectiveTokens, highlightSet, allVariantsSet);
+      const allVariants = Array.from(allVariantsSet);
+      const qBigrams = getBigrams(queryNorm);
+
+      const matches = [];
+
+      for (let i = 0; i < bankSoal.length; i++) {
+        const item = bankSoal[i];
+        const res = computeRelevance(queryNorm, queryCompact, tokenPlans, allVariants, qBigrams, item);
+        if (res) {
+          matches.push({ item, score: res.score, type: res.type });
+        }
+      }
+
+      matches.sort((a, b) => b.score - a.score);
+
+      currentMatches = matches;
+      currentHighlightWords = Array.from(highlightSet);
+      visibleLimit = 25;
+      renderMatches();
+    }
+
+    // =========================================================================
+    // 7. RENDER HASIL PENCARIAN
+    // =========================================================================
     function escapeHtml(str) {
-      return String(str || "")
+      return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    async function loadDatabase() {
-      try {
-        const res = await fetch("data1.json?v=" + Date.now());
-        if (!res.ok) throw new Error("Gagal memuat data1.json");
-        const raw = await res.json();
+    function highlightWords(text, tokens) {
+      let safe = escapeHtml(text);
+      const validTokens = [...new Set(tokens.filter(t => t.length >= 2))]
+        .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .sort((a, b) => b.length - a.length);
 
-        soalList = raw.map((item) => {
-          const q = item[0] || "";
-          const a = item[1] || "";
-          const normQ = normalizeText(q);
-          const normA = normalizeText(a);
-          const wordsQ = new Set(normQ.split(" ").filter((w) => w.length > 1));
-          return { q, a, normQ, normA, wordsQ };
-        });
-
-        dbStatus.innerHTML = '<span class="status-dot"></span><span>Soal sudah terupdate</span>';
-        renderInitialState();
-      } catch (err) {
-        dbStatus.innerHTML = '<span class="status-dot"></span><span>Gagal memuat soal</span>';
-        resultsContainer.innerHTML =
-          '<div class="empty-card">Tidak dapat memuat <b>data1.json</b>. Pastikan file berada di folder yang sama.</div>';
-      }
+      if (!validTokens.length) return safe;
+      const regex = new RegExp(`(${validTokens.join("|")})`, "gi");
+      return safe.replace(regex, "<mark>$1</mark>");
     }
 
-    function renderInitialState() {
-      resultMeta.textContent = "";
-      resultsContainer.innerHTML =
-        '<div class="empty-card">Soal sudah terupdate. Ketik minimal 2 huruf atau gunakan ikon <b>Kamera / Galeri</b> di atas untuk scan soal dan menyalin teksnya.</div>';
-    }
+    function renderMatches() {
+      resultCountText.textContent = `Ditemukan ${currentMatches.length} hasil yang relevan`;
 
-    function searchSoal(query) {
-      const qClean = normalizeText(query);
-      if (qClean.length < 2) {
-        renderInitialState();
+      if (currentMatches.length === 0) {
+        loadMoreWrap.classList.add("hidden");
+        resultsContainer.innerHTML = `
+          <div class="text-center py-14 px-4 bg-slate-900/60 border border-white/[0.07] rounded-2xl space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-slate-800/80 text-slate-400 flex items-center justify-center mx-auto">
+              <i class="fa-regular fa-face-frown text-xl"></i>
+            </div>
+            <p class="text-sm font-semibold text-slate-200">Tidak ditemukan soal yang sesuai</p>
+            <p class="text-xs text-slate-400">Silakan coba gunakan 2 hingga 3 kata kunci utama dari pertanyaan tersebut.</p>
+          </div>
+        `;
         return;
       }
 
-      const qWords = qClean.split(" ").filter((w) => w.length > 1);
-      const scored = [];
+      const slice = currentMatches.slice(0, visibleLimit);
+      loadMoreWrap.classList.toggle("hidden", currentMatches.length <= visibleLimit);
 
-      for (let i = 0; i < soalList.length; i++) {
-        const item = soalList[i];
-        let score = 0;
-
-        if (item.normQ === qClean) {
-          score = 100;
-        } else if (item.normQ.includes(qClean)) {
-          const ratio = qClean.length / Math.max(item.normQ.length, 1);
-          score = Math.min(99, Math.round(88 + ratio * 11));
-        } else if (qWords.length > 0) {
-          let matched = 0;
-          for (let j = 0; j < qWords.length; j++) {
-            const w = qWords[j];
-            if (item.wordsQ.has(w) || item.normQ.includes(w)) {
-              matched++;
-            }
-          }
-          const wordRatio = matched / qWords.length;
-          if (wordRatio >= 0.6) {
-            score = Math.round(wordRatio * 87);
-          } else if (item.normA.includes(qClean)) {
-            score = 65;
-          }
+      resultsContainer.innerHTML = slice.map(({ item, score, type }) => {
+        let badgeHtml = "";
+        if (type === "exact") {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"><i class="fa-solid fa-check text-[10px]"></i> Sesuai</span>`;
+        } else if (type === "high") {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">Sangat Mirip &bull; ${score}%</span>`;
+        } else {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">Mendekati &bull; ${score}%</span>`;
         }
 
-        if (score >= 55) {
-          scored.push({ item, score });
-        }
-      }
-
-      scored.sort((a, b) => b.score - a.score);
-      const topResults = scored.slice(0, 60);
-
-      if (topResults.length === 0) {
-        resultMeta.textContent = "Tidak ditemukan hasil yang cocok";
-        resultsContainer.innerHTML =
-          '<div class="empty-card">Tidak ada soal yang cocok dengan kata kunci tersebut. Coba rapikan teks hasil scan atau gunakan potongan kalimat yang lebih singkat.</div>';
-        return;
-      }
-
-      resultMeta.textContent = `Ditemukan ${scored.length} hasil yang relevan`;
-
-      resultsContainer.innerHTML = topResults
-        .map(({ item, score }, idx) => {
-          const label = score >= 95 ? `Sangat Cocok • ${score}%` : `Cocok • ${score}%`;
-          return `
-            <article class="result-card">
-              <div class="card-top">
-                <span class="match-badge">${label}</span>
-                <button type="button" class="copy-btn" data-idx="${idx}">Salin Jawaban</button>
+        return `
+          <article class="soal-card bg-slate-900/85 border border-white/[0.08] hover:border-white/[0.15] rounded-2xl p-4 sm:p-5 transition shadow-md">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                ${badgeHtml}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-medium bg-slate-800/90 text-slate-400 border border-white/[0.06]">
+                  ${escapeHtml(item.sumber)}
+                </span>
               </div>
-              <div class="question-text">${escapeHtml(item.q)}</div>
-              <div class="answer-box">${escapeHtml(item.a)}</div>
-            </article>
-          `;
-        })
-        .join("");
 
-      resultsContainer.querySelectorAll(".copy-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = topResults[Number(btn.dataset.idx)];
-          if (!target) return;
-          navigator.clipboard?.writeText(target.item.a);
-          const prev = btn.textContent;
-          btn.textContent = "Tersalin ✓";
-          setTimeout(() => {
-            btn.textContent = prev;
-          }, 1200);
-        });
-      });
+              <button
+                onclick="copyText('${encodeURIComponent(item.jawaban)}')"
+                class="text-xs font-medium text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 transition active:scale-95"
+              >
+                <i class="fa-regular fa-copy"></i>
+                <span>Salin Jawaban</span>
+              </button>
+            </div>
+
+            <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed whitespace-pre-line">${highlightWords(item.soal, currentHighlightWords)}</p>
+
+            <div class="mt-4 bg-emerald-950/30 px-4 py-3 rounded-xl border border-emerald-500/25">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-emerald-400 mb-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-check"></i> Jawaban:
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-emerald-100 leading-relaxed whitespace-pre-line">${highlightWords(item.jawaban, currentHighlightWords)}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    // Pra-pemrosesan gambar (grayscale + kontras tinggi) agar OCR foto layar HP lebih tajam
-    function preprocessImage(file) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-        img.onload = () => {
-          const maxW = 1600;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.filter = "grayscale(100%) contrast(145%) brightness(105%)";
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          URL.revokeObjectURL(url);
-          resolve(canvas.toDataURL("image/jpeg", 0.92));
-        };
-        img.onerror = () => resolve(url);
-        img.src = url;
-      });
+    function loadMore() {
+      visibleLimit += 25;
+      renderMatches();
     }
 
-    async function handleImageScan(file) {
-      if (!file) return;
+    // =========================================================================
+    // 8. EVENT HANDLERS & MODAL
+    // =========================================================================
+    searchInput.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runSearch, 110);
+    });
 
-      lensPanel.classList.add("active");
-      lensProgress.classList.add("active");
-      lensProgressBar.style.width = "12%";
-      lensStatusText.textContent = "Memindai teks dari gambar...";
-      lensText.value = "";
-      lensThumb.src = URL.createObjectURL(file);
-
-      try {
-        const processedDataUrl = await preprocessImage(file);
-        const result = await Tesseract.recognize(processedDataUrl, "ind+eng", {
-          logger: (m) => {
-            if (m.status === "recognizing text" && typeof m.progress === "number") {
-              const pct = Math.max(15, Math.round(m.progress * 100));
-              lensProgressBar.style.width = pct + "%";
-              lensStatusText.textContent = `Membaca teks... ${pct}%`;
-            }
-          }
-        });
-
-        const extracted = (result.data.text || "")
-          .replace(/\r/g, "")
-          .replace(/[ \t]+/g, " ")
-          .replace(/\n{2,}/g, "\n")
-          .trim();
-
-        lensProgressBar.style.width = "100%";
-        setTimeout(() => lensProgress.classList.remove("active"), 350);
-
-        if (!extracted) {
-          lensStatusText.textContent = "Teks tidak terbaca jelas";
-          lensText.placeholder = "Tidak ada teks terbaca. Coba foto ulang lebih dekat & terang.";
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput) {
+        e.preventDefault();
+        if (!isDatabaseReady) {
+          showToast("Harap tunggu sampai database selesai dimuat.", "warning");
           return;
         }
+        searchInput.focus();
+      } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
+        clearSearch();
+      }
+    });
 
-        lensStatusText.textContent = "Scan selesai • Siap disalin / dicari";
-        lensText.value = extracted;
+    function clearSearch() {
+      searchInput.value = "";
+      runSearch();
+      if (isDatabaseReady) searchInput.focus();
+    }
 
-        // Otomatis isi kolom pencarian & cari langsung
-        const singleLineQuery = extracted.replace(/\n+/g, " ").trim();
-        searchInput.value = singleLineQuery;
-        clearBtn.classList.add("visible");
-        searchSoal(singleLineQuery);
-      } catch (err) {
-        lensProgress.classList.remove("active");
-        lensStatusText.textContent = "Gagal memproses gambar";
+    async function pasteFromClipboard() {
+      if (!isDatabaseReady) {
+        showToast("Harap tunggu sampai database selesai dimuat.", "warning");
+        return;
+      }
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text && text.trim()) {
+          searchInput.value = text.trim();
+          runSearch();
+        } else {
+          showToast("Papan klip (clipboard) kosong.", "warning");
+        }
+      } catch {
+        searchInput.focus();
+        showToast("Tekan dan tahan pada kolom pencarian lalu pilih Tempel.", "warning");
       }
     }
 
-    cameraBtn.addEventListener("click", () => {
-      cameraInput.value = "";
-      cameraInput.click();
-    });
+    function copyText(encoded) {
+      navigator.clipboard.writeText(decodeURIComponent(encoded)).then(() => {
+        showToast("Jawaban berhasil disalin.", "success");
+      });
+    }
 
-    galleryBtn.addEventListener("click", () => {
-      galleryInput.value = "";
-      galleryInput.click();
-    });
+    function toggleStatusModal(show) {
+      document.getElementById("statusModal").classList.toggle("hidden", !show);
+    }
 
-    cameraInput.addEventListener("change", (e) => handleImageScan(e.target.files?.[0]));
-    galleryInput.addEventListener("change", (e) => handleImageScan(e.target.files?.[0]));
+    function renderModalDetails(ok) {
+      const container = document.getElementById("modalDetails");
+      const summary = document.getElementById("modalSummary");
 
-    closeLensBtn.addEventListener("click", () => {
-      lensPanel.classList.remove("active");
-    });
+      if (ok && bankSoal.length > 0) {
+        summary.textContent = "Database aktif & tersimpan di cache lokal";
+        container.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-emerald-950/35 border border-emerald-500/25 flex items-center justify-between">
+            <div>
+              <div class="font-mono font-bold text-emerald-300 text-sm">${DATA_FILE}</div>
+              <div class="text-emerald-400/80 mt-0.5">Gabungan bersih soal1.xlsx – soal68.xlsx</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold">Aktif</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-white/[0.06]">
+              <div class="text-slate-400">Total Soal Unik</div>
+              <div class="font-mono font-bold text-white text-sm mt-0.5">${bankSoal.length.toLocaleString("id-ID")}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-white/[0.06]">
+              <div class="text-slate-400">Ukuran Berkas</div>
+              <div class="font-mono font-bold text-white text-sm mt-0.5">${fileSizeMB.toFixed(2)} MB</div>
+            </div>
+          </div>
+        `;
+      } else {
+        summary.textContent = "Berkas data1.json belum ditemukan";
+        container.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-rose-950/35 border border-rose-500/25 text-rose-300">
+            Pastikan <span class="font-mono font-bold">${DATA_FILE}</span> sudah diunggah ke folder utama repositori GitHub.
+          </div>
+        `;
+      }
+    }
 
-    copyOcrBtn.addEventListener("click", () => {
-      const txt = lensText.value.trim();
-      if (!txt) return;
-      navigator.clipboard?.writeText(txt);
-      const prev = copyOcrBtn.textContent;
-      copyOcrBtn.textContent = "Teks Tersalin ✓";
-      setTimeout(() => {
-        copyOcrBtn.textContent = prev;
-      }, 1300);
-    });
+    let toastTimer;
+    function showToast(msg, type = "success") {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toastIcon");
+      document.getElementById("toastMsg").textContent = msg;
 
-    searchOcrBtn.addEventListener("click", () => {
-      const txt = lensText.value.replace(/\n+/g, " ").trim();
-      if (!txt) return;
-      searchInput.value = txt;
-      clearBtn.classList.add("visible");
-      searchSoal(txt);
-    });
+      if (type === "warning") {
+        icon.className = "fa-solid fa-circle-exclamation text-amber-400";
+      } else {
+        icon.className = "fa-solid fa-circle-check text-emerald-400";
+      }
 
-    searchInput.addEventListener("input", () => {
-      const val = searchInput.value;
-      clearBtn.classList.toggle("visible", val.length > 0);
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => searchSoal(val), 140);
-    });
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
 
-    clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      clearBtn.classList.remove("visible");
-      searchInput.focus();
-      renderInitialState();
-    });
-
+    // Jalankan pencatatan pengunjung & pemuatan database
+    trackVisitorSilently();
     loadDatabase();
   </script>
 </body>
